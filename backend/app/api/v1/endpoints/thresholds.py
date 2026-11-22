@@ -59,6 +59,15 @@ async def get_thresholds_status():
     )
 
 
+@router.get("/thresholds/registry")
+async def get_thresholds_registry():
+    """Retrieve the complete versioned empirical rainfall threshold registry."""
+    import json
+    from app.services.threshold_monitor import REGISTRY_PATH
+    with open(REGISTRY_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 @router.post("/thresholds/evaluate", response_model=ThresholdEvaluateResponse)
 async def evaluate_threshold(req: ThresholdEvaluateRequest):
     """Evaluate empirical rainfall threshold for given duration (h) and mean intensity (mm/h).

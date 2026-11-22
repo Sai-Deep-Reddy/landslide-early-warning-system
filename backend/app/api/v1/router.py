@@ -18,7 +18,10 @@ from app.api.v1.endpoints import (
     susceptibility_proxy,
 )
 
+from app.api.v1.endpoints.workspace import router as workspace_router
+
 api_router = APIRouter()
+api_router.include_router(workspace_router)
 
 api_router.include_router(health.router)
 api_router.include_router(regions.router)

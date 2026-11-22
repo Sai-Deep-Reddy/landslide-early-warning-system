@@ -162,6 +162,76 @@ function initLiveGisMapPage() {
       })
       .catch((error) => console.warn('[TerraSentinel] live susceptibility discovery unavailable:', error));
 
+    // ---- Basemaps (Satellite / Topographic) + real-data overlays ----
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const satTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics',
+    });
+    const topoTiles = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: '&copy; OpenTopoMap (CC-BY-SA), OpenStreetMap contributors, SRTM',
+    });
+    const historicLayer = L.layerGroup().addTo(gisMap);
+    const postsLayer = L.layerGroup().addTo(gisMap);
+    const layerControl = L.control.layers(
+      { 'Dark map': darkTiles, 'Satellite': satTiles, 'Topographic': topoTiles },
+      {},
+      { collapsed: false, position: 'topright' }
+    ).addTo(gisMap);
+
+    const SKIP_KEYS = /^(IMAGE_LANDSLIDE|REPORT_LANDSLIDE)$/i;
+    const recordHtml = (title, props) => {
+      const rows = Object.entries(props || {})
+        .filter(([k, v]) => v !== null && v !== '' && !SKIP_KEYS.test(k))
+        .map(([k, v]) => `<tr><th style="text-align:left;padding:1px 8px 1px 0;vertical-align:top;white-space:nowrap">${esc(k)}</th><td style="padding:1px 0;word-break:break-word">${esc(v)}</td></tr>`)
+        .join('');
+      return `<div style="max-height:260px;overflow:auto;font-size:11px;min-width:220px"><strong>${esc(title)}</strong><table style="margin-top:4px">${rows}</table></div>`;
+    };
+    const setLayerStatus = (label, text) => {
+      const labels = document.querySelectorAll('.leaflet-control-layers-overlays label span');
+      labels.forEach((el) => { if (el.textContent.trim().startsWith(label)) el.textContent = ` ${label} (${text})`; });
+    };
+    const canvas = L.canvas({ padding: 0.5 });
+
+    fetch('/api/v1/landslides/gsi-geojson?limit=20000')
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
+      .then((fc) => {
+        (fc.features || []).forEach((f) => {
+          const c = f.geometry && f.geometry.coordinates;
+          if (!c || c.length < 2) return;
+          const p = f.properties || {};
+          L.circleMarker([c[1], c[0]], { renderer: canvas, radius: 4, color: '#9a3412', weight: 1, fillColor: '#f97316', fillOpacity: 0.8 })
+            .bindPopup(recordHtml(p.SLIDE_NAME || p.SLIDE_NO || 'Historic landslide (GSI)', p), { maxWidth: 360 })
+            .addTo(historicLayer);
+        });
+        layerControl.addOverlay(historicLayer, `Historic events - GSI Bharat Atlas (${fc.returned} of ${fc.matched})`);
+      })
+      .catch((error) => {
+        console.warn('[TerraSentinel] GSI historic events unavailable:', error);
+        gisMap.removeLayer(historicLayer);
+        layerControl.addOverlay(historicLayer, 'Historic events (unavailable)');
+      });
+
+    fetch('/api/v1/monitoring/stations')
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
+      .then((fc) => {
+        (fc.features || []).forEach((f) => {
+          const c = f.geometry && f.geometry.coordinates;
+          if (!c || c.length < 2) return;
+          const p = f.properties || {};
+          L.marker([c[1], c[0]], {
+            icon: L.divIcon({ className: '', html: '<div style="width:12px;height:12px;background:#2563eb;border:2px solid #fff;transform:rotate(45deg)"></div>', iconSize: [12, 12] }),
+          }).bindPopup(recordHtml(p.name || p.NAME || p.id || 'Monitoring post', p), { maxWidth: 360 }).addTo(postsLayer);
+        });
+        layerControl.addOverlay(postsLayer, `Monitoring posts (${fc.returned})`);
+      })
+      .catch((error) => {
+        console.warn('[TerraSentinel] monitoring posts unavailable:', error);
+        gisMap.removeLayer(postsLayer);
+        layerControl.addOverlay(postsLayer, 'Monitoring posts (unavailable - no data file)');
+      });
+
     // Static station readings and hazard labels were removed. Markers will be
     // added only from a future live, provenance-backed monitoring feed.
 

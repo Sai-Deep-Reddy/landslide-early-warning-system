@@ -55,8 +55,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("TerraSentinel Backend Server successfully initialized and ready.")
     
     # 2. Launch Background Automated Ingestion & Monitoring Worker
-    logger.info("Starting automated background ingestion monitoring loop...")
-    monitor_task = asyncio.create_task(ingestion_scheduler.start_monitoring_loop(interval_seconds=3600))
+    monitor_task = None
+    if settings.ENABLE_FORECAST_POLLING:
+        logger.info("Starting opt-in forecast polling; observed rainfall monitoring remains unavailable.")
+        monitor_task = asyncio.create_task(ingestion_scheduler.start_monitoring_loop(
+            interval_seconds=settings.MONITORING_INTERVAL_SECONDS))
+    else:
+        logger.info("Forecast polling disabled by configuration; no live observation adapter configured.")
 
     yield
 
@@ -161,6 +166,16 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 
 # Direct compatibility proxy for GIS endpoints (e.g. /api/susceptibility/...)
 app.include_router(direct_susceptibility_router, prefix="/api")
+
+# Research Score & Forecast Routers (Open-Meteo & XGBoost v3)
+from app.api.routes_score import router as research_score_router
+from app.api.routes_forecast import router as research_forecast_router
+app.include_router(research_score_router)
+app.include_router(research_forecast_router)
+
+# Real-data map layers: GSI / Bharat Atlas historic events + user-supplied monitoring posts
+from app.api.routes_gis_events import router as gis_events_router
+app.include_router(gis_events_router)
 
 # Legacy Compatibility & Audit Remediation Router (e.g. /api/ner-zones, /api/predict, /api/evacuation-route)
 app.include_router(legacy_router)

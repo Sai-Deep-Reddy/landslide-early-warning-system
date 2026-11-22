@@ -1,0 +1,5 @@
+xarray>=2024.1.0
+netCDF4>=1.6.0
+geopandas>=0.14.0
+shapely>=2.0.0
+pyproj>=3.6.0

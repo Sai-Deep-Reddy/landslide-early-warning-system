@@ -798,9 +798,10 @@ class ThresholdMonitor:
             # Candidate vs Active gating
             if any_breached:
                 if threshold.operational_status == "active":
-                    base_res["status"] = "active_threshold_breach"
-                    base_res["trigger_active"] = True
-                    base_res["operational_warning_eligible"] = True
+                    base_res["status"] = "research_threshold_breach"
+                    base_res["trigger_active"] = False
+                    base_res["operational_warning_eligible"] = False
+                    base_res["reason"] = "Registry status alone cannot authorise warnings; scientific and governance approval remain unmet."
                 elif fallback:
                     base_res["status"] = "provisional_fallback_breach"
                     base_res["trigger_active"] = False
@@ -860,9 +861,10 @@ class ThresholdMonitor:
 
             if is_breach:
                 if threshold.operational_status == "active":
-                    base_res["status"] = "active_threshold_breach"
-                    base_res["trigger_active"] = True
-                    base_res["operational_warning_eligible"] = True
+                    base_res["status"] = "research_threshold_breach"
+                    base_res["trigger_active"] = False
+                    base_res["operational_warning_eligible"] = False
+                    base_res["reason"] = "Registry status alone cannot authorise warnings; scientific and governance approval remain unmet."
                 elif fallback:
                     base_res["status"] = "provisional_fallback_breach"
                     base_res["trigger_active"] = True

@@ -1,10 +1,8 @@
-"""
-ml_engine.py — Monotonic Machine Learning Inference Service
-Implements Step 4 of the SIH PS26001 architecture:
-- Loads the monotonic XGBoost classifier trained on genuine cited NER landslide events.
-- Strictly bounds inference to valid training domain (slope >= 15 deg).
-- For flat terrain (slope < 15 deg), returns None to allow clean physics routing.
-- Guaranteed physical monotonicity: higher rainfall or steeper slope never reduces predicted probability.
+"""Quarantined ML inference interface.
+
+No bundled artifact is validated for inference. Both direct loading and prediction
+remain disabled until provenance-complete training, leakage-resistant evaluation
+and calibration evidence are reviewed. Missing outputs are None, never zero risk.
 """
 
 from __future__ import annotations
@@ -41,12 +39,9 @@ class MLEngine:
         self._loaded = False
 
     def _ensure_loaded(self):
-        if not self._loaded:
-            if os.path.exists(self.model_path):
-                self._model = joblib.load(self.model_path)
-                self._loaded = True
-            else:
-                self._loaded = False
+        # Even direct calls must not deserialize quarantined artifacts.
+        self._model = None
+        self._loaded = False
 
     def predict_probability(
         self,
@@ -54,10 +49,7 @@ class MLEngine:
         slope_deg: Optional[float],
         elevation_m: Optional[float]
     ) -> Optional[float]:
-        """
-        Predicts landslide failure probability from dynamic weather telemetry and terrain.
-        Returns None if slope < 15.0 deg or outside terrain coverage (physics route fallback).
-        """
+        """Return no probability while scientific validation is incomplete."""
         # The bundled artifact was trained on incomplete regional coverage and is
         # coupled to an invalid fusion model.  Do not deserialize or expose it as a
         # calibrated probability.  A future validated model will replace this gate.

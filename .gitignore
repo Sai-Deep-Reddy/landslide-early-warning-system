@@ -1,3 +1,9 @@
+# Node / Frontend
+node_modules/
+frontend-react/node_modules/
+frontend-react/dist/
+frontend_extracted/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -11,18 +17,31 @@ build/
 dist/
 *.egg-info/
 
-# Large binaries & Rasters (Do not commit large DEM/GeoTIFF)
+# Large binaries & Rasters (Do not commit large DEM/GeoTIFF/NetCDF)
 *.tif
 *.tiff
+*.nc
+*.hgt
 *.npz
 *.tar.gz
 *.zip
+terrasentinel-rebuild/
+data/raw/
+backend/app/data/dem/raw/
+backend/app/data/dem/processed/
+backend/app/data/dem/*.npz
+backend/app/data/dem/*.bak
+backend/app/data/cache/
+
+# Runtime observations and reports
+runtime/
 
 # Caches & Logs
 *.log
 .cache/
 .feature_cache.json
 .pytest_cache/
+.vercel/
 
 # Environment variables & secrets
 .env

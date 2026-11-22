@@ -35,6 +35,20 @@ def check_rate_limit(client_ip: str):
 @router.post("/feedback", response_model=FeedbackItem, status_code=status.HTTP_201_CREATED)
 async def submit_feedback(req: FeedbackCreateRequest, request: Request):
     """Submit a ground report or feedback. Persists immediately into SQLite database."""
+    from datetime import datetime, timezone
+    from urllib.parse import urlparse
+    try:
+        event_time = datetime.fromisoformat(req.event_timestamp.replace("Z", "+00:00"))
+        if event_time.tzinfo is None or event_time.utcoffset() is None:
+            raise ValueError("Timezone required")
+        if event_time > datetime.now(timezone.utc):
+            raise ValueError("Future observation")
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail="Observation timestamp must include a timezone and cannot be in the future.") from exc
+    if req.evidence_url:
+        parsed = urlparse(req.evidence_url)
+        if len(req.evidence_url) > 2048 or parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username:
+            raise HTTPException(status_code=422, detail="Evidence must be an HTTP(S) URL without embedded credentials.")
     client_ip = request.client.host if request.client else "unknown"
     check_rate_limit(client_ip)
 
@@ -53,7 +67,7 @@ async def submit_feedback(req: FeedbackCreateRequest, request: Request):
             longitude=req.longitude,
             observation_type=req.observation_type,
             event_timestamp=req.event_timestamp,
-            description=req.description.strip(),
+            description=req.description.strip() if req.description else None,
             rainfall_condition=req.rainfall_condition,
             evidence_url=req.evidence_url,
         )
@@ -64,7 +78,7 @@ async def submit_feedback(req: FeedbackCreateRequest, request: Request):
         )
         return FeedbackItem(**report)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to persist report: {e}")
+        raise HTTPException(status_code=500, detail="Report could not be saved. Check submission status before retrying.") from e
 
 
 @router.get(

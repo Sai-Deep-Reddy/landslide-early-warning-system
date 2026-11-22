@@ -22,7 +22,10 @@ COPY frontend/ ./frontend/
 COPY ml_pipeline/ ./ml_pipeline/
 
 # Persistence directory
-RUN mkdir -p /app/backend/app/data/persistence
+RUN mkdir -p /app/runtime
+ENV DATABASE_PATH=/app/runtime/terrasentinel.db
+ENV ENABLE_FORECAST_POLLING=false
+ENV MONITORING_INTERVAL_SECONDS=900
 
 # Environment settings
 ENV HOST=0.0.0.0

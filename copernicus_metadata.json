@@ -1,0 +1,1726 @@
+{
+  "source": "ESA / Airbus / DLR Copernicus Programme",
+  "dataset": "Copernicus DEM GLO-30 (COP-DEM-GLO-30)",
+  "resolution": "1 arc-second (~30 meters)",
+  "crs": "EPSG:4326",
+  "vertical_datum": "EGM2008",
+  "grid_bounds_requested": {
+    "lat_min": 21,
+    "lat_max": 29,
+    "lon_min": 88,
+    "lon_max": 97
+  },
+  "total_present_tiles": 90,
+  "tiles": {
+    "Copernicus_DSM_COG_10_N21_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E088_00_DEM.tif",
+      "lat": 21,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        21.000138888888888,
+        88.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 14806162,
+      "status": "PRESENT",
+      "sha256": "27655d1282016d838dd8e9c91a179b8e341e273d001e1dbec2bf2aa4f8c665b8"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E089_00_DEM.tif",
+      "lat": 21,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        21.000138888888888,
+        89.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 8968468,
+      "status": "PRESENT",
+      "sha256": "94b35d2eb374dd8b7dd4d79710344668d1de8ffb6d954fd14d8755b36e3430bd"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E090_00_DEM.tif",
+      "lat": 21,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        21.000138888888888,
+        90.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 4922900,
+      "status": "PRESENT",
+      "sha256": "2f5f8bc71d9e674b258a6de582529238679d64e1768f4001e23b86b39ee52e38"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E091_00_DEM.tif",
+      "lat": 21,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        21.000138888888888,
+        91.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 3867491,
+      "status": "PRESENT",
+      "sha256": "4449e6a619acf2ed0897128813c5d9ea68e4ccd98c7760588c166507953b9983"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E092_00_DEM.tif",
+      "lat": 21,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        21.000138888888888,
+        92.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 50653723,
+      "status": "PRESENT",
+      "sha256": "37672aabadf2bfaa8b9f89577e7d59e2b8f9bb30a5a808bf0399273fc6b91461"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E093_00_DEM.tif",
+      "lat": 21,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        21.000138888888888,
+        93.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46417416,
+      "status": "PRESENT",
+      "sha256": "cff1a4233bb7047644c9435b440bc5a0d5788ed07ba0ebe24723fc1ac4c15c4e"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E094_00_DEM.tif",
+      "lat": 21,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        21.000138888888888,
+        94.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45079077,
+      "status": "PRESENT",
+      "sha256": "9c433688311860fc3bab01dd2749f3b460e988eb6f5313f9ff932d41c435b3de"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E095_00_DEM.tif",
+      "lat": 21,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        21.000138888888888,
+        95.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43185814,
+      "status": "PRESENT",
+      "sha256": "1022f5c5640531b442c96d7a5d249981b99831a32d832125ad7a0423c3411f40"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E096_00_DEM.tif",
+      "lat": 21,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        21.000138888888888,
+        96.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44263638,
+      "status": "PRESENT",
+      "sha256": "354387b25758e703a269469694e3fca8cf1ae1c745b2015325ff904af5d6fa7e"
+    },
+    "Copernicus_DSM_COG_10_N21_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N21_00_E097_00_DEM.tif",
+      "lat": 21,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        21.000138888888888,
+        97.99986111111112,
+        22.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 42158024,
+      "status": "PRESENT",
+      "sha256": "cd0b6bcd9d7a9abf9250fb1e393a67b697e12f066d4f1f6065c01556e1d7cb1d"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E088_00_DEM.tif",
+      "lat": 22,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        22.000138888888888,
+        88.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 50532585,
+      "status": "PRESENT",
+      "sha256": "018d3e47ae82f12f08e22681ebbf553f3dd0ebd0a33aff248d5dd717bf9a61ed"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E089_00_DEM.tif",
+      "lat": 22,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        22.000138888888888,
+        89.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 48006919,
+      "status": "PRESENT",
+      "sha256": "77e838ba588ab5016c3f713f46a194e0a90118e673e78cd363fcc3d3191177d3"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E090_00_DEM.tif",
+      "lat": 22,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        22.000138888888888,
+        90.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44477570,
+      "status": "PRESENT",
+      "sha256": "3f20a89f6b36dc5cafe715c605bd572397a3f8b712e6c99e0dd1a63d8593231c"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E091_00_DEM.tif",
+      "lat": 22,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        22.000138888888888,
+        91.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 33057131,
+      "status": "PRESENT",
+      "sha256": "d638aa36b2bf8153fc55efdb91070257dcba6c1da8d0ebcef8680e343bb0cf1d"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E092_00_DEM.tif",
+      "lat": 22,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        22.000138888888888,
+        92.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 49849547,
+      "status": "PRESENT",
+      "sha256": "714aacd17e4ebb86e263501e98497399a4ce25a7b7bfbfea86b0f2dbcf16bac1"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E093_00_DEM.tif",
+      "lat": 22,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        22.000138888888888,
+        93.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45171500,
+      "status": "PRESENT",
+      "sha256": "85335f5557a37990d7ebb0aaeb20378c8abf23a1ebe865b46e1bbeb4c15b7e62"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E094_00_DEM.tif",
+      "lat": 22,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        22.000138888888888,
+        94.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45703547,
+      "status": "PRESENT",
+      "sha256": "cfdef570a52665a3f3a6ec02d4a0595bcf237baefa329b63f9e7ad303489b671"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E095_00_DEM.tif",
+      "lat": 22,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        22.000138888888888,
+        95.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43625617,
+      "status": "PRESENT",
+      "sha256": "8c2092b4f18fcb0d95cd28ab658be5de1abc4e0220496cadbd7abb7233ffb3c2"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E096_00_DEM.tif",
+      "lat": 22,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        22.000138888888888,
+        96.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44467170,
+      "status": "PRESENT",
+      "sha256": "0ac1d0c5beefb7aa586f7cf63e9a2e3abce3490d09150a7dc08b8e19d95018be"
+    },
+    "Copernicus_DSM_COG_10_N22_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N22_00_E097_00_DEM.tif",
+      "lat": 22,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        22.000138888888888,
+        97.99986111111112,
+        23.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43697971,
+      "status": "PRESENT",
+      "sha256": "e99b1863cdffd4eb733a77e4112c34358a382e37f714208f9a7b101f3d836ff1"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E088_00_DEM.tif",
+      "lat": 23,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        23.000138888888888,
+        88.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 50333889,
+      "status": "PRESENT",
+      "sha256": "ab09cf464f7de2f91991ed63f6e112ad063f61d155229cf91814deda19aca5ad"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E089_00_DEM.tif",
+      "lat": 23,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        23.000138888888888,
+        89.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 50883523,
+      "status": "PRESENT",
+      "sha256": "df72db4e2f875ceeb0944f72616f40cea4a31acf608d2712198d9b8d57288013"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E090_00_DEM.tif",
+      "lat": 23,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        23.000138888888888,
+        90.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 49977373,
+      "status": "PRESENT",
+      "sha256": "796469313a620e7f837f7f4fd632f0bfb9b8953d40740ded6c466d87ade4b59f"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E091_00_DEM.tif",
+      "lat": 23,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        23.000138888888888,
+        91.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 52566600,
+      "status": "PRESENT",
+      "sha256": "e13f40856eb08755407ec9aad93d2fd6a1748a3ff8b4c3fc8b2d61a45ec26b65"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E092_00_DEM.tif",
+      "lat": 23,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        23.000138888888888,
+        92.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 49693712,
+      "status": "PRESENT",
+      "sha256": "0ee4284ceb5127b883d43088a668f6d7a8d4ad0d28cd90df61087a65d284319b"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E093_00_DEM.tif",
+      "lat": 23,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        23.000138888888888,
+        93.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44870628,
+      "status": "PRESENT",
+      "sha256": "cf15b50d51b20081e3a361fa6e095421dad6d6041686ec258629766728e6504c"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E094_00_DEM.tif",
+      "lat": 23,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        23.000138888888888,
+        94.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 47113441,
+      "status": "PRESENT",
+      "sha256": "fed6eb7a607d48fe047dc2f1c21dac656c3ca3fbef6f13177842bf23317b1bb3"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E095_00_DEM.tif",
+      "lat": 23,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        23.000138888888888,
+        95.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43702148,
+      "status": "PRESENT",
+      "sha256": "315c916feb26e4ecfc45a0414e7920cf22c26e40e305711dae5b9f42f01a2183"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E096_00_DEM.tif",
+      "lat": 23,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        23.000138888888888,
+        96.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46359516,
+      "status": "PRESENT",
+      "sha256": "568142cf5d7cd42a9b01a235456fd21ee8bd0a856b098bca6ff2ab32545a3cb3"
+    },
+    "Copernicus_DSM_COG_10_N23_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N23_00_E097_00_DEM.tif",
+      "lat": 23,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        23.000138888888888,
+        97.99986111111112,
+        24.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44469000,
+      "status": "PRESENT",
+      "sha256": "a959b86c9a016f20d035f499fffb7614955c730691a897461fb1ecc4190b2910"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E088_00_DEM.tif",
+      "lat": 24,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        24.000138888888888,
+        88.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 47511557,
+      "status": "PRESENT",
+      "sha256": "4bbbe4d1f4822e02b328d5a4adfcc7802a4256c997d0a69cbb708cc4563bc216"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E089_00_DEM.tif",
+      "lat": 24,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        24.000138888888888,
+        89.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 47982814,
+      "status": "PRESENT",
+      "sha256": "6199f7e3945e56e55d7d7c2b1a98f8be3d6594a02d563d1ce20038cfc1575cb4"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E090_00_DEM.tif",
+      "lat": 24,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        24.000138888888888,
+        90.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 52148110,
+      "status": "PRESENT",
+      "sha256": "c0844a1b5b4afd72bea0b3fd192543cbae8d9c95143ec3ac05f7e6e10e80617d"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E091_00_DEM.tif",
+      "lat": 24,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        24.000138888888888,
+        91.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 51678187,
+      "status": "PRESENT",
+      "sha256": "eece884ae88329a6a1b528a702ae9f1a4d0ec193ac8e960d2fc61fcd3595a8e5"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E092_00_DEM.tif",
+      "lat": 24,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        24.000138888888888,
+        92.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 51432877,
+      "status": "PRESENT",
+      "sha256": "cc53de0e09e1c0ded3e2dcdd5d9f873dfa5c76ea1fd83676d4970f25c07ba266"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E093_00_DEM.tif",
+      "lat": 24,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        24.000138888888888,
+        93.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45757139,
+      "status": "PRESENT",
+      "sha256": "f7d0c548fdad03984da2d3631b902cbfc3ea391e5812c469ba7857576333cb55"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E094_00_DEM.tif",
+      "lat": 24,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        24.000138888888888,
+        94.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45955333,
+      "status": "PRESENT",
+      "sha256": "b2561cb314bcc4c756cc149c017544f467dd23a33f09e812f9e366994ed2d705"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E095_00_DEM.tif",
+      "lat": 24,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        24.000138888888888,
+        95.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 47345945,
+      "status": "PRESENT",
+      "sha256": "f3892d03cfc5b72bd82cf3ee526ab4bb67058684c1ff81f3c4162368c2907b46"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E096_00_DEM.tif",
+      "lat": 24,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        24.000138888888888,
+        96.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46848241,
+      "status": "PRESENT",
+      "sha256": "9d9c53dd2bc3d156cddc003211d89b0b2523631672e1372fe45df41601ce6e08"
+    },
+    "Copernicus_DSM_COG_10_N24_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N24_00_E097_00_DEM.tif",
+      "lat": 24,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        24.000138888888888,
+        97.99986111111112,
+        25.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45249832,
+      "status": "PRESENT",
+      "sha256": "5e65ea703f9403ab60362b5141126b747f3f6e12da974e2dfc4c4846c6bc7fb2"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E088_00_DEM.tif",
+      "lat": 25,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        25.000138888888888,
+        88.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 48460295,
+      "status": "PRESENT",
+      "sha256": "2de3e81afdfa83e39da48159dfe1ec875f08338f71ae240a8c2e218dfb4202dd"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E089_00_DEM.tif",
+      "lat": 25,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        25.000138888888888,
+        89.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 47335209,
+      "status": "PRESENT",
+      "sha256": "ad4099fdc2bd2136d51fe3c5a7d8c74dc7947fcd6d4fa22c19c5095557be7223"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E090_00_DEM.tif",
+      "lat": 25,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        25.000138888888888,
+        90.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 49392906,
+      "status": "PRESENT",
+      "sha256": "312dfc60f58b5d479adbbc321a13cd88ce0b182edd93a617e51bb33f24b62068"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E091_00_DEM.tif",
+      "lat": 25,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        25.000138888888888,
+        91.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46607887,
+      "status": "PRESENT",
+      "sha256": "04aa0eb3e6d1aa99ddc41c149208751f3148b40cfcac579bf6cc359ccb18a2b4"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E092_00_DEM.tif",
+      "lat": 25,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        25.000138888888888,
+        92.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45729100,
+      "status": "PRESENT",
+      "sha256": "1083206026e3a1a1734767974aae44df1d9914cf01659d1ca6faae61992e87e5"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E093_00_DEM.tif",
+      "lat": 25,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        25.000138888888888,
+        93.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46431354,
+      "status": "PRESENT",
+      "sha256": "58920ffc8d9beec81d39728e45d802f6253129b932efd6450b46989c52100f13"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E094_00_DEM.tif",
+      "lat": 25,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        25.000138888888888,
+        94.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44258521,
+      "status": "PRESENT",
+      "sha256": "5bc067bbe1af5c0f2228538eb5f18922aeda5682e8b55910da633468e452fcc7"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E095_00_DEM.tif",
+      "lat": 25,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        25.000138888888888,
+        95.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 47352127,
+      "status": "PRESENT",
+      "sha256": "a9840f071cbdcf60e4181e1910e6eff97a409490cafa16cc45215aeb471e6261"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E096_00_DEM.tif",
+      "lat": 25,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        25.000138888888888,
+        96.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46292488,
+      "status": "PRESENT",
+      "sha256": "594a9dfed8bcc7b65886e3aa5178384d2cec3af103ccbe3a3cb3a004d91847a5"
+    },
+    "Copernicus_DSM_COG_10_N25_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N25_00_E097_00_DEM.tif",
+      "lat": 25,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        25.000138888888888,
+        97.99986111111112,
+        26.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46013021,
+      "status": "PRESENT",
+      "sha256": "5267462d340d5fff8a02d0b80ffda05727b8209d5fc70273f466725f593c6c3e"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E088_00_DEM.tif",
+      "lat": 26,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        26.000138888888888,
+        88.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45543305,
+      "status": "PRESENT",
+      "sha256": "b1be77f53ab0d88e6eda51d9d37a69ceef1f84603c2224945ee2aafabd78a752"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E089_00_DEM.tif",
+      "lat": 26,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        26.000138888888888,
+        89.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46986138,
+      "status": "PRESENT",
+      "sha256": "89eb9a99c3a92f66fe837204206618a5ee66b05f05abc0dddf93a1791d969018"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E090_00_DEM.tif",
+      "lat": 26,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        26.000138888888888,
+        90.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45479791,
+      "status": "PRESENT",
+      "sha256": "a5755d2cd1ba3de59d0ec039d2030f873cb01f6b5e2abc1081abe6e447c1533f"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E091_00_DEM.tif",
+      "lat": 26,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        26.000138888888888,
+        91.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45210399,
+      "status": "PRESENT",
+      "sha256": "7c4cbc1bff6cad06c068914764fa34a36bb183528448333b8a8ac59ce2fe66ad"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E092_00_DEM.tif",
+      "lat": 26,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        26.000138888888888,
+        92.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43741793,
+      "status": "PRESENT",
+      "sha256": "270d1473c6f5b3562dda4edc31aedfbb442d7a9ad9207b64d081dc5efe425c9d"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E093_00_DEM.tif",
+      "lat": 26,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        26.000138888888888,
+        93.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44359030,
+      "status": "PRESENT",
+      "sha256": "4cb39c320d826bfe7ae577bedf5e7586589e3cadc1927ad939256d936a75a78d"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E094_00_DEM.tif",
+      "lat": 26,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        26.000138888888888,
+        94.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45535215,
+      "status": "PRESENT",
+      "sha256": "f0067b3938448f73e3a58ac22e19d754b6b7c718125ffea219bf75651e11775f"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E095_00_DEM.tif",
+      "lat": 26,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        26.000138888888888,
+        95.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 45591023,
+      "status": "PRESENT",
+      "sha256": "4a7a9731e0858ff571fe95041968df3a12c50de71198338ae2e7202722394dbb"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E096_00_DEM.tif",
+      "lat": 26,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        26.000138888888888,
+        96.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46621338,
+      "status": "PRESENT",
+      "sha256": "e915e366dd0c0cf195e569b9705388a1d7cf865217e6703dc8dfb6a9cbeb90de"
+    },
+    "Copernicus_DSM_COG_10_N26_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N26_00_E097_00_DEM.tif",
+      "lat": 26,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        26.000138888888888,
+        97.99986111111112,
+        27.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 46407350,
+      "status": "PRESENT",
+      "sha256": "cb6f1b9a8a3e3770408f9e8c4e9cde2c3c66ab054f810ea5dd9e62e628ca0e4a"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E088_00_DEM.tif",
+      "lat": 27,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        27.000138888888888,
+        88.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 41974783,
+      "status": "PRESENT",
+      "sha256": "c4ef75c1130c2c7e8e81f6afac5acfb2255a3fec134fafbf8decf5a48980d82e"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E089_00_DEM.tif",
+      "lat": 27,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        27.000138888888888,
+        89.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 41025490,
+      "status": "PRESENT",
+      "sha256": "ce9b0ef5fee989c2c1e08dc04c7d40a49c82f1f313e59cafd1588dd90b6399c5"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E090_00_DEM.tif",
+      "lat": 27,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        27.000138888888888,
+        90.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 41915667,
+      "status": "PRESENT",
+      "sha256": "cbffeb46f1651d0bc721125d501f660b4ac1d65333d19d08069333bab4afff31"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E091_00_DEM.tif",
+      "lat": 27,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        27.000138888888888,
+        91.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 42337388,
+      "status": "PRESENT",
+      "sha256": "ff55d200d7cee3d561b70cf7a87886dc96dfb0b65cb0e90648c1a9bf05925c87"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E092_00_DEM.tif",
+      "lat": 27,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        27.000138888888888,
+        92.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 42761602,
+      "status": "PRESENT",
+      "sha256": "7b5bd2ef9be1d36baf21dffb0a4128871f365706b5ce49e4db15facb7e63a441"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E093_00_DEM.tif",
+      "lat": 27,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        27.000138888888888,
+        93.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44597377,
+      "status": "PRESENT",
+      "sha256": "1cfd5c8c59a5bad631058f413e52879e84f4ebfb20ee9a53b7988e1c95f22f6d"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E094_00_DEM.tif",
+      "lat": 27,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        27.000138888888888,
+        94.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43342995,
+      "status": "PRESENT",
+      "sha256": "088f251fe4fa1b30c23b3f660b660958f10aa828b9fc92882d64e2db187312f3"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E095_00_DEM.tif",
+      "lat": 27,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        27.000138888888888,
+        95.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43495652,
+      "status": "PRESENT",
+      "sha256": "f451c33fcba687eee9fb0e9e06641f45e6ad3c9f256e798286ba89dde6541571"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E096_00_DEM.tif",
+      "lat": 27,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        27.000138888888888,
+        96.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44385572,
+      "status": "PRESENT",
+      "sha256": "ab063cf8bf7ee77e84d34f59bc30e8e218eb147418b2ef4386b9d27598e1a119"
+    },
+    "Copernicus_DSM_COG_10_N27_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N27_00_E097_00_DEM.tif",
+      "lat": 27,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        27.000138888888888,
+        97.99986111111112,
+        28.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44311077,
+      "status": "PRESENT",
+      "sha256": "986447bb485a1a9c62248db208fdea4447997eb91d40b760b8937c6e73fd8aee"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E088_00_DEM.tif",
+      "lat": 28,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        28.000138888888888,
+        88.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 36890085,
+      "status": "PRESENT",
+      "sha256": "6808c9b723946d2d063fe8c41c936c181b9962fa23b26c976482eaa750fc9cdc"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E089_00_DEM.tif",
+      "lat": 28,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        28.000138888888888,
+        89.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 37681459,
+      "status": "PRESENT",
+      "sha256": "09d26868520a643d0cab857c6f5f8b1e567360720732659a797914364eba9a56"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E090_00_DEM.tif",
+      "lat": 28,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        28.000138888888888,
+        90.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 35796572,
+      "status": "PRESENT",
+      "sha256": "012752ac3e1998cd71bfbbd7284be0b62c6b8d0295d603e31cc2ac62d7f54f19"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E091_00_DEM.tif",
+      "lat": 28,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        28.000138888888888,
+        91.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 38063097,
+      "status": "PRESENT",
+      "sha256": "8571505fb6e2d63e1c26f3ed98cb0c203ade8eafb8f9f79d88a47288f4ae0850"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E092_00_DEM.tif",
+      "lat": 28,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        28.000138888888888,
+        92.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 39441324,
+      "status": "PRESENT",
+      "sha256": "f356faafec965001e2e20334cda478b346ef568b2234e0bdffaf6f30216d0660"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E093_00_DEM.tif",
+      "lat": 28,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        28.000138888888888,
+        93.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 41830309,
+      "status": "PRESENT",
+      "sha256": "d512fb4087cd41e1f27598f7d0a85d1761e9c9b15c474e0662c63d0c38cf703a"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E094_00_DEM.tif",
+      "lat": 28,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        28.000138888888888,
+        94.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 44162505,
+      "status": "PRESENT",
+      "sha256": "9957f0f866e31d157ee7912b4487cbc61ae3a514d4131e3fafc39a21b09513f6"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E095_00_DEM.tif",
+      "lat": 28,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        28.000138888888888,
+        95.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 43813968,
+      "status": "PRESENT",
+      "sha256": "40f53ae00807f364097ec15bb63e13fe2bb7f6264890da7da50f3df731f7fc0e"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E096_00_DEM.tif",
+      "lat": 28,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        28.000138888888888,
+        96.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 42143042,
+      "status": "PRESENT",
+      "sha256": "f6653acfa4c0e719c715cae48864e0e20c8e16454e604162afa2786199afcd58"
+    },
+    "Copernicus_DSM_COG_10_N28_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N28_00_E097_00_DEM.tif",
+      "lat": 28,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        28.000138888888888,
+        97.99986111111112,
+        29.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 41048496,
+      "status": "PRESENT",
+      "sha256": "004008e8e2b919f062e5df438a18b430cfbea646bb5e8f03e5cdd51b97c70894"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E088_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E088_00_DEM.tif",
+      "lat": 29,
+      "lon": 88,
+      "bounds": [
+        87.99986111111112,
+        29.000138888888888,
+        88.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 38574840,
+      "status": "PRESENT",
+      "sha256": "64c3ded069937ecc4643ee3165f9e8ec94263b1f62ae9a5942d010de61eea668"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E089_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E089_00_DEM.tif",
+      "lat": 29,
+      "lon": 89,
+      "bounds": [
+        88.99986111111112,
+        29.000138888888888,
+        89.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 38820572,
+      "status": "PRESENT",
+      "sha256": "667e1a83b18bdc110036197ab978b147287fb21ccc31bf7083024b71b175b8e2"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E090_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E090_00_DEM.tif",
+      "lat": 29,
+      "lon": 90,
+      "bounds": [
+        89.99986111111112,
+        29.000138888888888,
+        90.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 38262669,
+      "status": "PRESENT",
+      "sha256": "ab81b23e4927acad1dd58347300e3209d3a3510cc7382c0939a6675d57988c9c"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E091_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E091_00_DEM.tif",
+      "lat": 29,
+      "lon": 91,
+      "bounds": [
+        90.99986111111112,
+        29.000138888888888,
+        91.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 38500243,
+      "status": "PRESENT",
+      "sha256": "16a6e20e81594429ee66def68c321d66ee71b81a59f5db71abf284a0cc5f8f9e"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E092_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E092_00_DEM.tif",
+      "lat": 29,
+      "lon": 92,
+      "bounds": [
+        91.99986111111112,
+        29.000138888888888,
+        92.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 39621278,
+      "status": "PRESENT",
+      "sha256": "a995c55a3c74e7d42fb0d56e2a50f576f8d8d703fd93f6e7f6d743ead7c08af7"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E093_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E093_00_DEM.tif",
+      "lat": 29,
+      "lon": 93,
+      "bounds": [
+        92.99986111111112,
+        29.000138888888888,
+        93.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 40047405,
+      "status": "PRESENT",
+      "sha256": "c7163dd3e809c02ba35299b9cad855c08427a9f70b6d6b53b6dbbeb182bdb7c3"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E094_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E094_00_DEM.tif",
+      "lat": 29,
+      "lon": 94,
+      "bounds": [
+        93.99986111111112,
+        29.000138888888888,
+        94.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 40248500,
+      "status": "PRESENT",
+      "sha256": "a91cf8ca8e47bcaf3e5c1e6f2c39d71388227fb8ab70fcf688255ff9daa81642"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E095_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E095_00_DEM.tif",
+      "lat": 29,
+      "lon": 95,
+      "bounds": [
+        94.99986111111112,
+        29.000138888888888,
+        95.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 41838101,
+      "status": "PRESENT",
+      "sha256": "b2374af9b76b2e9f5d7950f8df64295e3e76b0e73e2ee551f8d52a776b750587"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E096_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E096_00_DEM.tif",
+      "lat": 29,
+      "lon": 96,
+      "bounds": [
+        95.99986111111112,
+        29.000138888888888,
+        96.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 40087586,
+      "status": "PRESENT",
+      "sha256": "762b08d4d1f54bb29dd443f9ad65217a8ef866ddd93e163805327fc2681d38cf"
+    },
+    "Copernicus_DSM_COG_10_N29_00_E097_00_DEM.tif": {
+      "filename": "Copernicus_DSM_COG_10_N29_00_E097_00_DEM.tif",
+      "lat": 29,
+      "lon": 97,
+      "bounds": [
+        96.99986111111112,
+        29.000138888888888,
+        97.99986111111112,
+        30.000138888888888
+      ],
+      "crs": "EPSG:4326",
+      "shape": [
+        3600,
+        3600
+      ],
+      "size_bytes": 40221816,
+      "status": "PRESENT",
+      "sha256": "4cbc50cd13120d238252cf7c5020847060c3c66c97b9343ac776547ac16afc8f"
+    }
+  }
+}

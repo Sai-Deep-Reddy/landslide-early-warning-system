@@ -22,8 +22,9 @@ class LiveTelemetryProvider(BaseRainfallProvider):
         return "Point station gauge"
 
     def is_configured(self) -> bool:
-        # Strictly unconfigured unless authentic production credentials and stream endpoints are provided
-        return settings.ENABLE_LIVE_TELEMETRY
+        # An environment flag is not an implemented, authenticated observation adapter.
+        # Remain unavailable until source contracts and calibration evidence exist.
+        return False
 
     def get_status(self) -> Dict[str, Any]:
         return {

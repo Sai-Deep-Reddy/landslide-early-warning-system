@@ -56,6 +56,7 @@ import math
 import os
 from typing import Any, Dict, List, Optional, Tuple
 import pandas as pd
+from app.services.atomic_json import atomic_write_json
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 DATA_DIR = os.path.join(BASE_DIR, "backend", "app", "data", "landslides")
@@ -797,8 +798,7 @@ class LandslideInventoryService:
             json_path = os.path.join(self.output_dir, f"{filename_base}.json")
             csv_path = os.path.join(self.output_dir, f"{filename_base}.csv")
 
-            with open(json_path, "w", encoding="utf-8") as f:
-                json.dump(records, f, indent=2)
+            atomic_write_json(json_path, records)
 
             flat_rows = []
             for r in records:
@@ -837,8 +837,7 @@ class LandslideInventoryService:
 
         # Save duplicate candidates
         dup_json_path = os.path.join(self.output_dir, "duplicate_candidates.json")
-        with open(dup_json_path, "w", encoding="utf-8") as f:
-            json.dump(dup_candidates, f, indent=2)
+        atomic_write_json(dup_json_path, dup_candidates)
 
         # Record-level accounting for all 28 COOLR records with unrecorded spatial uncertainty
         unknown_acc_records_audit = []
@@ -999,8 +998,7 @@ class LandslideInventoryService:
         }
 
         report_path = os.path.join(self.output_dir, "inventory_quality_report.json")
-        with open(report_path, "w", encoding="utf-8") as f:
-            json.dump(quality_report, f, indent=2)
+        atomic_write_json(report_path, quality_report)
 
         return quality_report
 

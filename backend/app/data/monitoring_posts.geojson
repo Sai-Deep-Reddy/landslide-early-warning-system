@@ -1,0 +1,145 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [88.6065, 27.3389] },
+      "properties": {
+        "station_id": "STN_GANGTOK",
+        "name": "Gangtok",
+        "state": "Sikkim",
+        "district": "East Sikkim",
+        "latitude": 27.3389,
+        "longitude": 88.6065,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [88.5334, 27.5054] },
+      "properties": {
+        "station_id": "STN_MANGAN",
+        "name": "Mangan",
+        "state": "Sikkim",
+        "district": "North Sikkim",
+        "latitude": 27.5054,
+        "longitude": 88.5334,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [88.4667, 27.0667] },
+      "properties": {
+        "station_id": "STN_KALIMPONG",
+        "name": "Kalimpong",
+        "state": "West Bengal",
+        "district": "Kalimpong",
+        "latitude": 27.0667,
+        "longitude": 88.4667,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [91.7362, 26.1445] },
+      "properties": {
+        "station_id": "STN_GUWAHATI",
+        "name": "Guwahati",
+        "state": "Assam",
+        "district": "Kamrup Metropolitan",
+        "latitude": 26.1445,
+        "longitude": 91.7362,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [91.2868, 23.8315] },
+      "properties": {
+        "station_id": "STN_AGARTALA",
+        "name": "Agartala",
+        "state": "Tripura",
+        "district": "West Tripura",
+        "latitude": 23.8315,
+        "longitude": 91.2868,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [94.1086, 25.6751] },
+      "properties": {
+        "station_id": "STN_KOHIMA",
+        "name": "Kohima",
+        "state": "Nagaland",
+        "district": "Kohima",
+        "latitude": 25.6751,
+        "longitude": 94.1086,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [92.7176, 23.7271] },
+      "properties": {
+        "station_id": "STN_AIZAWL",
+        "name": "Aizawl",
+        "state": "Mizoram",
+        "district": "Aizawl",
+        "latitude": 23.7271,
+        "longitude": 92.7176,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [93.6053, 27.0844] },
+      "properties": {
+        "station_id": "STN_ITANAGAR",
+        "name": "Itanagar",
+        "state": "Arunachal Pradesh",
+        "district": "Papum Pare",
+        "latitude": 27.0844,
+        "longitude": 93.6053,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [91.8933, 25.5788] },
+      "properties": {
+        "station_id": "STN_SHILLONG",
+        "name": "Shillong",
+        "state": "Meghalaya",
+        "district": "East Khasi Hills",
+        "latitude": 25.5788,
+        "longitude": 91.8933,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [93.9368, 24.817] },
+      "properties": {
+        "station_id": "STN_IMPHAL",
+        "name": "Imphal",
+        "state": "Manipur",
+        "district": "Imphal West",
+        "latitude": 24.817,
+        "longitude": 93.9368,
+        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
+        "status": "OPERATIONAL"
+      }
+    }
+  ]
+}

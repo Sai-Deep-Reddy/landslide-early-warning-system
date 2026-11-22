@@ -1,0 +1,209 @@
+{
+  "status": "research_only_not_validated",
+  "note": "Small holdout (n=77), meta-learner ROC-AUC near chance. Not an operational result. Lead time not measured.",
+  "model_version": "TerraSentinel-Fusion-v3.1",
+  "dataset_version": "NASA COOLR / GLC + Sikkim Verified Events",
+  "train_period": "< 2016",
+  "test_period": ">= 2016",
+  "total_test_samples": 77,
+  "meta_learner_weights": {
+    "ML_logit": 0.122,
+    "physics_logit": -0.082,
+    "log1p_ID_ratio": 0.799
+  },
+  "metrics": {
+    "precision_pct": 13.5,
+    "recall_pct": 63.6,
+    "f1_score_pct": 22.3,
+    "roc_auc": 0.518,
+    "pr_auc": 0.177,
+    "false_alarm_rate_pct": 68.2,
+    "measured_lead_time_hours": null
+  },
+  "confusion_matrix": {
+    "tp": 7,
+    "fp": 45,
+    "fn": 4,
+    "tn": 21
+  },
+  "feature_importance_ranking": [
+    {
+      "feature": "rain_6h",
+      "importance": 0.211,
+      "percentage": 21.1
+    },
+    {
+      "feature": "max_1h_24h",
+      "importance": 0.163,
+      "percentage": 16.3
+    },
+    {
+      "feature": "soil_0_28cm",
+      "importance": 0.152,
+      "percentage": 15.2
+    },
+    {
+      "feature": "rain_7d",
+      "importance": 0.113,
+      "percentage": 11.3
+    },
+    {
+      "feature": "elevation_m",
+      "importance": 0.092,
+      "percentage": 9.2
+    },
+    {
+      "feature": "rain_24h",
+      "importance": 0.083,
+      "percentage": 8.3
+    },
+    {
+      "feature": "rain_48h",
+      "importance": 0.073,
+      "percentage": 7.3
+    },
+    {
+      "feature": "rain_72h",
+      "importance": 0.062,
+      "percentage": 6.2
+    },
+    {
+      "feature": "slope_deg",
+      "importance": 0.051,
+      "percentage": 5.1
+    }
+  ],
+  "models_comparison": [
+    {
+      "model": "I-D threshold rule (published, ratio>=1)",
+      "precision": "17.5%",
+      "recall": "90.9%",
+      "roc_auc": 0.643,
+      "roc_auc_ci": "0.466-0.804",
+      "pr_auc": 0.218,
+      "explainability": "Baseline comparator"
+    },
+    {
+      "model": "Physics FoS alone",
+      "precision": "14.3%",
+      "recall": "100.0%",
+      "roc_auc": 0.671,
+      "roc_auc_ci": "0.458-0.854",
+      "pr_auc": 0.349,
+      "explainability": "Baseline comparator"
+    },
+    {
+      "model": "XGBoost alone (monotone)",
+      "precision": "17.5%",
+      "recall": "90.9%",
+      "roc_auc": 0.53,
+      "roc_auc_ci": "0.361-0.706",
+      "pr_auc": 0.158,
+      "explainability": "Baseline comparator"
+    },
+    {
+      "model": "Old fixed blend 0.55*ML + 0.45*physics",
+      "precision": "16.1%",
+      "recall": "90.9%",
+      "roc_auc": 0.652,
+      "roc_auc_ci": "0.464-0.825",
+      "pr_auc": 0.229,
+      "explainability": "Baseline comparator"
+    },
+    {
+      "model": "Learned meta-learner (L2 logistic stacking)",
+      "precision": "13.5%",
+      "recall": "63.6%",
+      "roc_auc": 0.518,
+      "roc_auc_ci": "0.314-0.708",
+      "pr_auc": 0.177,
+      "explainability": "Learned single-source formula"
+    }
+  ],
+  "roc_curve_samples": [
+    {
+      "false_positive_rate": 0.0,
+      "true_positive_rate": 0.0
+    },
+    {
+      "false_positive_rate": 0.0152,
+      "true_positive_rate": 0.0
+    },
+    {
+      "false_positive_rate": 0.0758,
+      "true_positive_rate": 0.0
+    },
+    {
+      "false_positive_rate": 0.0758,
+      "true_positive_rate": 0.0909
+    },
+    {
+      "false_positive_rate": 0.1364,
+      "true_positive_rate": 0.0909
+    },
+    {
+      "false_positive_rate": 0.1364,
+      "true_positive_rate": 0.3636
+    },
+    {
+      "false_positive_rate": 0.4697,
+      "true_positive_rate": 0.3636
+    },
+    {
+      "false_positive_rate": 0.4697,
+      "true_positive_rate": 0.4545
+    },
+    {
+      "false_positive_rate": 0.4848,
+      "true_positive_rate": 0.4545
+    },
+    {
+      "false_positive_rate": 0.4848,
+      "true_positive_rate": 0.5455
+    },
+    {
+      "false_positive_rate": 0.6212,
+      "true_positive_rate": 0.5455
+    },
+    {
+      "false_positive_rate": 0.6212,
+      "true_positive_rate": 0.6364
+    },
+    {
+      "false_positive_rate": 0.697,
+      "true_positive_rate": 0.6364
+    },
+    {
+      "false_positive_rate": 0.7273,
+      "true_positive_rate": 0.6364
+    },
+    {
+      "false_positive_rate": 0.7727,
+      "true_positive_rate": 0.6364
+    },
+    {
+      "false_positive_rate": 0.7727,
+      "true_positive_rate": 0.7273
+    },
+    {
+      "false_positive_rate": 0.803,
+      "true_positive_rate": 0.7273
+    },
+    {
+      "false_positive_rate": 0.803,
+      "true_positive_rate": 0.9091
+    },
+    {
+      "false_positive_rate": 0.8636,
+      "true_positive_rate": 0.9091
+    },
+    {
+      "false_positive_rate": 0.8636,
+      "true_positive_rate": 1.0
+    },
+    {
+      "false_positive_rate": 1.0,
+      "true_positive_rate": 1.0
+    }
+  ]
+}

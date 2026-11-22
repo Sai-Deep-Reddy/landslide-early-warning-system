@@ -37,6 +37,18 @@ from app.services.landslide_inventory_service import (
 )
 
 
+@pytest.fixture(scope="module", autouse=True)
+def isolated_inventory_exports(tmp_path_factory):
+    """Export once per module into temporary storage, never the served inventory."""
+    from functools import lru_cache
+    from pytest import MonkeyPatch
+    with MonkeyPatch.context() as patch:
+        patch.setattr(landslide_inventory_service, "output_dir", str(tmp_path_factory.mktemp("inventory-exports")))
+        build = landslide_inventory_service.build_and_export_canonical_inventory
+        patch.setattr(landslide_inventory_service, "build_and_export_canonical_inventory", lru_cache(maxsize=1)(build))
+        yield
+
+
 def test_raw_data_manifests_integrity():
     """
     Asserts that raw data source manifests exist and record verified cryptographic hashes,

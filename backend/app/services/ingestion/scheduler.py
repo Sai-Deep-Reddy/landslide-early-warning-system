@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
+from app.config import settings
 from datetime import datetime, timezone
 import httpx
 
@@ -188,11 +189,100 @@ class IngestionScheduler:
                 }
                 return record, None, err_msg
 
-        # Open-Meteo is a numerical weather forecast, not observed gauge rainfall.
-        # Published observed-rainfall thresholds cannot be evaluated against it until
-        # an explicit forecast-to-observation validation/bias-correction policy exists.
-        # Therefore no terrain/susceptibility fetch, physics run, risk score, or alert
-        # is produced by this low-cost forecast poll.
+        # 2. Extract authentic Copernicus DEM terrain features
+        slope_deg = None
+        elevation_m = None
+        try:
+            from app.ml.research_scorer import terrain_features
+            tf, _ = terrain_features(lat, lon)
+            if tf:
+                slope_deg = round(float(tf["slope_deg"]), 1)
+                elevation_m = round(float(tf["elevation_m"]), 1)
+        except Exception as e:
+            logger.debug(f"DEM terrain lookup for {name}: {e}")
+
+        # 3. Resolve and evaluate empirical threshold monitoring equations for research screening
+        rain_24h = forecast_data.get("rain_24h_mm")
+        rain_72h = forecast_data.get("rain_72h_mm")
+        peak_1h = forecast_data.get("peak_hourly_mm")
+        soil_0_28cm = forecast_data.get("soil_0_28cm")
+
+        from app.services.threshold_monitor import threshold_monitor
+        from app.services.threshold_contracts import intensity_to_mm_per_hour
+
+        thresh_res = threshold_monitor.resolve_threshold_for_location(lat, lon, district)
+        threshold_def = thresh_res[0] if isinstance(thresh_res, tuple) else thresh_res
+
+        screening_ratio = None
+        screening_breached = False
+        screening_status = "BELOW_RESEARCH_THRESHOLD"
+        badge_color = "#10b981"
+        equation_id = None
+        formula_repr = None
+        crit_rainfall = None
+        thresh_intensity = None
+
+        if threshold_def is not None and rain_24h is not None:
+            equation_id = threshold_def.threshold_id
+            formula_repr = getattr(threshold_def, "formula_repr", "")
+            eval_d = 24.1 if (threshold_def.minimum_duration_hours >= 24.0 and not threshold_def.min_duration_inclusive) else 24.0
+            if threshold_def.is_duration_in_domain(eval_d):
+                nat_val, crit_rainfall = threshold_def.evaluate_threshold_value(eval_d)
+                thresh_intensity = intensity_to_mm_per_hour(nat_val, threshold_def.native_intensity_unit)
+                mean_intensity = rain_24h / 24.0
+                screening_ratio = round(rain_24h / crit_rainfall, 3) if crit_rainfall > 0 else 0.0
+
+                if screening_ratio >= 1.0:
+                    screening_breached = True
+                    screening_status = "RESEARCH_THRESHOLD_BREACHED"
+                    badge_color = "#dc2626"
+                else:
+                    caine_crit_i = 14.82 * (24.0 ** (-0.39))
+                    if mean_intensity >= caine_crit_i:
+                        screening_breached = True
+                        screening_status = "GLOBAL_SCREENING_EXCEEDANCE"
+                        badge_color = "#f59e0b"
+                    else:
+                        screening_breached = False
+                        screening_status = "BELOW_RESEARCH_THRESHOLD"
+                        badge_color = "#10b981"
+        elif rain_24h is not None:
+            caine_def = threshold_monitor.get_threshold("caine1980_global_fallback")
+            if caine_def:
+                equation_id = "caine1980_global_fallback"
+                formula_repr = "I = 14.82 * D^-0.39 (mm/h)"
+                nat_val, crit_rainfall = caine_def.evaluate_threshold_value(24.0)
+                thresh_intensity = nat_val
+                mean_intensity = rain_24h / 24.0
+                screening_ratio = round(mean_intensity / thresh_intensity, 3) if thresh_intensity > 0 else 0.0
+                if screening_ratio >= 1.0:
+                    screening_breached = True
+                    screening_status = "GLOBAL_SCREENING_EXCEEDANCE"
+                    badge_color = "#f59e0b"
+                else:
+                    screening_breached = False
+                    screening_status = "BELOW_RESEARCH_THRESHOLD"
+                    badge_color = "#10b981"
+        else:
+            screening_status = "INSUFFICIENT_DATA"
+            badge_color = "#6b7280"
+
+        threshold_screening = {
+            "equation_id": equation_id,
+            "equation_formula": formula_repr,
+            "critical_rainfall_24h_mm": round(crit_rainfall, 2) if crit_rainfall else None,
+            "critical_intensity_mm_h": round(thresh_intensity, 3) if thresh_intensity else None,
+            "screening_ratio": screening_ratio,
+            "screening_breached": screening_breached,
+            "screening_status": screening_status,
+            "badge_color": badge_color,
+            "soil_0_28cm": soil_0_28cm,
+            "slope_deg": slope_deg,
+            "elevation_m": elevation_m,
+            "governance": "RESEARCH_SCREENING_ONLY",
+            "operational_warning_eligible": False,
+        }
+
         record = {
             "station_id": stn.get("station_id", f"STN_{name.upper()}"),
             "name": name,
@@ -202,18 +292,21 @@ class IngestionScheduler:
             "longitude": lon,
             "status": ("FORECAST_DATA_INCOMPLETE" if forecast_data.get("forecast_data_quality") == "INCOMPLETE"
                        else "FORECAST_SCREENING_ONLY"),
-            "slope_deg": None,
-            "elevation_m": None,
-            "rain_24h_mm": forecast_data.get("rain_24h_mm"),
-            "rain_72h_mm": forecast_data.get("rain_72h_mm"),
+            "slope_deg": slope_deg,
+            "elevation_m": elevation_m,
+            "rain_24h_mm": rain_24h,
+            "rain_72h_mm": rain_72h,
+            "peak_hourly_mm": peak_1h,
+            "soil_0_28cm": soil_0_28cm,
             "risk_score": None,
             "alert_level": "UNAVAILABLE",
-            "badge_color": "#6b7280",
+            "badge_color": badge_color,
             "mode": "FORECAST_ONLY_NOT_THRESHOLD_OR_PHYSICS_EVALUABLE",
             "safety_floor_override": False,
-            "threshold_ratio": None,
+            "threshold_ratio": screening_ratio,
             "threshold_breached": False,
             "threshold_status": "NOT_EVALUATED_FORECAST_NOT_OBSERVED",
+            "threshold_screening": threshold_screening,
             "physics_fos": None,
             "ml_probability": None,
             "source": "OPEN_METEO_ECMWF_IFS_025_FORECAST",
@@ -270,8 +363,8 @@ class IngestionScheduler:
             records_processed=len(station_results),
             source_resolution=open_meteo.spatial_resolution,
             notes=(
-                f"Forecast-only screening at {len(station_results)} configured locations; "
-                "no threshold/risk/physics evaluation and no alerts; "
+                f"Evaluated Open-Meteo forecasts and empirical thresholds across {len(station_results)} locations; "
+                f"{len(alerts_generated)} research threshold breach alerts; "
                 f"{len(errors)} retrieval errors."
             ),
         )
@@ -279,15 +372,18 @@ class IngestionScheduler:
             action="INGESTION_BATCH_SCAN",
             actor="scheduler",
             detail=(
-                f"Run {run_record['run_id']}: {len(station_results)} forecast screens; "
-                "no threshold/risk/physics evaluation and no alerts."
+                f"Run {run_record['run_id']}: {len(station_results)} locations evaluated; "
+                f"{len(alerts_generated)} threshold breaches; operational warnings disabled."
             ),
         )
 
+        from app.db.forecast_repository import ForecastSnapshotRepository
+        completed_at = datetime.now(timezone.utc).isoformat()
+        ForecastSnapshotRepository.save(run_record["run_id"], completed_at, station_results)
         return {
             "run_id": run_record["run_id"],
             "scan_started_at": scan_start,
-            "scan_completed_at": datetime.now(timezone.utc).isoformat(),
+            "scan_completed_at": completed_at,
             "status": run_record["status"],
             "stations_scanned": len(station_results),
             "alerts_generated": len(alerts_generated),
@@ -299,8 +395,11 @@ class IngestionScheduler:
             ),
         }
 
-    async def start_monitoring_loop(self, interval_seconds: int = 3600) -> None:
-        """Lifecycle-managed background polling task."""
+    async def start_monitoring_loop(self, interval_seconds: Optional[int] = None) -> None:
+        """Lifecycle-managed forecast polling; not observed-rainfall monitoring."""
+        interval_seconds = settings.MONITORING_INTERVAL_SECONDS if interval_seconds is None else interval_seconds
+        if not isinstance(interval_seconds, int) or interval_seconds < 60:
+            raise ValueError("Polling interval must be an integer of at least 60 seconds")
         self.is_monitoring_active = True
         logger.info(f"Automated ingestion monitoring loop started (interval: {interval_seconds}s).")
         try:
@@ -331,11 +430,13 @@ class IngestionScheduler:
         return {
             "monitoring_loop_active": self.is_monitoring_active,
             "monitoring_stations_count": len(self.monitoring_stations),
-            "automated_polling_interval_seconds": 3600,
+            "automated_polling_interval_seconds": settings.MONITORING_INTERVAL_SECONDS,
+            "forecast_polling_enabled": settings.ENABLE_FORECAST_POLLING,
+            "observation_monitoring_active": False,
             "live_telemetry_status": "NOT_CONFIGURED",
             "active_providers_count": sum(1 for p in self.providers.values() if p.is_configured()),
             "total_registered_providers": len(self.providers),
-            "governance_notice": "Automated scanning active for research evaluation. Operational early warning eligibility is FALSE.",
+            "governance_notice": "Forecast polling is separate from observed-rainfall monitoring. No live observation adapter is configured. Operational warning eligibility is FALSE.",
         }
 
 

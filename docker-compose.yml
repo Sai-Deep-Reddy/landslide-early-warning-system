@@ -8,17 +8,19 @@ services:
     container_name: terrasentinel_lews_api
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - HOST=0.0.0.0
       - PORT=8000
       - ENVIRONMENT=production
       - DEBUG=false
       - CORS_ORIGINS=http://localhost:8000,http://127.0.0.1:8000,http://localhost:3000
-      - DATABASE_PATH=/app/backend/app/data/persistence/terrasentinel.db
+      - DATABASE_PATH=/app/runtime/terrasentinel.db
       - ENABLE_LIVE_TELEMETRY=false
+      - ENABLE_FORECAST_POLLING=false
+      - MONITORING_INTERVAL_SECONDS=900
     volumes:
-      - terrasentinel_data:/app/backend/app/data/persistence
+      - terrasentinel_research_runtime:/app/runtime
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health/live"]
       interval: 30s
@@ -26,5 +28,7 @@ services:
       retries: 3
 
 volumes:
+  terrasentinel_research_runtime:
+    driver: local
   terrasentinel_data:
     driver: local

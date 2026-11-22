@@ -1,0 +1,110 @@
+{
+  "run": "core_plus_supplementary",
+  "rows": 458,
+  "positives": 248,
+  "split_counts": {
+    "train_2010_2014": {
+      "n": 271,
+      "pos": 130
+    },
+    "val_2015": {
+      "n": 103,
+      "pos": 77
+    },
+    "test_2016_2017": {
+      "n": 84,
+      "pos": 41
+    }
+  },
+  "best_iteration": 64,
+  "test_raw": {
+    "n": 84,
+    "positives": 41,
+    "low_positive_flag": false,
+    "roc_auc": 0.8049,
+    "pr_auc": 0.7383,
+    "brier": 0.181,
+    "base_rate": 0.4881
+  },
+  "test_calibrated": {
+    "n": 84,
+    "positives": 41,
+    "low_positive_flag": false,
+    "roc_auc": 0.8049,
+    "pr_auc": 0.7383,
+    "brier": 0.2049,
+    "base_rate": 0.4881
+  },
+  "baselines_test_auc": {
+    "rain_sum_3d": 0.8332,
+    "rain_sum_30d": 0.8434,
+    "slope_deg": 0.6064,
+    "elevation_m": 0.5235
+  },
+  "test_positive_slices": {
+    "core_northeast": {
+      "test_positives": 38,
+      "low_positive_flag": false
+    },
+    "supplementary": {
+      "test_positives": 3,
+      "low_positive_flag": true
+    }
+  },
+  "reliability_test": [
+    {
+      "bin": "(0.2, 0.4]",
+      "n": 20,
+      "mean_pred": 0.327,
+      "obs_rate": 0.05
+    },
+    {
+      "bin": "(0.4, 0.6]",
+      "n": 10,
+      "mean_pred": 0.5,
+      "obs_rate": 0.3
+    },
+    {
+      "bin": "(0.6, 0.8]",
+      "n": 20,
+      "mean_pred": 0.689,
+      "obs_rate": 0.55
+    },
+    {
+      "bin": "(0.8, 1.0]",
+      "n": 34,
+      "mean_pred": 0.9,
+      "obs_rate": 0.765
+    }
+  ],
+  "permutation_importance_test_auc": {
+    "rain_sum_30d": 0.0649,
+    "rain_sum_1d": 0.0393,
+    "rain_sum_3d": 0.0048,
+    "rain_max_2d": 0.0034,
+    "rain_sum_7d": 0.0021,
+    "aspect_cos": 0.0018,
+    "rain_max_3d": 0.0005,
+    "rain_max_14d": 0.0004,
+    "rain_max_1d": 0.0003,
+    "rain_sum_2d": -0.0001,
+    "rain_max_7d": -0.0002,
+    "elevation_m": -0.0002,
+    "aspect_sin": -0.0006,
+    "slope_deg": -0.0012,
+    "rain_sum_14d": -0.0016,
+    "rain_max_30d": -0.0028
+  },
+  "spatial_block_cv": {
+    "blocks": 119,
+    "folds": 5,
+    "n": 458,
+    "positives": 248,
+    "low_positive_flag": false,
+    "roc_auc": 0.8171,
+    "pr_auc": 0.8059,
+    "brier": 0.1706,
+    "base_rate": 0.5415
+  },
+  "unit_note": "Probabilities are relative to a 2:1-style background sample, NOT real-world landslide probability."
+}

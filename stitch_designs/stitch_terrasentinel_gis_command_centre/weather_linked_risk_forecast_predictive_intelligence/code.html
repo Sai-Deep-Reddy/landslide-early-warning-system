@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-sm text-body-sm text-on-surface antialiased"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary": "#006a61",
+          "on-tertiary-fixed": "#001e2c",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#86f2e4",
+          "on-tertiary-container": "#0094c8",
+          "on-primary-container": "#7a8ca6",
+          "tertiary-fixed": "#c4e7ff",
+          "surface-container-low": "#f1f4f7",
+          "on-tertiary-fixed-variant": "#004c69",
+          "on-tertiary": "#ffffff",
+          "tertiary-fixed-dim": "#7bd0ff",
+          "on-background": "#181c1e",
+          "on-secondary-fixed": "#00201d",
+          "primary-fixed": "#d3e4ff",
+          "surface-container-lowest": "#ffffff",
+          "primary-fixed-dim": "#b5c8e4",
+          "on-secondary-fixed-variant": "#005049",
+          "on-surface": "#181c1e",
+          "error": "#ba1a1a",
+          "background": "#f7fafd",
+          "surface-bright": "#f7fafd",
+          "tertiary": "#000f18",
+          "on-error-container": "#93000a",
+          "secondary-fixed-dim": "#6bd8cb",
+          "surface-container-highest": "#e0e3e6",
+          "primary": "#000e20",
+          "outline": "#74777d",
+          "on-primary-fixed": "#081c32",
+          "outline-variant": "#c4c6cd",
+          "error-container": "#ffdad6",
+          "surface-variant": "#e0e3e6",
+          "inverse-primary": "#b5c8e4",
+          "tertiary-container": "#002637",
+          "surface": "#f7fafd",
+          "on-secondary-container": "#006f66",
+          "on-error": "#ffffff",
+          "surface-container-high": "#e5e8eb",
+          "on-primary-fixed-variant": "#364860",
+          "surface-tint": "#4e6078",
+          "surface-dim": "#d7dadd",
+          "inverse-surface": "#2d3133",
+          "inverse-on-surface": "#eef1f4",
+          "on-primary": "#ffffff",
+          "surface-container": "#ebeef1",
+          "secondary-fixed": "#89f5e7",
+          "primary-container": "#11243a",
+          "on-surface-variant": "#44474d"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "gutter-dense": "0.5rem",
+          "space-xl": "1.5rem",
+          "margin": "1.5rem",
+          "space-md": "0.75rem",
+          "space-xs": "0.25rem",
+          "margin-mobile": "1rem",
+          "space-lg": "1rem",
+          "gutter": "1rem"
+        },
+        "fontFamily": {
+          "label-telemetry-micro": [
+            "JetBrains Mono"
+          ],
+          "label-code": [
+            "JetBrains Mono"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "headline-xl": [
+            "Inter"
+          ],
+          "headline-xl-mobile": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "title-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "label-telemetry-micro": [
+            "10px",
+            {
+              "lineHeight": "12px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-code": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-xl-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "title-md": [
+            "15px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      }
+    }
+  }</script><div class="fixed top-0 left-0 right-0 z-50 flex flex-col"><aside class="h-6 bg-tertiary text-on-tertiary px-margin flex items-center justify-between font-label-telemetry-micro text-label-telemetry-micro uppercase tracking-wider"><div class="flex items-center gap-space-md truncate"><span class="flex items-center gap-space-xs text-tertiary-fixed"><span class="material-symbols-outlined text-[13px]">policy</span>Ministry of Development of North Eastern Region (MDoNER) | SIH26001 · Landslide Early Warning System</span><span class="text-outline">|</span><span class="text-surface-container-high">PHYSICS ENGINE: RESEARCH ONLY</span><span class="text-outline">|</span><span class="text-surface-container-high">ML MODEL: NOT TRAINED</span><span class="text-outline">|</span><span class="text-error-container">OPERATIONAL WARNING: FALSE (DEMO MODE)</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-tertiary-container px-space-xs py-[2px] rounded text-secondary-fixed border border-secondary/30"><span class="h-1.5 w-1.5 rounded-full bg-secondary-fixed animate-pulse"></span><span>SYNC: ALL CACHED (ONLINE)</span></div></div></aside><header class="h-14 bg-surface-container-lowest border-b border-outline-variant/60 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md min-w-[280px]"><img alt="TerraSentinel Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAHs94Kq6YufMNqhJkjjqbFKCp6nWywCYXE6EuF7jncymKzmOVHO4n9mcAtwT4Gr-p8DqOKrprnbhtBaqd108IKigawG27jqEbbRsf_3ct6l6y5r4FpxrF-gRaSdb5gx-6lULJiSPJxCE_ny_isRzDT6hvbOIyppHPTnAp4oaRHqmU2_7t7OVuTXmqQrltHJDnRP5rZ9DoHJoh7S2J7HlkFCd6PT3WorJBe9T0APriC"/><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">TerraSentinel</span><span class="bg-primary-container text-on-primary-fixed font-label-telemetry-micro text-label-telemetry-micro px-space-xs py-[1px] rounded border border-outline-variant/30">NE COMMAND</span></div><span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase tracking-wider">Northeast Geospatial Center</span></div></div><div class="flex-1 max-w-3xl flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">public</span><span class="font-body-sm text-body-sm font-semibold text-on-surface">NE India (8 States)</span></div><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">map</span><span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">All 8 States (Arunachal, Assam...)</span><span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">layers</span><span class="font-body-sm text-body-sm text-on-surface">Districts: Multi-Select</span><span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div><div class="flex-1 flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">search</span><input class="w-full bg-transparent border-0 p-0 font-body-sm text-body-sm text-on-surface focus:outline-none placeholder:text-outline" placeholder="Search lat, long, corridor (NH-29, NH-10), village, or sensor node..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container border border-secondary/40 px-space-sm py-space-xs rounded"><span class="material-symbols-outlined text-[16px] text-secondary">sensors</span><span class="font-label-telemetry-micro text-label-telemetry-micro text-secondary font-semibold">STREAMS: 6/8 CONNECTED</span></div><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant cursor-pointer hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">translate</span><span class="font-label-code text-label-code text-on-surface">ENG</span><span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div><button class="relative p-space-xs rounded border border-outline-variant/70 hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-0 right-0 bg-error text-on-error font-label-telemetry-micro text-label-telemetry-micro px-1 py-[1px] rounded-full">3</span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col text-right"></div><div class="relative"></div></div></div></header></div><aside class="fixed left-0 top-20 bottom-0 w-72 bg-primary-container text-on-primary-container z-40 flex flex-col justify-between border-r border-outline-variant/30 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex-1 flex flex-col overflow-y-auto px-space-sm py-space-md"><div class="px-space-sm mb-space-sm font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-primary-container tracking-wider flex items-center justify-between border-b border-outline-variant/20 pb-space-xs"><span>Telemetry &amp; Missions</span><span class="material-symbols-outlined text-[14px]">satellite_alt</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-lowest text-primary font-semibold border-secondary shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="overview" href="#"><span class="font-body-sm text-body-sm">Overview Dashboard</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="live-gis-map" href="#"><span class="font-body-sm text-body-sm">Live GIS Risk Map</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="environmental-monitoring" href="#"><span class="font-body-sm text-body-sm">Environmental Sensors</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="road-infrastructure" href="#"><span class="font-body-sm text-body-sm">Corridors &amp; Highways</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="risk-forecast" href="#"><span class="font-body-sm text-body-sm">Weather-Linked Forecast</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="alerts-notifications" href="#"><span class="font-body-sm text-body-sm">Early Warnings</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="field-reports" href="#"><span class="font-body-sm text-body-sm">Field Incident Reports</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="emergency-prioritisation" href="#"><span class="font-body-sm text-body-sm">Emergency Prioritisation</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="satellite-terrain" href="#"><span class="font-body-sm text-body-sm">Satellite &amp; DEM</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="system-status" href="#"><span class="font-body-sm text-body-sm">Data Streams &amp; Health</span></a></nav></div><div class="p-space-sm bg-tertiary-container/60 border-t border-outline-variant/20 flex flex-col gap-space-sm"><div class="bg-primary-container p-space-sm rounded border border-outline-variant/30"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-primary-container">Active Operational View</span><span class="material-symbols-outlined text-[14px] text-secondary">toggle_on</span></div><div class="flex items-center justify-between text-on-primary font-body-sm text-body-sm font-semibold"><span>Command Centre</span><span class="material-symbols-outlined text-[16px]">unfold_more</span></div></div><div class="flex items-center gap-space-xs font-label-telemetry-micro text-label-telemetry-micro text-on-primary-container px-space-xs"><span class="h-1.5 w-1.5 rounded-full bg-secondary-fixed"></span><span>Queue: 0 pending | Sync 4m ago</span></div><button class="flex items-center justify-between w-full px-space-sm py-space-xs rounded bg-tertiary-container border border-outline-variant/40 text-on-tertiary font-label-code text-label-code hover:bg-primary hover:border-secondary transition-colors"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">dock_to_left</span>Dock Console</span><span class="material-symbols-outlined text-[14px]">chevron_left</span></button></div></aside><div class="pl-72"><main class="relative pt-20 w-full min-h-screen bg-surface px-margin pb-margin"><div class="flex flex-col w-full">
+<div class="mb-space-lg flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs font-label-telemetry-micro text-label-telemetry-micro text-secondary font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[15px]">radar</span>
+<span>Hydro-Meteorological Geohazard Modeling System // SIH-26001</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant font-normal">Sub-System: Kinematic Slope Projections</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Weather-Linked Predictive Landslide Risk Forecast</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Ensemble meteorological forecasting, antecedent soil saturation modeling, and kinematic slope vulnerability projections (0–72 Hours).</p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 bg-surface-container-high rounded text-on-surface font-label-code text-label-code">
+<span class="material-symbols-outlined text-[15px] text-secondary">update</span>
+          Cycle: 12:00 UTC Assimilation
+        </span>
+<button class="inline-flex items-center gap-1.5 px-space-md py-1.5 bg-primary text-on-primary rounded font-title-md text-title-md hover:bg-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+          Export GeoTIFF NetCDF
+        </button>
+</div>
+</div>
+</div>
+<div class="mb-space-lg bg-surface-container-low rounded-lg p-space-sm flex flex-col lg:flex-row lg:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start sm:items-center gap-space-sm">
+<div class="p-2 bg-error text-on-error rounded shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">science</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-label-telemetry-micro text-label-telemetry-micro uppercase">
+<span class="font-bold text-error tracking-wide">PHYSICS ENGINE: RESEARCH ONLY</span>
+<span class="text-outline">|</span>
+<span class="text-on-surface font-semibold">ML PREDICTION MODEL: EXPERIMENTAL (TRAINING REVISION V1.4)</span>
+<span class="text-outline">|</span>
+<span class="text-error font-bold">OPERATIONAL WARNING ELIGIBILITY: FALSE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Automated numerical output. Human verification by SASE / GSI duty geophysicist required prior to public evacuation dissemination.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 bg-surface-container-lowest px-space-md py-1.5 rounded">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-error"></span>
+</span>
+<span class="font-label-code text-label-code font-bold text-on-surface">BAY OF BENGAL MONSOON SURGE: ACTIVE</span>
+</div>
+<span class="h-3 w-px bg-surface-container-highest"></span>
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-secondary font-semibold uppercase">HORIZON: 72H SYNTHESIS</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter mb-space-xl">
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-error"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase font-semibold">72h Precip Inundation</span>
+<span class="material-symbols-outlined text-[18px] text-error">water_drop</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">348 <span class="text-title-md font-body-sm text-on-surface-variant">mm Max</span></div>
+<div class="font-body-sm text-body-sm text-error font-medium mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+          +42% over critical saturation
+        </div>
+</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant truncate">
+        Mawsynram–Sohra Crest Axis
+      </div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-error"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase font-semibold">Basin Pore Pressure</span>
+<span class="material-symbols-outlined text-[18px] text-error">speed</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">&gt;85 <span class="text-title-md font-body-sm text-on-surface-variant">kPa</span></div>
+<div class="font-body-sm text-body-sm text-error font-medium mt-0.5">
+          18 Sub-catchments at Critical
+        </div>
+</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant truncate">
+        Basal Liquefaction Threshold Met
+      </div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-on-tertiary-container"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase font-semibold">Peak Failure Window</span>
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">timer</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">T+18h <span class="text-title-md font-body-sm text-on-surface-variant">to</span> T+36h</div>
+<div class="font-body-sm text-body-sm text-secondary font-medium mt-0.5">
+          Convective Cell Transit
+        </div>
+</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant truncate">
+        IMD Doppler Radar Cross-Sync
+      </div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-error"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase font-semibold">Endangered Corridors</span>
+<span class="material-symbols-outlined text-[18px] text-error">alt_route</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">4 Links <span class="text-title-md font-body-sm text-on-surface-variant">High Risk</span></div>
+<div class="font-body-sm text-body-sm text-error font-medium mt-0.5">
+          NH-10, NH-29, NH-54, NH-102B
+        </div>
+</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant truncate">
+        Strategic Border Lifelines
+      </div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase font-semibold">Ensemble Agreement</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">stacked_line_chart</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">88.4% <span class="text-title-md font-body-sm text-on-surface-variant">Conf.</span></div>
+<div class="font-body-sm text-body-sm text-secondary font-medium mt-0.5">
+          ECMWF + GFS + NCUM
+        </div>
+</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant truncate">
+        Radar Assimilated (Spread ±4.1%)
+      </div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-space-xl">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-lg shadow-sm p-space-md flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-sm gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">map</span>
+<span class="font-title-md text-title-md text-primary font-bold">72-Hour Risk Trajectory &amp; Isohyet Map</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span> Low
+            </span>
+<span class="flex items-center gap-1 font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary-fixed-dim"></span> Mod
+            </span>
+<span class="flex items-center gap-1 font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-on-tertiary-container"></span> High
+            </span>
+<span class="flex items-center gap-1 font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span> Critical
+            </span>
+</div>
+</div>
+<div class="my-space-sm bg-surface-container-low p-space-sm rounded flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-label-code text-label-code">
+<span class="text-on-surface-variant uppercase">Forecast Horizon:</span>
+<span class="font-bold text-primary" id="forecast-step-label">T+24 Hours (Peak Convective Front)</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="step-btn px-2.5 py-1 text-xs font-semibold rounded bg-surface-container-highest text-on-surface hover:bg-secondary hover:text-on-secondary transition-all" data-step="0">T+0h</button>
+<button class="step-btn px-2.5 py-1 text-xs font-semibold rounded bg-surface-container-highest text-on-surface hover:bg-secondary hover:text-on-secondary transition-all" data-step="12">T+12h</button>
+<button class="step-btn px-2.5 py-1 text-xs font-semibold rounded bg-primary text-on-primary hover:bg-secondary hover:text-on-secondary transition-all" data-step="24">T+24h</button>
+<button class="step-btn px-2.5 py-1 text-xs font-semibold rounded bg-surface-container-highest text-on-surface hover:bg-secondary hover:text-on-secondary transition-all" data-step="48">T+48h</button>
+<button class="step-btn px-2.5 py-1 text-xs font-semibold rounded bg-surface-container-highest text-on-surface hover:bg-secondary hover:text-on-secondary transition-all" data-step="72">T+72h</button>
+<div class="flex-1 ml-2">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" id="time-slider" max="72" min="0" step="12" type="range" value="24"/>
+</div>
+</div>
+</div>
+<div class="relative w-full h-72 rounded overflow-hidden shadow-inner flex items-center justify-center bg-surface-container">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-location="Shillong, Meghalaya, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDS5uCBkW1E0MY6PtGllzHTcwiSGhouGu7RRQmKq8bpk1OGrmbYCNQFs2Y2Zkn-8AX-c4MZxNAyvOCeRjqbTJIFSiv4uZU2fOHXybKlPshs5ZsUlrUS14TB__Knf9tQRe53jCHdwhw80DZcfrDgDU3rm6Zqea24Z-MSeVZPOeE8TddYiaQaRQuMyHA46oAyREdeBtBGHnUkW-Npun2A-2gm0c62ji_H59rE0LBWe34')"></div>
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[0.5px]"></div>
+<div class="absolute inset-0 pointer-events-none p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1.5 rounded shadow-sm flex flex-col gap-0.5">
+<span class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-surface-variant">Isohyet Precipitation Contour Overlays</span>
+<span class="font-label-code text-label-code font-bold text-primary">Cherrapunji–Kohima Shear Axis</span>
+</div>
+<div class="bg-surface-container-lowest/90 backdrop-blur-md px-2 py-1 rounded shadow-sm flex items-center gap-1 font-label-telemetry-micro text-label-telemetry-micro">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-semibold text-error">CONVECTIVE CELLS ACTIVE</span>
+</div>
+</div>
+<div class="relative w-full h-full flex items-center justify-center">
+<svg class="w-full h-full" fill="none" viewbox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+<path class="text-secondary" d="M 40,160 Q 150,110 260,140 T 480,90" fill="none" opacity="0.6" stroke="currentColor" stroke-dasharray="4 2" stroke-width="2.5"></path>
+<path class="text-tertiary-fixed-dim" d="M 60,190 Q 170,120 280,160 T 490,110" fill="none" opacity="0.7" stroke="currentColor" stroke-dasharray="5 3" stroke-width="3"></path>
+<ellipse class="text-error" cx="230" cy="115" fill="currentColor" fill-opacity="0.25" rx="75" ry="42" stroke="currentColor" stroke-width="1.5"></ellipse>
+<ellipse class="text-error" cx="230" cy="115" fill="currentColor" fill-opacity="0.45" rx="42" ry="24" stroke="currentColor" stroke-width="1.5"></ellipse>
+<ellipse class="text-on-tertiary-container" cx="370" cy="85" fill="currentColor" fill-opacity="0.25" rx="55" ry="32" stroke="currentColor" stroke-width="1.5"></ellipse>
+<circle class="text-error" cx="230" cy="115" fill="currentColor" r="4"></circle>
+<text class="font-label-code text-[11px] font-bold" fill="#181c1e" style="paint-order: stroke; stroke: #fff; stroke-width: 2px;" x="240" y="118">Pagla Pahar (NH-29)</text>
+<circle class="text-error" cx="150" cy="140" fill="currentColor" r="4"></circle>
+<text class="font-label-code text-[11px] font-bold" fill="#181c1e" style="paint-order: stroke; stroke: #fff; stroke-width: 2px;" x="90" y="135">Mawkdok (Meghalaya)</text>
+<circle class="text-on-tertiary-container" cx="370" cy="85" fill="currentColor" r="4"></circle>
+<text class="font-label-code text-[11px] font-bold" fill="#181c1e" style="paint-order: stroke; stroke: #fff; stroke-width: 2px;" x="380" y="88">Kohima South Spur</text>
+</svg>
+</div>
+<div class="bg-surface-container-lowest/90 backdrop-blur-md px-2 py-1 rounded shadow-sm self-end font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+              Grid Resolution: 3km x 3km WRF Downscaled
+            </div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-1.5 font-label-code text-label-code text-primary font-bold">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">monitoring</span>
+<span>Forecast Accumulated Rain vs. Empirical Failure Threshold (Caine 1980 / GSI Standard)</span>
+</div>
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-error uppercase font-semibold">T+26h Intersection Hazard</span>
+</div>
+<div class="w-full h-36 bg-surface-container-low rounded p-2 relative flex flex-col justify-end">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 460 110">
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="40" x2="40" y1="10" y2="90"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="40" x2="450" y1="90" y2="90"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.5" x1="40" x2="450" y1="30" y2="30"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.5" x1="40" x2="450" y1="60" y2="60"></line>
+<path class="text-on-surface-variant" d="M 40,75 L 120,65 L 200,52 L 280,38 L 360,25 L 440,12" fill="none" stroke="currentColor" stroke-dasharray="4 2" stroke-width="1.5"></path>
+<text class="text-on-surface-variant font-label-telemetry-micro text-[9px]" fill="currentColor" x="320" y="20">GSI Failure Threshold (I-D Curve)</text>
+<path class="text-error" d="M 40,88 Q 120,86 180,72 T 260,32 T 340,15 T 440,8 L 440,90 L 40,90 Z" fill="currentColor" fill-opacity="0.15"></path>
+<path class="text-error" d="M 40,88 Q 120,86 180,72 T 260,32 T 340,15 T 440,8" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+<circle class="text-error" cx="245" cy="45" fill="currentColor" r="4"></circle>
+<line class="text-error" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="245" x2="245" y1="15" y2="90"></line>
+<rect class="text-primary" fill="currentColor" height="18" rx="2" width="95" x="250" y="28"></rect>
+<text class="font-label-telemetry-micro text-[9px] font-bold" fill="#ffffff" x="254" y="40">SLOPE FAILURE PROB &gt; 82%</text>
+</svg>
+<div class="flex justify-between px-8 font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+<span>T+0h</span>
+<span>T+12h</span>
+<span class="text-error font-bold">T+24h (Critical Window)</span>
+<span>T+48h</span>
+<span>T+72h</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-lg shadow-sm p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-error">analytics</span>
+<span class="font-title-md text-title-md text-primary font-bold">Explainable AI Diagnostic</span>
+</div>
+<span class="px-2 py-0.5 bg-error text-on-error rounded font-label-telemetry-micro text-label-telemetry-micro font-bold uppercase">Critical Priority</span>
+</div>
+<div class="mt-space-sm bg-surface-container-low p-space-sm rounded flex items-center justify-between">
+<div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-surface-variant">Focus Vulnerability Sector</div>
+<div class="font-title-md text-title-md font-bold text-primary">Chumukedima – Pagla Pahar Sector</div>
+<div class="font-label-code text-label-code text-on-surface-variant">Corridor: NH-29 (Dimapur–Kohima Lifeline)</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[28px]">terrain</span>
+</div>
+<div class="mt-space-md">
+<div class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-surface-variant font-bold mb-space-xs">
+            Multi-Parameter Attribution Breakdown
+          </div>
+<div class="space-y-space-sm">
+<div>
+<div class="flex justify-between items-center text-body-sm font-body-sm mb-1">
+<span class="font-semibold text-primary">Rainfall Rate &amp; Duration (46%)</span>
+<span class="font-label-code text-label-code text-error font-bold">142 mm / 24h</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 46%;"></div>
+</div>
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Exceeds 10-year return period intensity threshold</span>
+</div>
+<div>
+<div class="flex justify-between items-center text-body-sm font-body-sm mb-1">
+<span class="font-semibold text-primary">Antecedent Soil Saturation (31%)</span>
+<span class="font-label-code text-label-code text-error font-bold">91.2% VWC</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 31%;"></div>
+</div>
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Near-complete saturation; basal shear strength degraded by 64%</span>
+</div>
+<div>
+<div class="flex justify-between items-center text-body-sm font-body-sm mb-1">
+<span class="font-semibold text-primary">Terrain &amp; Lithologic Vulnerability (18%)</span>
+<span class="font-label-code text-label-code text-on-surface-variant">42.5° Slope</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-on-tertiary-container h-full rounded-full" style="width: 18%;"></div>
+</div>
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Highly sheared Disang shale and weathered sandstone beds</span>
+</div>
+<div>
+<div class="flex justify-between items-center text-body-sm font-body-sm mb-1">
+<span class="font-semibold text-primary">Historical Analogue Correlation (5%)</span>
+<span class="font-label-code text-label-code text-secondary">July 2020 Match</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 5%;"></div>
+</div>
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Identical pre-failure kinematic creep signatures</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim shrink-0">sensors_off</span>
+<div>
+<div class="font-label-code text-label-code font-bold text-primary">Sensor Reliability Note</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Node TS-NG-03 (Piezometer) experiencing intermittent LoRa packet loss (92% data completeness). Imputation filter applied.</p>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container p-space-sm rounded">
+<div class="flex items-center gap-1.5 text-error font-title-md text-title-md font-bold mb-1">
+<span class="material-symbols-outlined text-[18px]">emergency_home</span>
+<span>Tactical Action Advisory</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">BRO Project Sewak Advisory: Pre-position dual tracked hydraulic excavator units at Chumukedima police check-gate. Issue temporary freight restrictions post T+16h.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-md flex flex-col mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-sm mb-space-xs gap-space-xs">
+<div>
+<h2 class="font-title-md text-title-md text-primary font-bold">District-Level Predictive Vulnerability Matrix</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Consolidated meteorological and antecedent geotechnical index ranking across the 8 Northeastern states.</p>
+</div>
+<div class="flex items-center gap-space-xs font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span>Synced with CWC / IMD Automatic Weather Stations (AWS)</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-surface-variant tracking-wider">
+<th class="py-2.5 px-3">District &amp; State</th>
+<th class="py-2.5 px-3">24h Fcst Rain</th>
+<th class="py-2.5 px-3">72h Accum.</th>
+<th class="py-2.5 px-3">Soil Saturation</th>
+<th class="py-2.5 px-3">Kinematic Risk</th>
+<th class="py-2.5 px-3">Peak Window</th>
+<th class="py-2.5 px-3">Action Protocol</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high font-body-sm">
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-2.5 px-3">
+<div class="font-bold text-primary">East Khasi Hills</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Meghalaya (Sohra/Mawkdok)</div>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-error">198 mm</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-error">348 mm</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-error">94.8%</span>
+<div class="w-12 bg-surface-container-highest h-1.5 rounded-full"><div class="bg-error h-full rounded-full" style="width: 95%;"></div></div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 bg-error text-on-error rounded font-label-telemetry-micro text-label-telemetry-micro font-bold uppercase">CRITICAL</span>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface">T+14h – T+28h</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-error font-semibold">Prot. Red: Halt Heavy Traffic</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-2.5 px-3">
+<div class="font-bold text-primary">Dima Hasao</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Assam (Jatinga/Haflong Axis)</div>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-error">162 mm</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-error">285 mm</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-error">91.0%</span>
+<div class="w-12 bg-surface-container-highest h-1.5 rounded-full"><div class="bg-error h-full rounded-full" style="width: 91%;"></div></div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 bg-error text-on-error rounded font-label-telemetry-micro text-label-telemetry-micro font-bold uppercase">CRITICAL</span>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface">T+18h – T+32h</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-error font-semibold">Prot. Red: Hill-rail Patrols Active</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-2.5 px-3">
+<div class="font-bold text-primary">East Sikkim</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Sikkim (NH-10 Gangtok Link)</div>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-on-tertiary-container">124 mm</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-on-tertiary-container">210 mm</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-on-tertiary-container">84.2%</span>
+<div class="w-12 bg-surface-container-highest h-1.5 rounded-full"><div class="bg-on-tertiary-container h-full rounded-full" style="width: 84%;"></div></div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 bg-on-tertiary-container text-on-tertiary rounded font-label-telemetry-micro text-label-telemetry-micro font-bold uppercase">HIGH</span>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface">T+20h – T+36h</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-tertiary-container font-semibold">Prot. Amber: Pre-position Earthmovers</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-2.5 px-3">
+<div class="font-bold text-primary">Kohima</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Nagaland (NH-29 Corridor)</div>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-on-tertiary-container">115 mm</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-bold text-on-tertiary-container">194 mm</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-on-tertiary-container">82.6%</span>
+<div class="w-12 bg-surface-container-highest h-1.5 rounded-full"><div class="bg-on-tertiary-container h-full rounded-full" style="width: 82%;"></div></div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 bg-on-tertiary-container text-on-tertiary rounded font-label-telemetry-micro text-label-telemetry-micro font-bold uppercase">HIGH</span>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface">T+24h – T+40h</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-tertiary-container font-semibold">Prot. Amber: Single-lane Flow Only</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-2.5 px-3">
+<div class="font-bold text-primary">Champhai</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Mizoram (Border Pass Axis)</div>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-semibold text-on-surface">78 mm</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-semibold text-on-surface">142 mm</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-semibold text-on-surface">68.4%</span>
+<div class="w-12 bg-surface-container-highest h-1.5 rounded-full"><div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 68%;"></div></div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 bg-tertiary-fixed-dim text-on-tertiary-fixed rounded font-label-telemetry-micro text-label-telemetry-micro font-bold uppercase">MODERATE</span>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface">T+36h – T+52h</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface-variant">Prot. Yellow: Heightened Patrols</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-2.5 px-3">
+<div class="font-bold text-primary">Papum Pare</div>
+<div class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">Arunachal Pradesh (Itanagar)</div>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-semibold text-on-surface">82 mm</td>
+<td class="py-2.5 px-3 font-label-code text-label-code font-semibold text-on-surface">155 mm</td>
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-semibold text-on-surface">71.0%</span>
+<div class="w-12 bg-surface-container-highest h-1.5 rounded-full"><div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 71%;"></div></div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-2 py-0.5 bg-tertiary-fixed-dim text-on-tertiary-fixed rounded font-label-telemetry-micro text-label-telemetry-micro font-bold uppercase">MODERATE</span>
+</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface">T+30h – T+48h</td>
+<td class="py-2.5 px-3 font-label-code text-label-code text-on-surface-variant">Prot. Yellow: Drone Slope Sweep</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-md pt-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
+<div>Source Feeds: WRF Meso 3km // IMD Doppler Radar (Agartala, Mohanbari, Cherrapunji) // CWC Gauge Telemetry</div>
+<div class="flex items-center gap-space-md">
+<span>Matrix Calculation Latency: 1.2s</span>
+<button class="text-secondary hover:underline font-bold uppercase">Refresh Ensemble Compute</button>
+</div>
+</div>
+</div>
+<script>
+    const slider = document.getElementById('time-slider');
+    const label = document.getElementById('forecast-step-label');
+    const buttons = document.querySelectorAll('.step-btn');
+
+    const descriptions = {
+      0: 'T+0 Hours (Current State / Satellite Assimilation)',
+      12: 'T+12 Hours (Advancing Convective Cell Front)',
+      24: 'T+24 Hours (Peak Convective Front / Critical Risk)',
+      48: 'T+48 Hours (Secondary Runoff & Residual Pore Pressure)',
+      72: 'T+72 Hours (System Dissipation & Drainage Horizon)'
+    };
+
+    function updateStep(val) {
+      if (slider) slider.value = val;
+      if (label && descriptions[val]) label.textContent = descriptions[val];
+      buttons.forEach(btn => {
+        if (btn.getAttribute('data-step') === String(val)) {
+          btn.className = 'step-btn px-2.5 py-1 text-xs font-semibold rounded bg-primary text-on-primary hover:bg-secondary hover:text-on-secondary transition-all';
+        } else {
+          btn.className = 'step-btn px-2.5 py-1 text-xs font-semibold rounded bg-surface-container-highest text-on-surface hover:bg-secondary hover:text-on-secondary transition-all';
+        }
+      });
+    }
+
+    if (slider) {
+      slider.addEventListener('input', (e) => {
+        const step = Math.round(e.target.value / 12) * 12;
+        updateStep(step);
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const step = parseInt(btn.getAttribute('data-step'), 10);
+        updateStep(step);
+      });
+    });
+  </script>
+</div></main></div>
+</body></html>

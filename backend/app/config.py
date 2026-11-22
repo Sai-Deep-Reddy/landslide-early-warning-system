@@ -65,7 +65,7 @@ class Settings(BaseModel):
     DATABASE_PATH: Path = Path(
         os.getenv(
             "DATABASE_PATH",
-            str(APP_DIR / "data" / "persistence" / "terrasentinel.db"),
+            str(BASE_DIR / "runtime" / "terrasentinel.db"),
         )
     )
 
@@ -73,6 +73,10 @@ class Settings(BaseModel):
     # The operational warning eligibility MUST remain False until M6 validation
     OPERATIONAL_WARNING_ELIGIBLE: bool = False
     ELIGIBILITY_STATUS: str = "RESEARCH_ONLY"
+
+    # Forecast polling is opt-in. It never substitutes for live observations.
+    ENABLE_FORECAST_POLLING: bool = os.getenv("ENABLE_FORECAST_POLLING", "false").lower() in ("true", "1", "yes")
+    MONITORING_INTERVAL_SECONDS: int = Field(default=int(os.getenv("MONITORING_INTERVAL_SECONDS", "900")), ge=60, le=86400)
 
     # Data Provider Flags
     ENABLE_LIVE_TELEMETRY: bool = os.getenv("ENABLE_LIVE_TELEMETRY", "false").lower() in ("true", "1", "yes")
