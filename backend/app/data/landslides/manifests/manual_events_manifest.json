@@ -1,0 +1,29 @@
+{
+  "manifest_version": "1.0.0",
+  "source_id": "FIELD_NEWS_REPORT_MANUAL",
+  "original_filename": "manual_events.csv",
+  "original_file_path": "ml_pipeline/manual_events.csv",
+  "original_file_hash_sha256": "56b7cbb20f06dfe84ca5319b06900fcce9a788126337c4331143a4ec7d59392b",
+  "file_size_bytes": 399,
+  "source_organisation": "Reuters / Business Standard News Report Corroborated with SSDMA Emergency Reports",
+  "source_url": "https://www.business-standard.com/india-news/heavy-rain-landslides-kill-6-in-indias-sikkim-2000-tourists-stranded-124061400418_1.html",
+  "publication_or_dataset_version": "14-Jun-2024 Corroborated Report",
+  "retrieval_date": "2024-06-15",
+  "original_crs": "EPSG:4326 (WGS84)",
+  "coordinate_units": "decimal_degrees",
+  "date_convention": "ISO-8601 YYYY-MM-DD (2024-06-13 event date)",
+  "record_count": 1,
+  "geographic_coverage": {
+    "region": "Mangan district, North Sikkim (Pakshep / Ambhithang villages)",
+    "lat": 27.5042,
+    "lon": 88.5284
+  },
+  "licence_access_conditions": "Public news quotation / Fair use citation",
+  "provenance_verification_status": "field_news_report_corroborated",
+  "processing_history": [
+    "Manual digitisation of verified disaster event from verified news reports"
+  ],
+  "known_limitations": [
+    "Town/village-level coordinate accuracy (~5 km)"
+  ]
+}

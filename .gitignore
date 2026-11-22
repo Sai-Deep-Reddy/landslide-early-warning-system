@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Large binaries & Rasters (Do not commit large DEM/GeoTIFF)
+*.tif
+*.tiff
+*.npz
+*.tar.gz
+*.zip
+
+# Caches & Logs
+*.log
+.cache/
+.feature_cache.json
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+.env.local
+*.key
+*.pem
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

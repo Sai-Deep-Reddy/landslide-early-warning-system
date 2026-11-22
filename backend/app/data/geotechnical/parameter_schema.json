@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeotechnicalParameterProfileSchema",
+  "description": "Schema for geotechnical and hydraulic parameter distributions used in the Iverson (2000) transient infiltration and infinite-slope stability engine. Distinguishes published literature ranges from assumed sensitivity distributions and empirical site measurements.",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "name",
+    "status",
+    "operational_eligible",
+    "is_complete_for_production",
+    "lithology",
+    "geographic_region",
+    "citations",
+    "parameters"
+  ],
+  "properties": {
+    "profile_id": { "type": "string" },
+    "name": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "synthetic_benchmark",
+        "incomplete_research_candidate",
+        "verified_geotechnical_profile"
+      ]
+    },
+    "source_type": { "type": "string" },
+    "empirical_evidence": { "type": "boolean" },
+    "operational_eligible": { "type": "boolean", "const": false },
+    "is_complete_for_production": { "type": "boolean" },
+    "lithology": { "type": "string" },
+    "geographic_region": { "type": "string" },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["citation"],
+        "properties": {
+          "citation": { "type": "string" },
+          "doi": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "required": [
+        "cohesion_pa",
+        "friction_angle_deg",
+        "soil_unit_weight_n_m3",
+        "failure_depth_m",
+        "hydraulic_conductivity_m_s",
+        "soil_water_capacity_per_m",
+        "hydraulic_diffusivity_m2_s",
+        "diffusivity_coupling"
+      ],
+      "properties": {
+        "cohesion_pa": {
+          "type": "object",
+          "required": ["distribution", "mean", "std", "min", "max", "units"],
+          "properties": {
+            "distribution": { "type": "string" },
+            "mean": { "type": "number" },
+            "std": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "units": { "type": "string", "const": "Pa" },
+            "provenance_classification": {
+              "type": "string",
+              "enum": [
+                "measured_site_distribution",
+                "published_literature_range",
+                "assumed_sensitivity_distribution",
+                "synthetic_test_fixture",
+                "missing_parameter"
+              ]
+            },
+            "sample_count": { "type": ["integer", "null"] },
+            "published_range_min": { "type": ["number", "null"] },
+            "published_range_max": { "type": ["number", "null"] },
+            "calibration_status": { "type": "string" }
+          }
+        },
+        "friction_angle_deg": {
+          "type": "object",
+          "required": ["distribution", "mean", "std", "min", "max", "units"],
+          "properties": {
+            "distribution": { "type": "string" },
+            "mean": { "type": "number" },
+            "std": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "units": { "type": "string", "const": "degrees" },
+            "provenance_classification": {
+              "type": "string",
+              "enum": [
+                "measured_site_distribution",
+                "published_literature_range",
+                "assumed_sensitivity_distribution",
+                "synthetic_test_fixture",
+                "missing_parameter"
+              ]
+            },
+            "sample_count": { "type": ["integer", "null"] },
+            "published_range_min": { "type": ["number", "null"] },
+            "published_range_max": { "type": ["number", "null"] },
+            "calibration_status": { "type": "string" }
+          }
+        },
+        "soil_unit_weight_n_m3": {
+          "type": "object",
+          "required": ["distribution", "mean", "std", "min", "max", "units"],
+          "properties": {
+            "distribution": { "type": "string" },
+            "mean": { "type": "number" },
+            "std": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "units": { "type": "string", "const": "N/m^3" },
+            "provenance_classification": {
+              "type": "string",
+              "enum": [
+                "measured_site_distribution",
+                "published_literature_range",
+                "assumed_sensitivity_distribution",
+                "synthetic_test_fixture",
+                "missing_parameter"
+              ]
+            },
+            "sample_count": { "type": ["integer", "null"] },
+            "published_range_min": { "type": ["number", "null"] },
+            "published_range_max": { "type": ["number", "null"] },
+            "calibration_status": { "type": "string" }
+          }
+        },
+        "failure_depth_m": {
+          "type": "object",
+          "required": ["distribution", "mean", "min", "max", "units"],
+          "properties": {
+            "distribution": { "type": "string" },
+            "mean": { "type": "number" },
+            "std": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "units": { "type": "string", "const": "m" },
+            "provenance_classification": {
+              "type": "string",
+              "enum": [
+                "measured_site_distribution",
+                "published_literature_range",
+                "assumed_sensitivity_distribution",
+                "synthetic_test_fixture",
+                "missing_parameter"
+              ]
+            },
+            "sample_count": { "type": ["integer", "null"] },
+            "calibration_status": { "type": "string" }
+          }
+        },
+        "hydraulic_conductivity_m_s": {
+          "type": "object",
+          "required": ["distribution", "mean", "std_log10", "units"],
+          "properties": {
+            "distribution": { "type": "string" },
+            "mean": { "type": "number" },
+            "std_log10": { "type": "number" },
+            "units": { "type": "string", "const": "m/s" },
+            "provenance_classification": {
+              "type": "string",
+              "enum": [
+                "measured_site_distribution",
+                "published_literature_range",
+                "assumed_sensitivity_distribution",
+                "synthetic_test_fixture",
+                "missing_parameter"
+              ]
+            },
+            "sample_count": { "type": ["integer", "null"] },
+            "calibration_status": { "type": "string" }
+          }
+        },
+        "soil_water_capacity_per_m": {
+          "type": "object",
+          "required": ["distribution", "mean", "std", "min", "max", "units"],
+          "properties": {
+            "distribution": { "type": "string" },
+            "mean": { "type": "number" },
+            "std": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "units": { "type": "string", "const": "1/m" },
+            "provenance_classification": {
+              "type": "string",
+              "enum": [
+                "measured_site_distribution",
+                "published_literature_range",
+                "assumed_sensitivity_distribution",
+                "synthetic_test_fixture",
+                "missing_parameter"
+              ]
+            },
+            "sample_count": { "type": ["integer", "null"] },
+            "calibration_status": { "type": "string" }
+          }
+        },
+        "hydraulic_diffusivity_m2_s": {
+          "type": "object",
+          "required": ["method", "units"],
+          "properties": {
+            "method": { "type": "string", "const": "coupled_ratio_Ksat_div_C0" },
+            "nominal_mean": { "type": "number" },
+            "units": { "type": "string", "const": "m^2/s" }
+          }
+        },
+        "diffusivity_coupling": {
+          "type": "object",
+          "required": ["formula", "justification"],
+          "properties": {
+            "formula": { "type": "string", "const": "D0 = K_sat / C0" },
+            "justification": { "type": "string" }
+          }
+        },
+        "initial_water_table_depth_m": {
+          "type": ["object", "null"]
+        },
+        "steady_infiltration_ratio": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

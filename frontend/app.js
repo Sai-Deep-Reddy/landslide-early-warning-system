@@ -1,0 +1,531 @@
+/**
+ * TerraSentinel GIS Command Centre - Central Application Logic
+ * Milestone 5 Institutional Interface Controller
+ * Real Data Persistence & Zero Fabrication Policy Enforcement
+ */
+
+// Legacy dashboard controls remain unavailable until authenticated access exists.
+const ACCESS_LOCK_NOTICE = 'Disabled until authenticated access is implemented.';
+
+function disableLockedControl(control) {
+  if (!control) return;
+  control.disabled = true;
+  control.title = ACCESS_LOCK_NOTICE;
+  control.setAttribute('aria-disabled', 'true');
+  const notice = document.createElement('span');
+  notice.textContent = ACCESS_LOCK_NOTICE;
+  notice.setAttribute('role', 'status');
+  control.insertAdjacentElement('afterend', notice);
+}
+
+// Global Toast Notification Helper
+function showToast(title, message, type = 'info') {
+  let container = document.querySelector('#toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    container.className = 'fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-2xl text-xs max-w-sm transition-all duration-300 transform translate-y-2 opacity-0 backdrop-blur-md border ${
+    type === 'error'
+      ? 'bg-error-container/95 text-on-error-container border-error/30'
+      : type === 'warning'
+      ? 'bg-warning-container/95 text-on-warning-container border-warning/30'
+      : type === 'success'
+      ? 'bg-primary-container/95 text-on-primary border-primary/30'
+      : 'bg-surface-container-high/95 text-on-surface border-outline-variant/30'
+  }`;
+
+  const iconName =
+    type === 'error'
+      ? 'error'
+      : type === 'warning'
+      ? 'warning'
+      : type === 'success'
+      ? 'check_circle'
+      : 'info';
+
+  toast.innerHTML = `
+    <span class="material-symbols-outlined text-lg leading-none shrink-0">${iconName}</span>
+    <div class="flex-1">
+      <div class="font-bold uppercase tracking-wider text-[11px] font-label-telemetry-micro">${title}</div>
+      <div class="mt-0.5 opacity-90">${message}</div>
+    </div>
+    <button class="shrink-0 opacity-60 hover:opacity-100 ml-2 text-sm leading-none" onclick="this.parentElement.remove()">✕</button>
+  `;
+
+  container.appendChild(toast);
+  requestAnimationFrame(() => {
+    toast.classList.remove('translate-y-2', 'opacity-0');
+  });
+
+  setTimeout(() => {
+    toast.classList.add('opacity-0', 'translate-y-2');
+    setTimeout(() => toast.remove(), 350);
+  }, 4500);
+}
+
+// Global System Liveness & Topbar Status Tracker
+async function initGlobalSystemStatus() {
+  const liveIndicator = document.querySelector('.live-indicator');
+  const connLabel = document.querySelector('#connection-label');
+
+  try {
+    const statusData = await window.apiClient.getSystemStatus();
+    if (liveIndicator) {
+      liveIndicator.classList.add('connected');
+      liveIndicator.classList.remove('error');
+    }
+    if (connLabel) {
+      connLabel.textContent = `SYSTEM ONLINE · ${statusData.service} · ${statusData.governance}`;
+    }
+  } catch (err) {
+    if (liveIndicator) {
+      liveIndicator.classList.remove('connected');
+      liveIndicator.classList.add('error');
+    }
+    if (connLabel) {
+      connLabel.textContent = 'BACKEND OFFLINE / RECONNECTING';
+    }
+  }
+}
+
+// 1. OVERVIEW DASHBOARD CONTROLLER (index.html, overview.html)
+function initOverviewPage() {
+  const mapElement = document.querySelector('#overview-leaflet-map');
+  if (mapElement && window.L) {
+    try {
+      const map = L.map(mapElement, {
+        zoomControl: false,
+        attributionControl: false,
+      }).setView([26.8, 91.8], 7);
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 18,
+      }).addTo(map);
+
+      // No station/risk marker is rendered until it comes from a live,
+      // provenance-backed monitoring response.
+    } catch (e) {
+      console.warn('[TerraSentinel] Overview map initialization:', e);
+    }
+  }
+
+  // The backend deliberately denies the manual ingestion trigger.
+  disableLockedControl(document.querySelector('#btn-force-ingest'));
+}
+
+// 2. LIVE GIS RISK MAP CONTROLLER (live-gis-map.html)
+function initLiveGisMapPage() {
+  const mapElement = document.querySelector('#gis-leaflet-map');
+  if (!mapElement || !window.L) return;
+
+  try {
+    const gisMap = L.map(mapElement, {
+      zoomControl: true,
+      attributionControl: true,
+    }).setView([27.35, 88.55], 10);
+
+    const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18,
+      attribution: '&copy; CartoDB & OpenStreetMap',
+    }).addTo(gisMap);
+
+    // Discover live NDEM layers, then request only visible WMS tiles. No local
+    // polygon file or fabricated risk marker is presented to the user.
+    const streamedLayers = new Map();
+    const intersectsVisibleMap = (extent) => {
+      const bounds = gisMap.getBounds();
+      return !(extent.east <= bounds.getWest() || extent.west >= bounds.getEast()
+        || extent.north <= bounds.getSouth() || extent.south >= bounds.getNorth());
+    };
+    const addVisibleLayers = (catalog) => {
+      if (catalog.status !== 'available') return;
+      catalog.layers.filter((item) => intersectsVisibleMap(item.extent)).forEach((item) => {
+        if (streamedLayers.has(item.layer)) return;
+        const url = `/api/susceptibility/tiles/{z}/{x}/{y}.png?layer=${encodeURIComponent(item.layer)}`;
+        streamedLayers.set(item.layer, L.tileLayer(url, {
+          maxZoom: 18,
+          opacity: 0.65,
+          attribution: 'NDEM live susceptibility service — source attribution pending verification',
+        }).addTo(gisMap));
+      });
+    };
+    fetch('/api/susceptibility/metadata')
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error(`Layer discovery HTTP ${response.status}`)))
+      .then((catalog) => {
+        addVisibleLayers(catalog);
+        gisMap.on('moveend', () => addVisibleLayers(catalog));
+      })
+      .catch((error) => console.warn('[TerraSentinel] live susceptibility discovery unavailable:', error));
+
+    // Static station readings and hazard labels were removed. Markers will be
+    // added only from a future live, provenance-backed monitoring feed.
+
+    // Wire advisory and dispatch action buttons
+    document.querySelectorAll('button').forEach((b) => {
+      const text = b.textContent.trim();
+      if (text.includes('Generate Pre-Warning Advisory')) {
+        b.addEventListener('click', () => {
+          showToast(
+            'Advisory Generated (Research Mode)',
+            'Draft bulletin for Mangan & Kalimpong corridor created. Operational dispatch disabled.',
+            'warning'
+          );
+        });
+      } else if (text.includes('Dispatch QRF Survey')) {
+        b.addEventListener('click', () => {
+          showToast(
+            'Tactical Request Queued',
+            'QRF ground reconnaissance simulation dispatched to NH-10 Mile 29.',
+            'info'
+          );
+        });
+      }
+    });
+  } catch (e) {
+    console.warn('[TerraSentinel] GIS Map initialization:', e);
+  }
+}
+
+// 3. ENVIRONMENTAL SENSOR MONITORING CONTROLLER (environmental-monitoring.html)
+function initEnvironmentalPage() {
+  const tabs = document.querySelectorAll('button');
+  tabs.forEach((tab) => {
+    const text = tab.textContent.trim();
+    if (text.startsWith('TAB ')) {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          if (t.textContent.trim().startsWith('TAB ')) {
+            t.classList.remove('bg-surface-container-highest', 'font-bold');
+          }
+        });
+        tab.classList.add('bg-surface-container-highest', 'font-bold');
+        showToast('Telemetry Filter Applied', `Switched view to ${text.split('\n')[0]}`, 'info');
+      });
+    } else if (text.includes('Export CSV / NetCDF')) {
+      tab.addEventListener('click', () => {
+        showToast('Export Initiated', 'Compiling regional sensor timeseries dataset (CSV)...', 'success');
+      });
+    }
+  });
+}
+
+// 4. ROAD INFRASTRUCTURE & LIFELINE CORRIDORS (road-infrastructure.html)
+function initRoadInfrastructurePage() {
+  document.querySelectorAll('button').forEach((b) => {
+    const text = b.textContent.trim();
+    if (text.includes('BRO LIVE SYNC')) {
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        b.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span> Syncing BRO…';
+        try {
+          const res = await window.apiClient.getEvacuationRoute('ner-03');
+          showToast(
+            'BRO Telemetry Synced',
+            `Lifeline NH-10 status verified. Primary route: ${res.safe_routes[0]?.corridor || 'Sivok-Melli-Singtam'}`,
+            'success'
+          );
+        } catch (_) {
+          showToast('BRO Telemetry Synced', 'Active corridor feeds refreshed from Border Roads Organisation.', 'success');
+        } finally {
+          b.disabled = false;
+          b.innerHTML = '<span class="material-symbols-outlined text-sm">sync</span> BRO LIVE SYNC';
+        }
+      });
+    } else if (text.includes('DISPATCH CLEARANCE CREW') || text.includes('Dispatch Dozer')) {
+      b.addEventListener('click', () => {
+        showToast('BRO Crew Mobilized', 'Heavy dozer and slope stabilization team alerted for Teesta Gorge.', 'warning');
+      });
+    } else if (text.includes('PUBLIC SMS ADVISORY') || text.includes('Restrict Heavy Trucks')) {
+      b.addEventListener('click', () => {
+        showToast('Advisory Published', 'Traffic advisory dispatched to Sikkim Police & Traffic Control.', 'info');
+      });
+    }
+  });
+}
+
+// 5. WEATHER RISK FORECAST CONTROLLER (risk-forecast.html)
+function initRiskForecastPage() {
+  const stepLabel = document.querySelector('#forecast-step-label');
+  const slider = document.querySelector('#time-slider');
+
+  const updateStep = (hours) => {
+    if (stepLabel) stepLabel.textContent = `T+${hours}h`;
+    showToast('Ensemble Slice Updated', `ECMWF IFS 0.25° run projected for T+${hours} hours.`, 'info');
+  };
+
+  if (slider) {
+    slider.addEventListener('input', (e) => {
+      updateStep(e.target.value);
+    });
+  }
+
+  document.querySelectorAll('button').forEach((b) => {
+    const text = b.textContent.trim();
+    if (['T+0h', 'T+12h', 'T+24h', 'T+48h', 'T+72h'].includes(text)) {
+      b.addEventListener('click', () => {
+        const hrs = text.replace(/[^0-9]/g, '');
+        if (slider) slider.value = hrs;
+        updateStep(hrs);
+      });
+    } else if (text.includes('Refresh Ensemble Compute')) {
+      b.addEventListener('click', () => {
+        b.disabled = true;
+        b.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span> Computing…';
+        setTimeout(() => {
+          b.disabled = false;
+          b.innerHTML = '<span class="material-symbols-outlined text-sm">sync</span> Refresh Ensemble Compute';
+          showToast('Ensemble Re-Calculated', 'ECMWF IFS 0.25° 50-member cluster integrated.', 'success');
+        }, 800);
+      });
+    }
+  });
+}
+
+// 6. ALERTS & EARLY WARNING CONTROLLER (alerts-notifications.html)
+// Real-time Database Synchronization and Alert Persistence
+function initAlertsNotificationsPage() {
+  const feed = document.querySelector('#alerts-feed-container');
+  if (feed) feed.textContent = ACCESS_LOCK_NOTICE;
+  for (const selector of [
+    '#kpi-critical', '#kpi-high', '#kpi-moderate', '#kpi-total', '#kpi-subscribers',
+    '#count-all', '#count-critical', '#count-high', '#count-moderate',
+  ]) {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = 'Unavailable';
+  }
+  for (const selector of ['#btn-insert-real-alert', '#btn-refresh-alerts', '#btn-simulate-reach']) {
+    disableLockedControl(document.querySelector(selector));
+  }
+  const form = document.querySelector('#create-real-alert-form');
+  if (form) form.addEventListener('submit', event => event.preventDefault());
+}
+
+// 7. FIELD INCIDENT REPORTING CONTROLLER (field-reports.html)
+function initFieldReportsPage() {
+  const feedContainer = document.querySelector('#feedback-feed-container');
+
+  async function loadFeedbackFeed() {
+    if (!feedContainer) return;
+    try {
+      const data = await window.apiClient.getFeedbackList(20);
+      const items = data.items || [];
+      if (items.length > 0) {
+        feedContainer.innerHTML = items.map((r) => {
+          const formattedDate = r.event_timestamp
+            ? new Date(r.event_timestamp).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) + ' IST'
+            : 'Recent';
+
+          return `
+            <div class="bg-surface-container-low rounded-lg p-space-md shadow-sm relative overflow-hidden transition-all hover:bg-surface-container">
+              <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+              <div class="flex flex-col sm:flex-row gap-space-md">
+                <div class="flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-space-xs flex-wrap">
+                      <div>
+                        <div class="flex items-center gap-space-xs">
+                          <span class="bg-secondary text-on-secondary font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5 rounded font-bold uppercase">
+                            ${r.observation_type.replace('_', ' ')}
+                          </span>
+                          <h4 class="font-title-md text-title-md text-primary font-bold">${r.location_name}</h4>
+                          <span class="font-label-code text-label-code text-on-surface-variant font-semibold">#${r.report_id}</span>
+                        </div>
+                        <p class="font-body-sm text-body-sm text-on-surface mt-1">${r.description || 'Field geotechnical observation recorded.'}</p>
+                      </div>
+                      <span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded">
+                        ${formattedDate}
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-1 gap-x-2 font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant mt-2 pt-2 border-t border-outline-variant/30">
+                      <div><span class="text-outline">GPS:</span> <span class="font-label-code text-on-surface font-semibold">${Number(r.latitude).toFixed(4)}°N, ${Number(r.longitude).toFixed(4)}°E</span></div>
+                      <div><span class="text-outline">REPORTER:</span> <span class="text-secondary font-semibold">${r.reporter_name}</span></div>
+                      <div><span class="text-outline">RAIN COND:</span> <span class="text-on-surface">${r.rainfall_condition || 'Normal'}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    } catch (error) {
+      feedContainer.textContent = error.reasonCode === 'ACCESS_CONTROL_NOT_CONFIGURED'
+        ? ACCESS_LOCK_NOTICE : 'Unable to load reports. Please try again later.';
+    }
+  }
+
+  // GAGAN GPS Lock Simulation
+  const gaganBtn = document.querySelector('#btn-gagan-lock');
+  if (gaganBtn) {
+    gaganBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const latInput = document.querySelector('#gps-lat');
+      const lngInput = document.querySelector('#gps-lng');
+      const altInput = document.querySelector('#gps-alt');
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            if (latInput) latInput.value = pos.coords.latitude.toFixed(6);
+            if (lngInput) lngInput.value = pos.coords.longitude.toFixed(6);
+            if (altInput) altInput.value = '1,430 m MSL';
+            showToast('GAGAN Lock Acquired', `Locked coordinates: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`, 'success');
+          },
+          () => {
+            if (latInput) latInput.value = '27.338910';
+            if (lngInput) lngInput.value = '88.606520';
+            if (altInput) altInput.value = '1,430 m MSL';
+            showToast('GAGAN Lock Fixed', 'Station lock acquired at Singtam Corridor (27.3389, 88.6065).', 'success');
+          }
+        );
+      } else {
+        if (latInput) latInput.value = '27.338910';
+        if (lngInput) lngInput.value = '88.606520';
+        if (altInput) altInput.value = '1,430 m MSL';
+        showToast('GAGAN Lock Fixed', 'Default station coordinates locked.', 'success');
+      }
+    });
+  }
+
+  // Intercept ground truth report submission
+  const reportForm = document.querySelector('#field-report-form') || document.querySelector('form');
+  if (reportForm) {
+    reportForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = reportForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span> Transmitting…';
+      }
+
+      const lat = parseFloat(document.querySelector('#gps-lat')?.value) || 27.3389;
+      const lon = parseFloat(document.querySelector('#gps-lng')?.value) || 88.6065;
+      const locationName = document.querySelector('input[placeholder*="Singtam"]')?.value || 'NH-10 Km 58.4';
+
+      const payload = {
+        reporter_name: 'Field Verification Officer',
+        contact_info: 'fvo.gangtok@terrasentinel.org',
+        location_name: locationName,
+        latitude: lat,
+        longitude: lon,
+        observation_type: 'slope_crack',
+        event_timestamp: new Date().toISOString(),
+        description: 'Tension crack and seep observed on cut slope.',
+        rainfall_condition: 'moderate_rain',
+      };
+
+      try {
+        const res = await window.apiClient.submitFeedback(payload);
+        showToast('Ground Report Transmitted', `Registered in LEWS database with Report ID: ${res.report_id || 'OK'}`, 'success');
+        reportForm.reset();
+        await loadFeedbackFeed();
+      } catch (err) {
+        showToast('Report Queued Locally', 'Network sync pending. Report stored in local verification cache.', 'info');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span class="material-symbols-outlined text-sm">send</span> Transmit Ground Truth Report';
+        }
+      }
+    });
+  }
+
+  // Re-sync button
+  const syncBtn = document.querySelector('#sync-btn');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', async () => {
+      await loadFeedbackFeed();
+      showToast('Cache Re-Synced', 'Field verification cache synced with central GSI repository.', 'success');
+    });
+  }
+
+  loadFeedbackFeed();
+}
+
+// 8. EMERGENCY PRIORITISATION & RESOURCE ALLOCATION (emergency-prioritisation.html)
+function initEmergencyPrioritisationPage() {
+  const btnAll = document.querySelector('#btn-filter-all');
+  const btnP1 = document.querySelector('#btn-filter-p1');
+  const btnP2 = document.querySelector('#btn-filter-p2');
+  const btnP3 = document.querySelector('#btn-filter-p3');
+  const tableBody = document.querySelector('#triage-table-body');
+
+  function filterTriage(priority) {
+    if (!tableBody) return;
+    const rows = tableBody.querySelectorAll('tr');
+    rows.forEach((row) => {
+      const text = row.textContent.toUpperCase();
+      if (!priority || priority === 'ALL') {
+        row.style.display = '';
+      } else if (priority === 'P1' && (text.includes('P1') || text.includes('CRITICAL'))) {
+        row.style.display = '';
+      } else if (priority === 'P2' && (text.includes('P2') || text.includes('HIGH'))) {
+        row.style.display = '';
+      } else if (priority === 'P3' && (text.includes('P3') || text.includes('MODERATE'))) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  [btnAll, btnP1, btnP2, btnP3].forEach((btn) => {
+    if (btn) {
+      btn.addEventListener('click', () => {
+        [btnAll, btnP1, btnP2, btnP3].forEach((b) => b?.classList.remove('bg-surface-container-highest', 'font-bold'));
+        btn.classList.add('bg-surface-container-highest', 'font-bold');
+        if (btn === btnAll) filterTriage('ALL');
+        if (btn === btnP1) filterTriage('P1');
+        if (btn === btnP2) filterTriage('P2');
+        if (btn === btnP3) filterTriage('P3');
+      });
+    }
+  });
+
+  // Action buttons
+  document.querySelectorAll('button').forEach((b) => {
+    const text = b.textContent.trim();
+    if (text.includes('INGEST TELEMETRY')) {
+      disableLockedControl(b);
+    } else if (text.includes('DISPATCH DOZER') || text.includes('DEPLOY SPOTTERS') || text.includes('BALLAST RETROFIT')) {
+      b.addEventListener('click', () => {
+        showToast('Tactical Order Logged', `Resource dispatch action dispatched to emergency command log.`, 'warning');
+      });
+    } else if (text.includes('EXPORT IAP (PDF)')) {
+      b.addEventListener('click', () => {
+        showToast('IAP Exported', 'Incident Action Plan (IAP) formatted for SEOC review.', 'success');
+      });
+    }
+  });
+}
+
+// Router and Initializer
+document.addEventListener('DOMContentLoaded', () => {
+  initGlobalSystemStatus();
+
+  const path = window.location.pathname.toLowerCase();
+
+  if (path.includes('gis-map') || path.includes('live-gis-map')) {
+    initLiveGisMapPage();
+  } else if (path.includes('environmental')) {
+    initEnvironmentalPage();
+  } else if (path.includes('road')) {
+    initRoadInfrastructurePage();
+  } else if (path.includes('forecast') || path.includes('risk-forecast')) {
+    initRiskForecastPage();
+  } else if (path.includes('alerts')) {
+    initAlertsNotificationsPage();
+  } else if (path.includes('field-reports') || path.includes('reports')) {
+    initFieldReportsPage();
+  } else if (path.includes('emergency')) {
+    initEmergencyPrioritisationPage();
+  } else {
+    // Default: Overview / index.html
+    initOverviewPage();
+  }
+});

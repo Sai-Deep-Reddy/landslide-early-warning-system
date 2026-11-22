@@ -1,0 +1,35 @@
+{
+  "manifest_version": "1.0.0",
+  "source_id": "GSI_BHUKOSH_NER_LANDSLIDE_INVENTORY",
+  "original_filename": "gsi_ner_landslides.csv",
+  "original_file_path": "ml_pipeline/gsi_ner_landslides.csv",
+  "original_file_hash_sha256": "e04681c9aa60e6bd152a40e11879bbfbdecee584017c015a308c9798f84f9999",
+  "file_size_bytes": 8779433,
+  "source_organisation": "Geological Survey of India (GSI) via Bhukosh Geoportal Export",
+  "source_url": "https://bhukosh.gsi.gov.in/",
+  "publication_or_dataset_version": "Bhukosh Macro-scale (1:50,000) Landslide Inventory Export",
+  "retrieval_date": "2024-08-15 (Archived)",
+  "original_crs": "EPSG:4326 (WGS84)",
+  "coordinate_units": "decimal_degrees",
+  "date_convention": "INITIATION field contains year (integer) or 0 (unrecorded/unknown); no month/day recorded",
+  "record_count": 10408,
+  "geographic_coverage": {
+    "region": "Northeast India (NER) including Sikkim, Darjeeling (WB), Meghalaya, Mizoram, Nagaland, Manipur, Arunachal Pradesh, Assam, Tripura",
+    "lat_min": 22.05,
+    "lat_max": 28.963981,
+    "lon_min": 88.060472,
+    "lon_max": 96.61719
+  },
+  "licence_access_conditions": "Government Open Data License - India (GODL) / Research use only; unauthenticated local archive",
+  "provenance_verification_status": "unverified_archive_source",
+  "processing_history": [
+    "Direct web/GIS tabular export from Bhukosh geodatabase with 54 attributes",
+    "No cryptographic signature or official GSI API authentication certificate attached"
+  ],
+  "known_limitations": [
+    "No numeric location accuracy or uncertainty radius provided",
+    "INITIATION field is year-only or 0; 0 signifies unrecorded initiation date, NOT a negative event",
+    "Unsuitable for event-day historical rainfall triggering analysis",
+    "Suitable as background regional inventory and spatial susceptibility conditioning layer"
+  ]
+}

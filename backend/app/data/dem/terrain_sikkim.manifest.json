@@ -1,0 +1,50 @@
+{
+  "manifest_version": "1.0.0",
+  "filename": "terrain_sikkim.npz",
+  "file_sha256": "dd70e5556ca9353f37e95f3c031b4c9a89b9240a82796e9832fd47f774378b74",
+  "file_size_bytes": 29468025,
+  "format": "numpy_npz",
+  "source_id": "SRTM1_SIKKIM_PACKAGED",
+  "source_url": "https://doi.org/10.5066/F7PR7TFT",
+  "license": "NASA/USGS Open Data Policy (Public Domain)",
+  "retrieved_at": "2026-10-10T13:59:00Z",
+  "provenance_status": "research_archive_unverified_source",
+  "operational_eligible": false,
+  "lineage_note": "NumPy NPZ array bundle. Geographic extent, grid resolution, and elevation range are consistent with nominal 1-arc-second SRTM data over the Sikkim/Darjeeling region, but the original HGT/GeoTIFF tiles, DTED headers, and processing lineage are not preserved in the archive.",
+  "nominal_dataset": "USGS SRTM 1-ArcSecond Global (30m nominal)",
+  "crs": "EPSG:4326",
+  "horizontal_datum": "WGS84",
+  "vertical_datum": "EGM96",
+  "vertical_units": "m",
+  "transform_units": "degrees",
+  "nodata": -32768,
+  "pixel_reference": "corner",
+  "grid_dimensions": {
+    "rows": 4141,
+    "cols": 3420
+  },
+  "spatial_resolution": {
+    "arcsec": 0.999722,
+    "degrees": 0.00027770063871146905
+  },
+  "bounds": {
+    "left": 88.0,
+    "top": 28.150236045542904,
+    "right": 88.94973618439322,
+    "bottom": 27.00027770073871,
+    "res": 0.00027770063871146905
+  },
+  "array_schema": {
+    "elev": {
+      "dtype": "int16",
+      "min": 182,
+      "max": 8376
+    },
+    "slope": {
+      "dtype": "uint8",
+      "min": 0,
+      "max": 87,
+      "note": "Precomputed array in archive; runtime calculations recompute Horn derivatives directly from elev."
+    }
+  }
+}

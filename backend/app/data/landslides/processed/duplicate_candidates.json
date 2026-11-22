@@ -1,0 +1,2267 @@
+[
+  {
+    "duplicate_candidate_id": "DUP-0001",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27514",
+    "duplicate_canonical_id": "EVT-GSI-27515",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0002",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27509",
+    "duplicate_canonical_id": "EVT-GSI-27508",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0003",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27518",
+    "duplicate_canonical_id": "EVT-GSI-27521",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0004",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13187",
+    "duplicate_canonical_id": "EVT-GSI-864",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0005",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-715",
+    "duplicate_canonical_id": "EVT-GSI-13396",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0006",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-715",
+    "duplicate_canonical_id": "EVT-GSI-13394",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0007",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-11559",
+    "duplicate_canonical_id": "EVT-GSI-13322",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0008",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1079",
+    "duplicate_canonical_id": "EVT-GSI-908",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0009",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13398",
+    "duplicate_canonical_id": "EVT-GSI-13395",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0010",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13398",
+    "duplicate_canonical_id": "EVT-GSI-716",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0011",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-283",
+    "duplicate_canonical_id": "EVT-GSI-980",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0012",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13399",
+    "duplicate_canonical_id": "EVT-GSI-1027",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0013",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13399",
+    "duplicate_canonical_id": "EVT-GSI-13369",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0014",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13401",
+    "duplicate_canonical_id": "EVT-GSI-1030",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0015",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-12993",
+    "duplicate_canonical_id": "EVT-GSI-12753",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0016",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10775",
+    "duplicate_canonical_id": "EVT-GSI-10458",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0017",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10775",
+    "duplicate_canonical_id": "EVT-GSI-1028",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0018",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10683",
+    "duplicate_canonical_id": "EVT-GSI-10772",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0019",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1076",
+    "duplicate_canonical_id": "EVT-GSI-10457",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0020",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1076",
+    "duplicate_canonical_id": "EVT-GSI-10774",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0021",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1075",
+    "duplicate_canonical_id": "EVT-GSI-10681",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0022",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1075",
+    "duplicate_canonical_id": "EVT-GSI-10456",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0023",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10453",
+    "duplicate_canonical_id": "EVT-GSI-10771",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0024",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10453",
+    "duplicate_canonical_id": "EVT-GSI-310",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0025",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-312",
+    "duplicate_canonical_id": "EVT-GSI-10776",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0026",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-312",
+    "duplicate_canonical_id": "EVT-GSI-10455",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0027",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1087",
+    "duplicate_canonical_id": "EVT-GSI-10933",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0028",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10201",
+    "duplicate_canonical_id": "EVT-GSI-239",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0029",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-308",
+    "duplicate_canonical_id": "EVT-GSI-10778",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0030",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-308",
+    "duplicate_canonical_id": "EVT-GSI-10684",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0031",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10773",
+    "duplicate_canonical_id": "EVT-GSI-10480",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0032",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10773",
+    "duplicate_canonical_id": "EVT-GSI-1029",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0033",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-250",
+    "duplicate_canonical_id": "EVT-GSI-10311",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0034",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-246",
+    "duplicate_canonical_id": "EVT-GSI-10633",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0035",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10682",
+    "duplicate_canonical_id": "EVT-GSI-10777",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0036",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10202",
+    "duplicate_canonical_id": "EVT-GSI-349",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0037",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10747",
+    "duplicate_canonical_id": "EVT-GSI-1054",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0038",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-309",
+    "duplicate_canonical_id": "EVT-GSI-13483",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0039",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13258",
+    "duplicate_canonical_id": "EVT-GSI-919",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0040",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13259",
+    "duplicate_canonical_id": "EVT-GSI-413",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0041",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-414",
+    "duplicate_canonical_id": "EVT-GSI-13195",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0042",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13198",
+    "duplicate_canonical_id": "EVT-GSI-176",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0043",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-178",
+    "duplicate_canonical_id": "EVT-GSI-12995",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0044",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-177",
+    "duplicate_canonical_id": "EVT-GSI-13199",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0045",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-12801",
+    "duplicate_canonical_id": "EVT-GSI-682",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0046",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-12801",
+    "duplicate_canonical_id": "EVT-GSI-930",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0047",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-12799",
+    "duplicate_canonical_id": "EVT-GSI-2938",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0048",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-786",
+    "duplicate_canonical_id": "EVT-GSI-829",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0049",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-784",
+    "duplicate_canonical_id": "EVT-GSI-785",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0050",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-868",
+    "duplicate_canonical_id": "EVT-GSI-744",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0051",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-743",
+    "duplicate_canonical_id": "EVT-GSI-742",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0052",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-881",
+    "duplicate_canonical_id": "EVT-GSI-916",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0053",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-917",
+    "duplicate_canonical_id": "EVT-GSI-13257",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0054",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-917",
+    "duplicate_canonical_id": "EVT-GSI-918",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0055",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-830",
+    "duplicate_canonical_id": "EVT-GSI-949",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0056",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-12800",
+    "duplicate_canonical_id": "EVT-GSI-292",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0057",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13457",
+    "duplicate_canonical_id": "EVT-GSI-783",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0058",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13457",
+    "duplicate_canonical_id": "EVT-GSI-932",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0059",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-978",
+    "duplicate_canonical_id": "EVT-GSI-13456",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0060",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-978",
+    "duplicate_canonical_id": "EVT-GSI-931",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0061",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-831",
+    "duplicate_canonical_id": "EVT-GSI-832",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0062",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-191",
+    "duplicate_canonical_id": "EVT-GSI-13151",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0063",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-2769",
+    "duplicate_canonical_id": "EVT-GSI-12798",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0064",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-2768",
+    "duplicate_canonical_id": "EVT-GSI-12774",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0065",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-12998",
+    "duplicate_canonical_id": "EVT-GSI-209",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0066",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-870",
+    "duplicate_canonical_id": "EVT-GSI-13255",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0067",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-870",
+    "duplicate_canonical_id": "EVT-GSI-871",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0068",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-207",
+    "duplicate_canonical_id": "EVT-GSI-12996",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0069",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-208",
+    "duplicate_canonical_id": "EVT-GSI-12997",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0070",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-722",
+    "duplicate_canonical_id": "EVT-GSI-834",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0071",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-723",
+    "duplicate_canonical_id": "EVT-GSI-724",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0072",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-950",
+    "duplicate_canonical_id": "EVT-GSI-13148",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0073",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-950",
+    "duplicate_canonical_id": "EVT-GSI-833",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0074",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1058",
+    "duplicate_canonical_id": "EVT-GSI-13357",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0075",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1056",
+    "duplicate_canonical_id": "EVT-GSI-13442",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0076",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1061",
+    "duplicate_canonical_id": "EVT-GSI-13443",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0077",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-13439",
+    "duplicate_canonical_id": "EVT-GSI-305",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0078",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-222",
+    "duplicate_canonical_id": "EVT-GSI-232",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0079",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-307",
+    "duplicate_canonical_id": "EVT-GSI-10816",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0080",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-307",
+    "duplicate_canonical_id": "EVT-GSI-10818",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0081",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1055",
+    "duplicate_canonical_id": "EVT-GSI-10815",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0082",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-1055",
+    "duplicate_canonical_id": "EVT-GSI-10817",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0083",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27591",
+    "duplicate_canonical_id": "EVT-GSI-27592",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0084",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27591",
+    "duplicate_canonical_id": "EVT-GSI-27593",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0085",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27591",
+    "duplicate_canonical_id": "EVT-GSI-27594",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0086",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27591",
+    "duplicate_canonical_id": "EVT-GSI-27595",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0087",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27597",
+    "duplicate_canonical_id": "EVT-GSI-27596",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0088",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27575",
+    "duplicate_canonical_id": "EVT-GSI-27576",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0089",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27635",
+    "duplicate_canonical_id": "EVT-GSI-27603",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0090",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27635",
+    "duplicate_canonical_id": "EVT-GSI-27636",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0091",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27631",
+    "duplicate_canonical_id": "EVT-GSI-27642",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0092",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27631",
+    "duplicate_canonical_id": "EVT-GSI-27646",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0093",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27628",
+    "duplicate_canonical_id": "EVT-GSI-27634",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0094",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27620",
+    "duplicate_canonical_id": "EVT-GSI-27602",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0095",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27620",
+    "duplicate_canonical_id": "EVT-GSI-27627",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0096",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27617",
+    "duplicate_canonical_id": "EVT-GSI-27618",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0097",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27600",
+    "duplicate_canonical_id": "EVT-GSI-27599",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0098",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27605",
+    "duplicate_canonical_id": "EVT-GSI-27604",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0099",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27623",
+    "duplicate_canonical_id": "EVT-GSI-27624",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0100",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27619",
+    "duplicate_canonical_id": "EVT-GSI-27621",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0101",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27613",
+    "duplicate_canonical_id": "EVT-GSI-27629",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0102",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27613",
+    "duplicate_canonical_id": "EVT-GSI-27638",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0103",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27613",
+    "duplicate_canonical_id": "EVT-GSI-27598",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0104",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27610",
+    "duplicate_canonical_id": "EVT-GSI-27611",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0105",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27610",
+    "duplicate_canonical_id": "EVT-GSI-27630",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0106",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27610",
+    "duplicate_canonical_id": "EVT-GSI-27626",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0107",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-7249",
+    "duplicate_canonical_id": "EVT-GSI-8489",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0108",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-7283",
+    "duplicate_canonical_id": "EVT-GSI-7490",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0109",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10009",
+    "duplicate_canonical_id": "EVT-GSI-10003",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0110",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27910",
+    "duplicate_canonical_id": "EVT-GSI-27911",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0111",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27910",
+    "duplicate_canonical_id": "EVT-GSI-27912",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0112",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27913",
+    "duplicate_canonical_id": "EVT-GSI-27914",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0113",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27913",
+    "duplicate_canonical_id": "EVT-GSI-27915",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0114",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27913",
+    "duplicate_canonical_id": "EVT-GSI-27916",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0115",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27917",
+    "duplicate_canonical_id": "EVT-GSI-27918",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0116",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27917",
+    "duplicate_canonical_id": "EVT-GSI-27919",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0117",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10014",
+    "duplicate_canonical_id": "EVT-GSI-10015",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0118",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-110",
+    "duplicate_canonical_id": "EVT-GSI-109",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0119",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-20",
+    "duplicate_canonical_id": "EVT-GSI-44",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0120",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10140",
+    "duplicate_canonical_id": "EVT-GSI-10141",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0121",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-26162",
+    "duplicate_canonical_id": "EVT-GSI-26161",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0122",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-6290",
+    "duplicate_canonical_id": "EVT-GSI-6291",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0123",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-6123",
+    "duplicate_canonical_id": "EVT-GSI-6103",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0124",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-6272",
+    "duplicate_canonical_id": "EVT-GSI-6105",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0125",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-6104",
+    "duplicate_canonical_id": "EVT-GSI-6122",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0126",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27674",
+    "duplicate_canonical_id": "EVT-GSI-27675",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0127",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-11711",
+    "duplicate_canonical_id": "EVT-GSI-13577",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0128",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10298",
+    "duplicate_canonical_id": "EVT-GSI-10299",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0129",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-11753",
+    "duplicate_canonical_id": "EVT-GSI-11754",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0130",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10512",
+    "duplicate_canonical_id": "EVT-GSI-11752",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0131",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-10511",
+    "duplicate_canonical_id": "EVT-GSI-11734",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0132",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28143",
+    "duplicate_canonical_id": "EVT-GSI-28144",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0133",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-11011",
+    "duplicate_canonical_id": "EVT-GSI-11012",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0134",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28060",
+    "duplicate_canonical_id": "EVT-GSI-28061",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0135",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28060",
+    "duplicate_canonical_id": "EVT-GSI-28062",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0136",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28099",
+    "duplicate_canonical_id": "EVT-GSI-28098",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0137",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28084",
+    "duplicate_canonical_id": "EVT-GSI-28083",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0138",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28088",
+    "duplicate_canonical_id": "EVT-GSI-28087",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0139",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28088",
+    "duplicate_canonical_id": "EVT-GSI-28085",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0140",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28088",
+    "duplicate_canonical_id": "EVT-GSI-28086",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0141",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28115",
+    "duplicate_canonical_id": "EVT-GSI-28116",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0142",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28107",
+    "duplicate_canonical_id": "EVT-GSI-28112",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0143",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28107",
+    "duplicate_canonical_id": "EVT-GSI-28110",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0144",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28107",
+    "duplicate_canonical_id": "EVT-GSI-28106",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0145",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-5086",
+    "duplicate_canonical_id": "EVT-GSI-13625",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0146",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-5088",
+    "duplicate_canonical_id": "EVT-GSI-13578",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0147",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28396",
+    "duplicate_canonical_id": "EVT-GSI-28397",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0148",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28391",
+    "duplicate_canonical_id": "EVT-GSI-28392",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0149",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28391",
+    "duplicate_canonical_id": "EVT-GSI-28394",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0150",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28292",
+    "duplicate_canonical_id": "EVT-GSI-28293",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0151",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28357",
+    "duplicate_canonical_id": "EVT-GSI-28360",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0152",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28357",
+    "duplicate_canonical_id": "EVT-GSI-28358",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0153",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28375",
+    "duplicate_canonical_id": "EVT-GSI-28376",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0154",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28341",
+    "duplicate_canonical_id": "EVT-GSI-28310",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0155",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28308",
+    "duplicate_canonical_id": "EVT-GSI-28309",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0156",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28304",
+    "duplicate_canonical_id": "EVT-GSI-28305",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0157",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28302",
+    "duplicate_canonical_id": "EVT-GSI-28303",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0158",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28169",
+    "duplicate_canonical_id": "EVT-GSI-28171",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0159",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28169",
+    "duplicate_canonical_id": "EVT-GSI-28173",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0160",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28169",
+    "duplicate_canonical_id": "EVT-GSI-28174",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0161",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28170",
+    "duplicate_canonical_id": "EVT-GSI-28167",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0162",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28186",
+    "duplicate_canonical_id": "EVT-GSI-28172",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0163",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28187",
+    "duplicate_canonical_id": "EVT-GSI-28188",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0164",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28158",
+    "duplicate_canonical_id": "EVT-GSI-28159",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0165",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28154",
+    "duplicate_canonical_id": "EVT-GSI-28152",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0166",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28154",
+    "duplicate_canonical_id": "EVT-GSI-28153",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0167",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28154",
+    "duplicate_canonical_id": "EVT-GSI-28151",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0168",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28156",
+    "duplicate_canonical_id": "EVT-GSI-28157",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0169",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28163",
+    "duplicate_canonical_id": "EVT-GSI-28164",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0170",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28185",
+    "duplicate_canonical_id": "EVT-GSI-28161",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0171",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28185",
+    "duplicate_canonical_id": "EVT-GSI-28182",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0172",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28179",
+    "duplicate_canonical_id": "EVT-GSI-28178",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0173",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28269",
+    "duplicate_canonical_id": "EVT-GSI-28270",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0174",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28269",
+    "duplicate_canonical_id": "EVT-GSI-28271",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0175",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28265",
+    "duplicate_canonical_id": "EVT-GSI-28266",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0176",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28254",
+    "duplicate_canonical_id": "EVT-GSI-28255",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0177",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28254",
+    "duplicate_canonical_id": "EVT-GSI-28256",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0178",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28259",
+    "duplicate_canonical_id": "EVT-GSI-28260",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0179",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28259",
+    "duplicate_canonical_id": "EVT-GSI-28261",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0180",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28223",
+    "duplicate_canonical_id": "EVT-GSI-28224",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0181",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28226",
+    "duplicate_canonical_id": "EVT-GSI-28225",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0182",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28195",
+    "duplicate_canonical_id": "EVT-GSI-28196",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0183",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28236",
+    "duplicate_canonical_id": "EVT-GSI-28237",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0184",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28236",
+    "duplicate_canonical_id": "EVT-GSI-28238",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0185",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28205",
+    "duplicate_canonical_id": "EVT-GSI-28206",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0186",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28319",
+    "duplicate_canonical_id": "EVT-GSI-28320",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0187",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28300",
+    "duplicate_canonical_id": "EVT-GSI-28297",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0188",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28281",
+    "duplicate_canonical_id": "EVT-GSI-28295",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0189",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28281",
+    "duplicate_canonical_id": "EVT-GSI-28296",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0190",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28274",
+    "duplicate_canonical_id": "EVT-GSI-28275",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0191",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28428",
+    "duplicate_canonical_id": "EVT-GSI-28427",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0192",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28459",
+    "duplicate_canonical_id": "EVT-GSI-28460",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0193",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28389",
+    "duplicate_canonical_id": "EVT-GSI-28390",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0194",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28405",
+    "duplicate_canonical_id": "EVT-GSI-28406",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0195",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28055",
+    "duplicate_canonical_id": "EVT-GSI-28041",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0196",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28054",
+    "duplicate_canonical_id": "EVT-GSI-28053",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0197",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28051",
+    "duplicate_canonical_id": "EVT-GSI-28052",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0198",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27895",
+    "duplicate_canonical_id": "EVT-GSI-27891",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0199",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27895",
+    "duplicate_canonical_id": "EVT-GSI-27898",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0200",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28048",
+    "duplicate_canonical_id": "EVT-GSI-28040",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0201",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28050",
+    "duplicate_canonical_id": "EVT-GSI-28036",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0202",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27957",
+    "duplicate_canonical_id": "EVT-GSI-27958",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0203",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27957",
+    "duplicate_canonical_id": "EVT-GSI-27959",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0204",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27957",
+    "duplicate_canonical_id": "EVT-GSI-27960",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0205",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27957",
+    "duplicate_canonical_id": "EVT-GSI-28019",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0206",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27957",
+    "duplicate_canonical_id": "EVT-GSI-28008",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0207",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27883",
+    "duplicate_canonical_id": "EVT-GSI-27884",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0208",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27865",
+    "duplicate_canonical_id": "EVT-GSI-27886",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0209",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28009",
+    "duplicate_canonical_id": "EVT-GSI-28020",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0210",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28009",
+    "duplicate_canonical_id": "EVT-GSI-27998",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0211",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27945",
+    "duplicate_canonical_id": "EVT-GSI-28027",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0212",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27945",
+    "duplicate_canonical_id": "EVT-GSI-27944",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0213",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27963",
+    "duplicate_canonical_id": "EVT-GSI-27962",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0214",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28002",
+    "duplicate_canonical_id": "EVT-GSI-28003",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0215",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27970",
+    "duplicate_canonical_id": "EVT-GSI-27971",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0216",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28026",
+    "duplicate_canonical_id": "EVT-GSI-27977",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0217",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28026",
+    "duplicate_canonical_id": "EVT-GSI-28011",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0218",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28026",
+    "duplicate_canonical_id": "EVT-GSI-27975",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0219",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28026",
+    "duplicate_canonical_id": "EVT-GSI-27974",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0220",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27972",
+    "duplicate_canonical_id": "EVT-GSI-27973",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0221",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27983",
+    "duplicate_canonical_id": "EVT-GSI-27980",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0222",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27983",
+    "duplicate_canonical_id": "EVT-GSI-27985",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0223",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27979",
+    "duplicate_canonical_id": "EVT-GSI-28014",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0224",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27979",
+    "duplicate_canonical_id": "EVT-GSI-28013",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0225",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27997",
+    "duplicate_canonical_id": "EVT-GSI-28010",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0226",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27997",
+    "duplicate_canonical_id": "EVT-GSI-27994",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0227",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27996",
+    "duplicate_canonical_id": "EVT-GSI-27995",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0228",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27989",
+    "duplicate_canonical_id": "EVT-GSI-28015",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0229",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28017",
+    "duplicate_canonical_id": "EVT-GSI-27999",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0230",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28017",
+    "duplicate_canonical_id": "EVT-GSI-27990",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0231",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28017",
+    "duplicate_canonical_id": "EVT-GSI-28000",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0232",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28017",
+    "duplicate_canonical_id": "EVT-GSI-28001",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0233",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27978",
+    "duplicate_canonical_id": "EVT-GSI-28025",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0234",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-27947",
+    "duplicate_canonical_id": "EVT-GSI-27948",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0235",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28044",
+    "duplicate_canonical_id": "EVT-GSI-28045",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0236",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28044",
+    "duplicate_canonical_id": "EVT-GSI-28046",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0237",
+    "duplicate_type": "exact_duplicate",
+    "primary_canonical_id": "EVT-GSI-28044",
+    "duplicate_canonical_id": "EVT-GSI-28047",
+    "confidence_score": 1.0,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Identical source, date, and coordinates within 11m"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0238",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-9335",
+    "duplicate_canonical_id": "EVT-COOLR-9334",
+    "distance_m": 253.9,
+    "event_date": "2016-05-18",
+    "confidence_score": 0.873,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2016-05-18 within 253.9m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0239",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-11172",
+    "duplicate_canonical_id": "EVT-COOLR-11165",
+    "distance_m": 1653.1,
+    "event_date": "2017-07-09",
+    "confidence_score": 0.173,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2017-07-09 within 1653.1m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0240",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-11172",
+    "duplicate_canonical_id": "EVT-COOLR-11166",
+    "distance_m": 1140.3,
+    "event_date": "2017-07-09",
+    "confidence_score": 0.43,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2017-07-09 within 1140.3m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0241",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-6969",
+    "duplicate_canonical_id": "EVT-COOLR-6970",
+    "distance_m": 529.7,
+    "event_date": "2015-06-16",
+    "confidence_score": 0.735,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2015-06-16 within 529.7m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0242",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-2422",
+    "duplicate_canonical_id": "EVT-COOLR-2420",
+    "distance_m": 1329.6,
+    "event_date": "2010-09-13",
+    "confidence_score": 0.335,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2010-09-13 within 1329.6m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0243",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-2422",
+    "duplicate_canonical_id": "EVT-COOLR-2423",
+    "distance_m": 837.6,
+    "event_date": "2010-09-13",
+    "confidence_score": 0.581,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2010-09-13 within 837.6m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0244",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-1755",
+    "duplicate_canonical_id": "EVT-COOLR-1756",
+    "distance_m": 1346.0,
+    "event_date": "2010-04-17",
+    "confidence_score": 0.327,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2010-04-17 within 1346.0m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0245",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-2420",
+    "duplicate_canonical_id": "EVT-COOLR-2423",
+    "distance_m": 724.1,
+    "event_date": "2010-09-13",
+    "confidence_score": 0.638,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2010-09-13 within 724.1m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0246",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-9952",
+    "duplicate_canonical_id": "EVT-COOLR-9949",
+    "distance_m": 1205.2,
+    "event_date": "2017-07-03",
+    "confidence_score": 0.397,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2017-07-03 within 1205.2m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0247",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-9952",
+    "duplicate_canonical_id": "EVT-COOLR-9951",
+    "distance_m": 1087.5,
+    "event_date": "2017-07-03",
+    "confidence_score": 0.456,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2017-07-03 within 1087.5m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0248",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-8223",
+    "duplicate_canonical_id": "EVT-COOLR-8224",
+    "distance_m": 389.2,
+    "event_date": "2015-09-14",
+    "confidence_score": 0.805,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2015-09-14 within 389.2m geodesic distance"
+  },
+  {
+    "duplicate_candidate_id": "DUP-0249",
+    "duplicate_type": "probable_duplicate",
+    "primary_canonical_id": "EVT-COOLR-1771",
+    "duplicate_canonical_id": "EVT-COOLR-1770",
+    "distance_m": 377.9,
+    "event_date": "2010-04-20",
+    "confidence_score": 0.811,
+    "merge_decision": "preserve_separate_flagged",
+    "merge_reason": "Co-occurring event on 2010-04-20 within 377.9m geodesic distance"
+  }
+]

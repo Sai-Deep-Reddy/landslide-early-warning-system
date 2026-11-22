@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CanonicalLandslideEventSchema",
+  "description": "Standardized canonical landslide event schema across all ingested historical inventories (GSI, NASA COOLR, manual field corroborations).",
+  "type": "object",
+  "required": [
+    "canonical_event_id",
+    "source_record_id",
+    "source_id",
+    "source_record_version",
+    "coordinate_reference_system",
+    "spatial_quality_status",
+    "temporal_quality_status",
+    "deduplication_status",
+    "training_eligibility",
+    "administrative_state",
+    "administrative_category",
+    "processing_category"
+  ],
+  "properties": {
+    "canonical_event_id": {
+      "type": "string",
+      "description": "Unique deterministic canonical identifier (e.g. EVT-GSI-1001, EVT-COOLR-9941)."
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Original primary key in raw dataset."
+    },
+    "source_id": {
+      "type": "string",
+      "enum": [
+        "GSI_BHUKOSH_NER_LANDSLIDE_INVENTORY",
+        "NASA_COOLR_GLC_CATALOG",
+        "FIELD_NEWS_REPORT_MANUAL"
+      ]
+    },
+    "source_record_version": {
+      "type": "string"
+    },
+    "longitude": {
+      "type": ["number", "null"],
+      "minimum": -180.0,
+      "maximum": 180.0
+    },
+    "latitude": {
+      "type": ["number", "null"],
+      "minimum": -90.0,
+      "maximum": 90.0
+    },
+    "original_coordinate": {
+      "type": "object"
+    },
+    "coordinate_reference_system": {
+      "type": "string",
+      "default": "EPSG:4326"
+    },
+    "location_accuracy_m": {
+      "type": ["number", "null"],
+      "description": "Reported radius of location uncertainty in meters. Null if unrecorded/unknown."
+    },
+    "location_accuracy_type": {
+      "type": "string",
+      "enum": [
+        "exact_field_survey",
+        "radial_distance_m",
+        "town_or_administrative",
+        "unknown"
+      ]
+    },
+    "administrative_state": {
+      "type": "string",
+      "description": "Authoritative Indian State (one of the 8 NER states or West Bengal) or Cross-Border Country."
+    },
+    "administrative_category": {
+      "type": "string",
+      "enum": [
+        "NER_State",
+        "Supplementary_Adjoining",
+        "Cross_Border_Outside_India",
+        "Unassigned"
+      ]
+    },
+    "is_ner_state": {
+      "type": "boolean"
+    },
+    "is_in_india": {
+      "type": "boolean"
+    },
+    "processing_category": {
+      "type": "string",
+      "enum": [
+        "training_eligible_distinct",
+        "training_eligible_probable_duplicate",
+        "spatial_only_unverified_time",
+        "spatial_only_uncertainty_exceeds_5km",
+        "cross_border_outside_india",
+        "invalid_spatial_record"
+      ],
+      "description": "Mutually exclusive processing partition."
+    },
+    "event_date_start": {
+      "type": ["string", "null"],
+      "description": "ISO-8601 formatted date (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS)."
+    },
+    "event_date_end": {
+      "type": ["string", "null"]
+    },
+    "event_date_precision": {
+      "type": "string",
+      "enum": ["timestamp", "day", "month", "year", "unknown"]
+    },
+    "event_timezone": {
+      "type": "string",
+      "default": "Asia/Kolkata"
+    },
+    "reported_event_type": {
+      "type": "string"
+    },
+    "initiation_type": {
+      "type": "string"
+    },
+    "source_confidence": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "source_provenance_status": {
+      "type": "string",
+      "enum": [
+        "published_catalog_open_access",
+        "unverified_archive_source",
+        "field_news_report_corroborated"
+      ]
+    },
+    "deduplication_status": {
+      "type": "string",
+      "enum": [
+        "distinct_event",
+        "exact_duplicate",
+        "probable_duplicate"
+      ]
+    },
+    "spatial_quality_status": {
+      "type": "string",
+      "enum": [
+        "high_spatial_confidence",
+        "moderate_spatial_confidence",
+        "spatial_accuracy_unknown",
+        "invalid_spatial_record"
+      ]
+    },
+    "temporal_quality_status": {
+      "type": "string",
+      "enum": [
+        "timestamp_precision",
+        "day_precision",
+        "month_or_year_precision",
+        "unknown_temporal_precision"
+      ]
+    },
+    "training_eligibility": {
+      "type": "boolean"
+    },
+    "exclusion_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "original_fields": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "configuration_version": "1.0.0",
+  "name": "Monga & Ganguli (2026) Cumulative Rainfall Index Configuration",
+  "index_type": "CRI_ANTECEDENT_WETNESS_PROXY",
+  "formula_repr": "CRI_n = sum(K^i * P_{n-i}) for i=1..N (where i=1 is yesterday)",
+  "parameters": {
+    "decay_k": 0.90,
+    "default_lag_days": 21,
+    "station_optimal_lags": {
+      "GANGTOK": 21,
+      "KALIMPONG": 11,
+      "DARJEELING": 30,
+      "TADONG": 30,
+      "SHILLONG": 11,
+      "GUWAHATI": 15,
+      "AIZAWL": 15,
+      "KOHIMA": 25,
+      "IMPHAL": 30,
+      "ITANAGAR": 25,
+      "LENGPUI": 7,
+      "BARAPANI": 11
+    }
+  },
+  "input_convention": "chronological_ascending",
+  "input_convention_note": "List [P_{n-N}, ..., P_{n-2}, P_{n-1}] where index -1 (last element) is yesterday (day n-1, weight K^1).",
+  "input_requirements": {
+    "temporal_cadence": "daily",
+    "unit": "mm",
+    "missing_data_policy": "fail_closed_not_evaluable_no_zero_filling"
+  },
+  "provenance": {
+    "citation": "Monga & Ganguli (2026), J. Hydrol. Eng. (ASCE) 31(2): 04026003",
+    "doi": "10.1061/JHYEFF.HEENG-6745"
+  },
+  "interpretation": "Antecedent wetness indicator only. Has NO standalone breach threshold and is NOT an independent warning criterion."
+}

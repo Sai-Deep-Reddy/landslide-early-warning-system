@@ -1,0 +1,1316 @@
+{
+  "manifest_version": "1.2.0",
+  "validation_design": "spatial_block_cross_validation",
+  "scientific_reference": "Roberts et al. (2017), Cross-validation strategies for data with spatial, temporal, or spatiotemporal dependence. Ecography 40: 913-929. DOI: 10.1111/ecog.02881",
+  "feature_pipeline_version": "1.2.0",
+  "total_parent_groups": 314,
+  "total_feature_rows": 1256,
+  "k_folds": 5,
+  "spatial_validation_objective": "Regional block cross-validation evaluates out-of-region geographical generalization and transferability. All 4 records of each parent group strictly inherit the parent event's spatial block, preventing within-event leakage.",
+  "spatial_autocorrelation_disclosure": "Regional block partitioning separates data into 5 contiguous geographical units. However, in accordance with Roberts et al. (2017), regional blocking alone does NOT prove zero spatial autocorrelation leakage unless an empirical variogram range is established. Given data sparsity across 8 mountainous states (314 training events), fitting an empirical variogram across complex Himalayan topography is subject to high statistical uncertainty; this sample-size limitation is acknowledged explicitly rather than claiming unverified zero autocorrelation leakage.",
+  "fold_summary": {
+    "fold_0": {
+      "fold_index": 0,
+      "regional_block_id": "BLOCK_0_SIKKIM_DARJEELING",
+      "parent_groups_count": 69,
+      "total_rows_count": 276,
+      "positive_events": 69,
+      "negative_controls": 207,
+      "divisibility_by_4_verified": true
+    },
+    "fold_1": {
+      "fold_index": 1,
+      "regional_block_id": "BLOCK_1_ARUNACHAL_PRADESH",
+      "parent_groups_count": 39,
+      "total_rows_count": 156,
+      "positive_events": 39,
+      "negative_controls": 117,
+      "divisibility_by_4_verified": true
+    },
+    "fold_2": {
+      "fold_index": 2,
+      "regional_block_id": "BLOCK_2_ASSAM_MEGHALAYA",
+      "parent_groups_count": 68,
+      "total_rows_count": 272,
+      "positive_events": 68,
+      "negative_controls": 204,
+      "divisibility_by_4_verified": true
+    },
+    "fold_3": {
+      "fold_index": 3,
+      "regional_block_id": "BLOCK_3_NAGALAND_MANIPUR",
+      "parent_groups_count": 90,
+      "total_rows_count": 360,
+      "positive_events": 90,
+      "negative_controls": 270,
+      "divisibility_by_4_verified": true
+    },
+    "fold_4": {
+      "fold_index": 4,
+      "regional_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN",
+      "parent_groups_count": 48,
+      "total_rows_count": 192,
+      "positive_events": 48,
+      "negative_controls": 144,
+      "divisibility_by_4_verified": true
+    }
+  },
+  "group_assignments": {
+    "EVT-COOLR-11502": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-9982": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9994": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9829": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9771": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-9785": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9932": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-2042": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-2312": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-3986": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-5552": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6971": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-6107": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-4556": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2587": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7283": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-6967": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-5584": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-1986": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-2043": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-4848": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-7780": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-5533": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-11223": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-11405": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11443": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-10962": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-11171": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-1111": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-4570": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-6146": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2201": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7138": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2344": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6016": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-7076": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9335": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-4552": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-260": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-1092": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-1090": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9789": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9712": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-9933": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-2025": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-8012": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-10024": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-1222": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-4859": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-8930": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6656": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-2045": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6513": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-10988": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11172": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-10966": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-6982": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-2098": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9220": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2044": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7388": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-2579": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-4446": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-4610": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-4424": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-4377": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9186": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-4757": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-3965": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6969": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2422": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-7214": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-1929": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7222": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-7384": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-4383": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-6283": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2573": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-7665": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9010": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9965": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-1100": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-614": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-1755": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9252": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-7728": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11175": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-11158": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11157": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9074": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-3776": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-6289": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11177": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-10978": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11156": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11161": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7590": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-8237": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-6286": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-7655": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9464": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-1613": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-1088": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2282": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-2567": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6285": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-5005": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9620": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-3805": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-211": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-3932": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9998": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9931": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-5431": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-1935": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-11226": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-11501": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-9405": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-8222": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2163": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-1093": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9619": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9219": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7727": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9142": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-3741": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-1037": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-5271": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7031": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7036": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7021": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-6015": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-5427": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-8339": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-6782": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7666": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7701": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9618": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9875": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-8996": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9834": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-10004": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-5834": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-1064": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-2283": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7040": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7383": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6124": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-6288": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9974": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9853": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9876": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-10985": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-12713": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11170": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-3633": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11152": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11163": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-10965": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-11160": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11174": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-11343": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-6112": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9138": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7933": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2570": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6783": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7389": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7298": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-7718": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-11164": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-10979": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-10968": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11155": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11154": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11403": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-7956": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9232": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-7335": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-3643": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9124": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2421": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-2345": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9976": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9743": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9935": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9934": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-1094": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-6292": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-7033": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-1084": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-8366": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-5337": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6106": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-7035": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-6990": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6143": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-2566": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-5421": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7837": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-9122": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-620": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-4385": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-4860": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-10973": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11408": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-9215": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9952": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2281": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-5006": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7265": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6290": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2437": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-8223": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-5218": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-4990": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-1596": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-10980": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2243": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7037": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9731": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-12719": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-7706": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-8955": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-7276": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-6287": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-5273": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9336": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-6282": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11176": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-11153": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11181": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-1771": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-10972": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-10974": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11168": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-10987": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-2324": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11332": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-4579": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-3637": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9404": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9309": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-8995": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-1061": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-9984": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9940": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9983": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-311": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-3621": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-4382": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-10007": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2436": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-10976": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11162": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-4426": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2743": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-3881": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-9742": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-1168": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-6110": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11459": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-11530": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-6968": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-1099": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-5001": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-10969": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-10986": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-11357": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-11394": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-6222": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-7263": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7264": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-12714": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-12718": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7660": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-1106": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-313": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-3617": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-7223": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-7039": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2034": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-4743": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-6284": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-9251": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7253": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-3794": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-4549": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-5603": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7591": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-4434": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-5582": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-2569": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-9617": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-5575": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-6945": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-2343": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-5441": {
+      "fold": 1,
+      "spatial_block_id": "BLOCK_1_ARUNACHAL_PRADESH"
+    },
+    "EVT-COOLR-7139": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2205": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-4411": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-3632": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-4384": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-6214": {
+      "fold": 2,
+      "spatial_block_id": "BLOCK_2_ASSAM_MEGHALAYA"
+    },
+    "EVT-COOLR-1260": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-5394": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-9948": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-57": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-2578": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7370": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-COOLR-7034": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    },
+    "EVT-COOLR-253": {
+      "fold": 4,
+      "spatial_block_id": "BLOCK_4_MIZORAM_TRIPURA_SOUTHERN"
+    },
+    "EVT-COOLR-5272": {
+      "fold": 3,
+      "spatial_block_id": "BLOCK_3_NAGALAND_MANIPUR"
+    },
+    "EVT-MAN-0001": {
+      "fold": 0,
+      "spatial_block_id": "BLOCK_0_SIKKIM_DARJEELING"
+    }
+  }
+}

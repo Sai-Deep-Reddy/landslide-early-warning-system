@@ -1,0 +1,14 @@
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/*.db*
+**/*.sqlite*
+.git
+.gitignore
+.env
+.venv
+tests/
+.idea
+.vscode

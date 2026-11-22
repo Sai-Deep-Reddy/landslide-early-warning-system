@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TerraSentinel — Research Status</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background:#10191e; color:#e7f0ed; }
+    body { max-width:900px; margin:0 auto; padding:36px 20px; line-height:1.5; }
+    h1 { margin-bottom:0; } .tag { color:#f1c27d; font-weight:700; letter-spacing:.08em; }
+    section { background:#16242b; border:1px solid #34505a; border-radius:10px; padding:18px; margin:16px 0; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; color:#b8ded0; }
+    a { color:#91d5ba; } .error { color:#ffb4ab; }
+  </style>
+</head>
+<body>
+  <p class="tag">RESEARCH SYSTEM · NO PUBLIC WARNING DISSEMINATION</p>
+  <h1>TerraSentinel</h1>
+  <p>This page contains only live, provenance-backed API state. Risk scoring, physics evaluation, ML fusion, and public alerts remain unavailable until their input and validation requirements are met.</p>
+
+  <section><h2>System status</h2><pre id="system">Loading…</pre></section>
+  <section><h2>Live susceptibility discovery</h2><pre id="susceptibility">Loading…</pre></section>
+  <section><h2>Coverage</h2><pre id="coverage">Loading…</pre></section>
+  <section>
+    <h2>Available research interfaces</h2>
+    <p><a href="/docs">API documentation</a> · <a href="/api/v1/health/ready">Readiness</a> · <a href="/api/v1/landslides/events?limit=10">Inventory sample</a></p>
+    <p>Legacy simulated dashboards have been retired; they will return only after each has a real data contract and source-backed implementation.</p>
+  </section>
+
+  <script>
+    async function show(id, url, select) {
+      const output = document.getElementById(id);
+      try {
+        const response = await fetch(url, { headers: { Accept: 'application/json' } });
+        const data = await response.json();
+        output.textContent = JSON.stringify(select ? select(data) : data, null, 2);
+        if (!response.ok) output.className = 'error';
+      } catch (error) {
+        output.className = 'error';
+        output.textContent = `Unavailable: ${error.message}`;
+      }
+    }
+    show('system', '/api/v1/system/status');
+    show('susceptibility', '/api/susceptibility/metadata', data => ({
+      status: data.status, service: data.service, retrieved_at: data.retrieved_at,
+      layers: data.layers?.map(layer => ({ layer: layer.layer, title: layer.title, extent: layer.extent }))
+    }));
+    show('coverage', '/api/v1/data/coverage', data => ({ summary: data.summary, states: data.states }));
+  </script>
+</body>
+</html>

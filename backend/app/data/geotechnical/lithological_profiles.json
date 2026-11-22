@@ -1,0 +1,671 @@
+{
+  "version": "1.4.0",
+  "generated_at": "2026-11-19",
+  "description": "Geotechnical and hydrological parameter profiles for TerraSentinel Iverson (2000) physics engine. Unverified literature citations and invalid profile mappings have been purged. Unmeasured initial groundwater depth is strictly null. Distinguishes published literature ranges from assumed sensitivity distributions and isolates mechanical parameters from uncalibrated hydraulic estimates.",
+  "provenance_policy": "All profiles are classified as either synthetic_test_fixture or incomplete_research_candidate. Zero operational warning eligibility is granted without site-specific certified boreholes and laboratory direct shear tests. Published mechanical design inputs are strictly separated from assumed hydraulic sensitivity distributions. Production assessments using incomplete profiles strictly return not_evaluable.",
+  "profiles": {
+    "synthetic_benchmark": {
+      "profile_id": "synthetic_benchmark",
+      "name": "Synthetic Numerical Verification Benchmark",
+      "status": "synthetic_benchmark",
+      "source_type": "synthetic_test_fixture",
+      "empirical_evidence": false,
+      "operational_eligible": false,
+      "is_complete_for_production": false,
+      "lithology": "Idealized homogeneous granular colluvium with cohesive matrix (numerical test fixture)",
+      "geographic_region": "Laboratory numerical benchmark (synthetic, not Sikkim field site)",
+      "citations": [
+        {
+          "citation": "Internal numerical test fixture for analytical code verification. (Note: Iverson 2000 Table 1 presents characteristic timescales, not these specific soil parameters; Iverson 2000 is referenced solely for analytical governing equations 12, 23, 27, 28a-d).",
+          "doi": "10.1029/2000WR900090",
+          "notes": "Internal verification fixture with known closed-form solutions."
+        }
+      ],
+      "parameters": {
+        "cohesion_pa": {
+          "provenance_classification": "synthetic_test_fixture",
+          "description": "Synthetic nominal cohesion for numerical testing",
+          "distribution": "truncated_normal",
+          "mean": 8500.0,
+          "std": 2000.0,
+          "min": 1000.0,
+          "max": 30000.0,
+          "units": "Pa",
+          "sample_count": null,
+          "published_range_min": null,
+          "published_range_max": null,
+          "calibration_status": "synthetic_test_fixture"
+        },
+        "friction_angle_deg": {
+          "provenance_classification": "synthetic_test_fixture",
+          "description": "Synthetic nominal friction angle for numerical testing",
+          "distribution": "truncated_normal",
+          "mean": 32.0,
+          "std": 3.5,
+          "min": 15.0,
+          "max": 45.0,
+          "units": "degrees",
+          "sample_count": null,
+          "published_range_min": null,
+          "published_range_max": null,
+          "calibration_status": "synthetic_test_fixture"
+        },
+        "soil_unit_weight_n_m3": {
+          "provenance_classification": "synthetic_test_fixture",
+          "description": "Synthetic nominal total unit weight",
+          "distribution": "truncated_normal",
+          "mean": 18500.0,
+          "std": 500.0,
+          "min": 16000.0,
+          "max": 21000.0,
+          "units": "N/m^3",
+          "sample_count": null,
+          "published_range_min": null,
+          "published_range_max": null,
+          "calibration_status": "synthetic_test_fixture"
+        },
+        "failure_depth_m": {
+          "provenance_classification": "synthetic_test_fixture",
+          "description": "Synthetic nominal vertical slip depth",
+          "distribution": "truncated_normal",
+          "mean": 2.0,
+          "std": 0.3,
+          "min": 0.8,
+          "max": 4.0,
+          "units": "m",
+          "sample_count": null,
+          "calibration_status": "synthetic_test_fixture"
+        },
+        "hydraulic_conductivity_m_s": {
+          "provenance_classification": "synthetic_test_fixture",
+          "description": "Synthetic nominal saturated hydraulic conductivity",
+          "distribution": "lognormal",
+          "mean": 1.0e-5,
+          "std_log10": 0.3,
+          "units": "m/s",
+          "sample_count": null,
+          "calibration_status": "synthetic_test_fixture"
+        },
+        "soil_water_capacity_per_m": {
+          "provenance_classification": "synthetic_test_fixture",
+          "description": "Synthetic nominal specific moisture capacity C0 = d_theta/d_psi",
+          "distribution": "truncated_normal",
+          "mean": 0.20,
+          "std": 0.04,
+          "min": 0.05,
+          "max": 0.50,
+          "units": "1/m",
+          "sample_count": null,
+          "calibration_status": "synthetic_test_fixture"
+        },
+        "hydraulic_diffusivity_m2_s": {
+          "method": "coupled_ratio_Ksat_div_C0",
+          "nominal_mean": 5.0e-5,
+          "units": "m^2/s"
+        },
+        "diffusivity_coupling": {
+          "formula": "D0 = K_sat / C0",
+          "tolerance_epsilon": 1.0e-6,
+          "justification": "Iverson (2000) theoretical derivation: D0 = (1.0e-5) / 0.20 = 5.0e-5 m^2/s."
+        },
+        "initial_water_table_depth_m": {
+          "default_depth_m": 2.0,
+          "units": "m",
+          "source": "synthetic_test_scenario_at_failure_plane"
+        },
+        "steady_infiltration_ratio": {
+          "default_ratio": 0.0,
+          "units": "dimensionless",
+          "source": "synthetic_zero_pre_storm_recharge"
+        }
+      }
+    },
+    "sikkim_daling_colluvium_candidate": {
+      "profile_id": "sikkim_daling_colluvium_candidate",
+      "name": "Daling Group Weathered Phyllite / Colluvial Mantle Candidate",
+      "status": "incomplete_research_candidate",
+      "source_type": "regional_literature_range_and_estimates",
+      "empirical_evidence": false,
+      "operational_eligible": false,
+      "is_complete_for_production": false,
+      "lithology": "Weathered quartz-chlorite-sericite phyllite and micaceous colluvium (Daling Group, Lesser Himalaya)",
+      "geographic_region": "Sikkim (Gangtok, Chandmari, Rangpo) Lesser Himalaya",
+      "citations": [
+        {
+          "citation": "Bhasin, R., Aslan, G., & Dehls, J. (2023). Ground Investigations and Detection and Monitoring of Landslides Using SAR Interferometry in Gangtok, Sikkim Himalaya. GeoHazards, 4(1), 31-46.",
+          "doi": "10.3390/geohazards4010003",
+          "notes": "Verified field investigation in Chandmari area, Gangtok. Reports published effective stress ranges: cohesion 0-23 kPa, friction angle 27.3-34.4 deg in Chandmari discussion. Note: Does not establish sample count N=8, normal distribution parameters, or unit weight distribution."
+        }
+      ],
+      "parameters": {
+        "cohesion_pa": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Ground Investigations and Detection and Monitoring of Landslides Using SAR Interferometry in Gangtok, Sikkim Himalaya",
+          "authors": "Bhasin, R., Aslan, G., & Dehls, J. (2023)",
+          "doi_or_url": "10.3390/geohazards4010003",
+          "table_or_figure": "Chandmari discussion / effective stress ranges",
+          "published_range_min": 0.0,
+          "published_range_max": 23000.0,
+          "original_value": "0 - 23 kPa",
+          "original_units": "kPa",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 11500.0,
+          "std": 3500.0,
+          "min": 0.0,
+          "max": 23000.0,
+          "units": "Pa",
+          "test_method": "Laboratory Consolidated Drained Direct Shear effective range reported in literature",
+          "lithological_applicability": "Chandmari / Gangtok Daling phyllite regolith",
+          "calibration_status": "published_literature_range",
+          "sampling_notes": "Assumed sensitivity distribution across published range [0, 23000] Pa for numerical exploration; not an empirical probability distribution."
+        },
+        "friction_angle_deg": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Ground Investigations and Detection and Monitoring of Landslides Using SAR Interferometry in Gangtok, Sikkim Himalaya",
+          "authors": "Bhasin, R., Aslan, G., & Dehls, J. (2023)",
+          "doi_or_url": "10.3390/geohazards4010003",
+          "table_or_figure": "Chandmari discussion",
+          "published_range_min": 27.3,
+          "published_range_max": 34.4,
+          "original_value": "27.3 - 34.4 deg",
+          "original_units": "degrees",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 30.85,
+          "std": 2.0,
+          "min": 27.3,
+          "max": 34.4,
+          "units": "degrees",
+          "test_method": "Laboratory Direct Shear test range reported in literature",
+          "lithological_applicability": "Chandmari weathered phyllite colluvium",
+          "calibration_status": "published_literature_range",
+          "sampling_notes": "Assumed sensitivity distribution across published range [27.3, 34.4] deg for numerical exploration; not an empirical probability distribution."
+        },
+        "soil_unit_weight_n_m3": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Standard regional colluvium unit weight sensitivity range (not reported as distribution in Bhasin et al. 2023)",
+          "source": "regional_himalayan_geotechnical_literature_range",
+          "published_range_min": 17500.0,
+          "published_range_max": 19500.0,
+          "original_value": "17.5 - 19.5 kN/m^3 (nominal 18.5 kN/m^3)",
+          "original_units": "kN/m^3",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 18500.0,
+          "std": 500.0,
+          "min": 16500.0,
+          "max": 20500.0,
+          "units": "N/m^3",
+          "calibration_status": "assumed_sensitivity_distribution",
+          "sampling_notes": "Assumed sensitivity distribution; not an empirical probability distribution from Bhasin et al."
+        },
+        "failure_depth_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Typical shallow translational failure plane depth reported in regional Sikkim landslide surveys",
+          "original_value": "1.0 - 3.0 m (nominal 1.8 m)",
+          "original_units": "m",
+          "distribution": "truncated_normal",
+          "mean": 1.8,
+          "std": 0.4,
+          "min": 0.6,
+          "max": 3.5,
+          "units": "m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_conductivity_m_s": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Regional colluvium permeability range from Himalayan literature",
+          "original_value": "1.0e-5 - 5.0e-5 m/s (nominal 3.0e-5 m/s)",
+          "original_units": "m/s",
+          "distribution": "lognormal",
+          "mean": 3.0e-5,
+          "std_log10": 0.4,
+          "units": "m/s",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "soil_water_capacity_per_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Regional estimate of specific moisture capacity C0 = d_theta/d_psi near saturation",
+          "original_value": "0.15 - 0.35 m^-1 (nominal 0.25 m^-1)",
+          "original_units": "1/m",
+          "distribution": "truncated_normal",
+          "mean": 0.25,
+          "std": 0.05,
+          "min": 0.08,
+          "max": 0.55,
+          "units": "1/m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_diffusivity_m2_s": {
+          "method": "coupled_ratio_Ksat_div_C0",
+          "nominal_mean": 1.2e-4,
+          "units": "m^2/s"
+        },
+        "diffusivity_coupling": {
+          "formula": "D0 = K_sat / C0",
+          "tolerance_epsilon": 1.0e-6,
+          "justification": "Derived directly at runtime: D0 = (3.0e-5) / 0.25 = 1.2e-4 m^2/s."
+        },
+        "initial_water_table_depth_m": null,
+        "steady_infiltration_ratio": {
+          "default_ratio": 0.0,
+          "units": "dimensionless",
+          "calibration_status": "uncalibrated_regional_estimate",
+          "source": "assumed_zero_pre_storm_recharge"
+        }
+      }
+    },
+    "sikkim_mangan_overburden_candidate": {
+      "profile_id": "sikkim_mangan_overburden_candidate",
+      "name": "Mangan Landslide Overburden / Debris (SSDMA 2018 DPR Table 4)",
+      "status": "incomplete_research_candidate",
+      "source_type": "project_engineering_design_input",
+      "empirical_evidence": false,
+      "operational_eligible": false,
+      "is_complete_for_production": false,
+      "lithology": "Overburden soil and debris mantle (Mangan Landslide site)",
+      "geographic_region": "Mangan, North Sikkim",
+      "citations": [
+        {
+          "citation": "Government of Sikkim / Sikkim State Disaster Management Authority (SSDMA) (2018). Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018), Table 4 Material Parameters.",
+          "doi": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "notes": "Verified official DPR Table 4 reports Overburden: Unit weight = 19 kN/m^3, Cohesion = 5-7 kPa, Friction angle = 20-22 deg. These are project-specific engineering design inputs for Mangan, not universal regional distributions. Hydraulic parameters are assumed and not documented in DPR."
+        }
+      ],
+      "parameters": {
+        "cohesion_pa": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Overburden)",
+          "published_range_min": 5000.0,
+          "published_range_max": 7000.0,
+          "original_value": "5 - 7 kPa",
+          "original_units": "kPa",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 6000.0,
+          "std": 500.0,
+          "min": 4000.0,
+          "max": 8000.0,
+          "units": "Pa",
+          "calibration_status": "project_design_input_table4",
+          "sampling_notes": "Assumed sensitivity distribution across design range [5000, 7000] Pa for numerical exploration; not an empirical probability distribution."
+        },
+        "friction_angle_deg": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Overburden)",
+          "published_range_min": 20.0,
+          "published_range_max": 22.0,
+          "original_value": "20 - 22 deg",
+          "original_units": "degrees",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 21.0,
+          "std": 0.6,
+          "min": 18.0,
+          "max": 24.0,
+          "units": "degrees",
+          "calibration_status": "project_design_input_table4",
+          "sampling_notes": "Assumed sensitivity distribution across design range [20, 22] deg for numerical exploration; not an empirical probability distribution."
+        },
+        "soil_unit_weight_n_m3": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Overburden)",
+          "published_range_min": 19000.0,
+          "published_range_max": 19000.0,
+          "original_value": "19 kN/m^3",
+          "original_units": "kN/m^3",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 19000.0,
+          "std": 300.0,
+          "min": 18000.0,
+          "max": 20000.0,
+          "units": "N/m^3",
+          "calibration_status": "project_design_input_table4"
+        },
+        "failure_depth_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Estimated slip plane depth in Mangan overburden (assumed sensitivity value; not from DPR)",
+          "original_value": "1.5 - 3.0 m (nominal 2.0 m)",
+          "original_units": "m",
+          "distribution": "truncated_normal",
+          "mean": 2.0,
+          "std": 0.4,
+          "min": 0.8,
+          "max": 4.0,
+          "units": "m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_conductivity_m_s": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Overburden soil conductivity sensitivity estimate (assumed; not from DPR Table 4)",
+          "original_value": "3.0e-5 - 8.0e-5 m/s (mean 5.0e-5 m/s)",
+          "original_units": "m/s",
+          "distribution": "lognormal",
+          "mean": 5.0e-5,
+          "std_log10": 0.4,
+          "units": "m/s",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "soil_water_capacity_per_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Estimated specific moisture capacity C0 near saturation (assumed; not from DPR Table 4)",
+          "original_value": "0.12 - 0.28 m^-1 (nominal 0.20 m^-1)",
+          "original_units": "1/m",
+          "distribution": "truncated_normal",
+          "mean": 0.20,
+          "std": 0.04,
+          "min": 0.05,
+          "max": 0.45,
+          "units": "1/m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_diffusivity_m2_s": {
+          "method": "coupled_ratio_Ksat_div_C0",
+          "nominal_mean": 2.5e-4,
+          "units": "m^2/s"
+        },
+        "diffusivity_coupling": {
+          "formula": "D0 = K_sat / C0",
+          "tolerance_epsilon": 1.0e-6,
+          "justification": "Derived directly at runtime: D0 = (5.0e-5) / 0.20 = 2.5e-4 m^2/s."
+        },
+        "initial_water_table_depth_m": null,
+        "steady_infiltration_ratio": {
+          "default_ratio": 0.0,
+          "units": "dimensionless",
+          "calibration_status": "uncalibrated_regional_estimate",
+          "source": "assumed_zero_pre_storm_recharge"
+        }
+      }
+    },
+    "sikkim_mangan_weathered_bedrock_candidate": {
+      "profile_id": "sikkim_mangan_weathered_bedrock_candidate",
+      "name": "Mangan Highly Weathered / Crusted Bedrock (SSDMA 2018 DPR Table 4)",
+      "status": "incomplete_research_candidate",
+      "source_type": "project_engineering_design_input",
+      "empirical_evidence": false,
+      "operational_eligible": false,
+      "is_complete_for_production": false,
+      "lithology": "Highly weathered and crusted bedrock (Mangan Landslide site)",
+      "geographic_region": "Mangan, North Sikkim",
+      "citations": [
+        {
+          "citation": "Government of Sikkim / Sikkim State Disaster Management Authority (SSDMA) (2018). Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018), Table 4 Material Parameters.",
+          "doi": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "notes": "Verified official DPR Table 4 reports Highly Weathered / Crusted Bedrock: Unit weight = 20 kN/m^3, Cohesion = 30-50 kPa, Friction angle = 24-26 deg. Hydraulic parameters are assumed and not documented in DPR."
+        }
+      ],
+      "parameters": {
+        "cohesion_pa": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Highly Weathered Bedrock)",
+          "published_range_min": 30000.0,
+          "published_range_max": 50000.0,
+          "original_value": "30 - 50 kPa",
+          "original_units": "kPa",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 40000.0,
+          "std": 5000.0,
+          "min": 25000.0,
+          "max": 55000.0,
+          "units": "Pa",
+          "calibration_status": "project_design_input_table4",
+          "sampling_notes": "Assumed sensitivity distribution across design range [30000, 50000] Pa for numerical exploration; not an empirical probability distribution."
+        },
+        "friction_angle_deg": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Highly Weathered Bedrock)",
+          "published_range_min": 24.0,
+          "published_range_max": 26.0,
+          "original_value": "24 - 26 deg",
+          "original_units": "degrees",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 25.0,
+          "std": 0.6,
+          "min": 22.0,
+          "max": 28.0,
+          "units": "degrees",
+          "calibration_status": "project_design_input_table4",
+          "sampling_notes": "Assumed sensitivity distribution across design range [24, 26] deg for numerical exploration; not an empirical probability distribution."
+        },
+        "soil_unit_weight_n_m3": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Highly Weathered Bedrock)",
+          "published_range_min": 20000.0,
+          "published_range_max": 20000.0,
+          "original_value": "20 kN/m^3",
+          "original_units": "kN/m^3",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 20000.0,
+          "std": 400.0,
+          "min": 19000.0,
+          "max": 21000.0,
+          "units": "N/m^3",
+          "calibration_status": "project_design_input_table4"
+        },
+        "failure_depth_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Estimated depth to weathered rock interface (assumed; not from DPR)",
+          "original_value": "2.5 - 4.5 m (nominal 3.5 m)",
+          "original_units": "m",
+          "distribution": "truncated_normal",
+          "mean": 3.5,
+          "std": 0.5,
+          "min": 1.5,
+          "max": 6.0,
+          "units": "m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_conductivity_m_s": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Weathered bedrock fractured hydraulic conductivity estimate (assumed; not from DPR Table 4)",
+          "original_value": "5.0e-7 - 2.0e-6 m/s (nominal 1.0e-6 m/s)",
+          "original_units": "m/s",
+          "distribution": "lognormal",
+          "mean": 1.0e-6,
+          "std_log10": 0.4,
+          "units": "m/s",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "soil_water_capacity_per_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Estimated specific moisture capacity for fractured rock (assumed; not from DPR Table 4)",
+          "original_value": "0.05 - 0.15 m^-1 (nominal 0.10 m^-1)",
+          "original_units": "1/m",
+          "distribution": "truncated_normal",
+          "mean": 0.10,
+          "std": 0.02,
+          "min": 0.04,
+          "max": 0.25,
+          "units": "1/m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_diffusivity_m2_s": {
+          "method": "coupled_ratio_Ksat_div_C0",
+          "nominal_mean": 1.0e-5,
+          "units": "m^2/s"
+        },
+        "diffusivity_coupling": {
+          "formula": "D0 = K_sat / C0",
+          "tolerance_epsilon": 1.0e-6,
+          "justification": "Derived directly at runtime: D0 = (1.0e-6) / 0.10 = 1.0e-5 m^2/s."
+        },
+        "initial_water_table_depth_m": null,
+        "steady_infiltration_ratio": {
+          "default_ratio": 0.0,
+          "units": "dimensionless",
+          "calibration_status": "uncalibrated_regional_estimate",
+          "source": "assumed_zero_pre_storm_recharge"
+        }
+      }
+    },
+    "sikkim_mangan_fresh_bedrock_candidate": {
+      "profile_id": "sikkim_mangan_fresh_bedrock_candidate",
+      "name": "Mangan Fresh Bedrock (SSDMA 2018 DPR Table 4)",
+      "status": "incomplete_research_candidate",
+      "source_type": "project_engineering_design_input",
+      "empirical_evidence": false,
+      "operational_eligible": false,
+      "is_complete_for_production": false,
+      "lithology": "Fresh bedrock (quartz-biotite gneiss / schist, Mangan Landslide site)",
+      "geographic_region": "Mangan, North Sikkim",
+      "citations": [
+        {
+          "citation": "Government of Sikkim / Sikkim State Disaster Management Authority (SSDMA) (2018). Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018), Table 4 Material Parameters.",
+          "doi": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "notes": "Verified official DPR Table 4 reports Fresh Bedrock: Unit weight = 18 kN/m^3, Cohesion = 120-160 kPa, Friction angle = 36-42 deg. Hydraulic parameters are assumed and not documented in DPR."
+        }
+      ],
+      "parameters": {
+        "cohesion_pa": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Fresh Bedrock)",
+          "published_range_min": 120000.0,
+          "published_range_max": 160000.0,
+          "original_value": "120 - 160 kPa",
+          "original_units": "kPa",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 140000.0,
+          "std": 10000.0,
+          "min": 100000.0,
+          "max": 180000.0,
+          "units": "Pa",
+          "calibration_status": "project_design_input_table4",
+          "sampling_notes": "Assumed sensitivity distribution across design range [120000, 160000] Pa for numerical exploration; not an empirical probability distribution."
+        },
+        "friction_angle_deg": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Fresh Bedrock)",
+          "published_range_min": 36.0,
+          "published_range_max": 42.0,
+          "original_value": "36 - 42 deg",
+          "original_units": "degrees",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 39.0,
+          "std": 1.5,
+          "min": 34.0,
+          "max": 45.0,
+          "units": "degrees",
+          "calibration_status": "project_design_input_table4",
+          "sampling_notes": "Assumed sensitivity distribution across design range [36, 42] deg for numerical exploration; not an empirical probability distribution."
+        },
+        "soil_unit_weight_n_m3": {
+          "provenance_classification": "published_literature_range",
+          "publication_title": "Detailed Project Report: Mitigation of Mangan Landslide at North District Headquarters, Mangan, North Sikkim (July 2018)",
+          "authors": "SSDMA, Government of Sikkim",
+          "doi_or_url": "https://www.ssdma.nic.in/Uploads/PdfFiles/DPR%20Final_%2020_7_2018.pdf",
+          "table_or_figure": "Table 4 (Fresh Bedrock)",
+          "published_range_min": 18000.0,
+          "published_range_max": 18000.0,
+          "original_value": "18 kN/m^3",
+          "original_units": "kN/m^3",
+          "sample_count": null,
+          "distribution": "truncated_normal",
+          "mean": 18000.0,
+          "std": 400.0,
+          "min": 17000.0,
+          "max": 19000.0,
+          "units": "N/m^3",
+          "calibration_status": "project_design_input_table4"
+        },
+        "failure_depth_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Deep rock mass depth (assumed; not from DPR Table 4)",
+          "original_value": "4.0 - 8.0 m (nominal 6.0 m)",
+          "original_units": "m",
+          "distribution": "truncated_normal",
+          "mean": 6.0,
+          "std": 1.0,
+          "min": 2.0,
+          "max": 10.0,
+          "units": "m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_conductivity_m_s": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Intact/low-fracture rock mass permeability (assumed; not from DPR Table 4)",
+          "original_value": "5.0e-9 - 5.0e-8 m/s (nominal 1.0e-8 m/s)",
+          "original_units": "m/s",
+          "distribution": "lognormal",
+          "mean": 1.0e-8,
+          "std_log10": 0.5,
+          "units": "m/s",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "soil_water_capacity_per_m": {
+          "provenance_classification": "assumed_sensitivity_distribution",
+          "description": "Specific moisture capacity for intact rock mass (assumed; not from DPR Table 4)",
+          "original_value": "0.02 - 0.08 m^-1 (nominal 0.05 m^-1)",
+          "original_units": "1/m",
+          "distribution": "truncated_normal",
+          "mean": 0.05,
+          "std": 0.01,
+          "min": 0.01,
+          "max": 0.15,
+          "units": "1/m",
+          "sample_count": null,
+          "calibration_status": "uncalibrated_regional_estimate"
+        },
+        "hydraulic_diffusivity_m2_s": {
+          "method": "coupled_ratio_Ksat_div_C0",
+          "nominal_mean": 2.0e-7,
+          "units": "m^2/s"
+        },
+        "diffusivity_coupling": {
+          "formula": "D0 = K_sat / C0",
+          "tolerance_epsilon": 1.0e-6,
+          "justification": "Derived directly at runtime: D0 = (1.0e-8) / 0.05 = 2.0e-7 m^2/s."
+        },
+        "initial_water_table_depth_m": null,
+        "steady_infiltration_ratio": {
+          "default_ratio": 0.0,
+          "units": "dimensionless",
+          "calibration_status": "uncalibrated_regional_estimate",
+          "source": "assumed_zero_pre_storm_recharge"
+        }
+      }
+    }
+  }
+}

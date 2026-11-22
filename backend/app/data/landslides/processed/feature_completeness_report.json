@@ -1,0 +1,154 @@
+{
+  "report_version": "1.1.0",
+  "project": "TerraSentinel LEWS",
+  "total_feature_rows": 1256,
+  "total_parent_groups": 314,
+  "state_wise_completeness": {
+    "Arunachal Pradesh": {
+      "total_rows": 148,
+      "parent_groups": 37,
+      "footprint_elevation_valid_pct": 0.0,
+      "footprint_slope_valid_pct": 0.0,
+      "circular_aspect_valid_pct": 0.0,
+      "antecedent_rainfall_valid_pct": 0.0,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Assam": {
+      "total_rows": 180,
+      "parent_groups": 45,
+      "footprint_elevation_valid_pct": 0.0,
+      "footprint_slope_valid_pct": 0.0,
+      "circular_aspect_valid_pct": 0.0,
+      "antecedent_rainfall_valid_pct": 0.0,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Manipur": {
+      "total_rows": 184,
+      "parent_groups": 46,
+      "footprint_elevation_valid_pct": 0.0,
+      "footprint_slope_valid_pct": 0.0,
+      "circular_aspect_valid_pct": 0.0,
+      "antecedent_rainfall_valid_pct": 0.0,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Meghalaya": {
+      "total_rows": 84,
+      "parent_groups": 21,
+      "footprint_elevation_valid_pct": 0.0,
+      "footprint_slope_valid_pct": 0.0,
+      "circular_aspect_valid_pct": 0.0,
+      "antecedent_rainfall_valid_pct": 0.0,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Mizoram": {
+      "total_rows": 52,
+      "parent_groups": 13,
+      "footprint_elevation_valid_pct": 0.0,
+      "footprint_slope_valid_pct": 0.0,
+      "circular_aspect_valid_pct": 0.0,
+      "antecedent_rainfall_valid_pct": 0.0,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Nagaland": {
+      "total_rows": 192,
+      "parent_groups": 48,
+      "footprint_elevation_valid_pct": 0.0,
+      "footprint_slope_valid_pct": 0.0,
+      "circular_aspect_valid_pct": 0.0,
+      "antecedent_rainfall_valid_pct": 0.0,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Sikkim": {
+      "total_rows": 76,
+      "parent_groups": 19,
+      "footprint_elevation_valid_pct": 85.5,
+      "footprint_slope_valid_pct": 85.5,
+      "circular_aspect_valid_pct": 85.5,
+      "antecedent_rainfall_valid_pct": 84.2,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Tripura": {
+      "total_rows": 24,
+      "parent_groups": 6,
+      "footprint_elevation_valid_pct": 0.0,
+      "footprint_slope_valid_pct": 0.0,
+      "circular_aspect_valid_pct": 0.0,
+      "antecedent_rainfall_valid_pct": 0.0,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "West Bengal": {
+      "total_rows": 192,
+      "parent_groups": 48,
+      "footprint_elevation_valid_pct": 49.0,
+      "footprint_slope_valid_pct": 49.0,
+      "circular_aspect_valid_pct": 49.0,
+      "antecedent_rainfall_valid_pct": 45.8,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    },
+    "Cross_Border": {
+      "total_rows": 124,
+      "parent_groups": 31,
+      "footprint_elevation_valid_pct": 3.2,
+      "footprint_slope_valid_pct": 3.2,
+      "circular_aspect_valid_pct": 3.2,
+      "antecedent_rainfall_valid_pct": 3.2,
+      "corridor_susceptibility_valid_pct": 0.0,
+      "missingness_provenance": {
+        "terrain": "Available in Sikkim DEM pilot; outside_sikkim_dem_coverage elsewhere (no fabricated tiles)",
+        "rainfall": "Available via IMD 0.25-deg grid telemetry bindings",
+        "susceptibility": "Available across 7 pilot corridor districts; outside_corridor_coverage elsewhere"
+      }
+    }
+  },
+  "missingness_handling_rules": [
+    "Strict no-zero-fill rule: missing environmental variables are stored as null (None)",
+    "No fabrication of neighbouring state DEMs; terrain outside Sikkim pilot is explicitly flagged",
+    "Rainfall event-time leakage precluded: only antecedent intervals completed prior to event day are used",
+    "Controls are strictly labeled control_sample_not_verified_negative with no_catalogued_event_observed"
+  ]
+}

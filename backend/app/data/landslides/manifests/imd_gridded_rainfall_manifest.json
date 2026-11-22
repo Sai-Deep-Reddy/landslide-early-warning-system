@@ -1,0 +1,53 @@
+{
+  "manifest_version": "1.1.0",
+  "source_id": "IMD_GRIDDED_RAINFALL_DAILY_025DEG",
+  "source_organisation": "India Meteorological Department (IMD) National Climate Centre (NCC), Pune",
+  "source_documentation_urls": [
+    "https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_NetCDF.html",
+    "https://imdpune.gov.in/cmpg/Griddata/Rainfall_25_Bin.html"
+  ],
+  "scientific_citations": [
+    "Pai, D. S., Sridhar, L., Rajeevan, M., Kshirsagar, M., Sikka, D. R., & Mukhopadhyay, M. (2014). Development of a new high spatial resolution (0.25° x 0.25°) long period (1901-2010) daily gridded rainfall data set over India and its comparison with existing data sets. MAUSAM, 65(1), 1-18. DOI: 10.54302/mausam.v65i1.851",
+    "Rajeevan, M., Bhate, J., Kale, J. D., & Lal, B. (2006). High resolution daily gridded rainfall data for the Indian region: Analysis of contours of extreme rainfall events. Current Science, 91(3), 296-306."
+  ],
+  "product_specifications": {
+    "spatial_resolution": "0.25 degree x 0.25 degree (~25 km geodesic grid spacing in Northeast India, ~27 km at equator)",
+    "temporal_resolution": "Daily gridded meteorological observations (calendar daily values)",
+    "precipitation_units": "millimeters (mm)",
+    "missing_value_code": -999.0,
+    "interpolation_method": "Shepard's modified directional angular distance weighting of ~6,995 rain-gauge stations across India",
+    "geographical_bounds": {
+      "lat_min": 6.5,
+      "lat_max": 38.5,
+      "lon_min": 66.5,
+      "lon_max": 100.0,
+      "coordinate_reference_system": "EPSG:4326 (WGS84)"
+    },
+    "observation_cycle_boundary_disclosure": "While manual IMD rain-gauge stations report 24-hr rainfall at 08:30 IST synoptic observation times, the official IMD NetCDF daily gridded documentation (Rainfall_25_NetCDF.html) defines daily values (mm/day) on calendar day coordinates without explicitly establishing an 08:30 IST accumulation boundary on that specification page. Station-level observations and gridded interpolated surface fields are strictly distinguished in system metadata."
+  },
+  "in_repo_source_files": [
+    {
+      "local_path": "ml_pipeline/features.csv",
+      "file_size_bytes": 52893,
+      "sha256_digest": "e91403af34ffe7ea8082d063b004b18de02f2f8a15f42bdae948b822905b86ad",
+      "description": "Historical feature extract containing antecedent and event-day rainfall metrics bound to high-confidence events",
+      "provenance_status": "local_research_archive_extract"
+    }
+  ],
+  "external_archive_dependencies": {
+    "product_name": "IMD NCC 0.25° Daily Gridded Rainfall (NetCDF / Binary format)",
+    "coverage_period": "1901 - present",
+    "access_protocol": "IMD Pune National Climate Centre archive download portal",
+    "dependency_status": "unresolved_external_multi_gigabyte_archive_dependency"
+  },
+  "terrain_and_microtopographic_limitations": {
+    "orographic_resolution": "Coarse 0.25-degree (~25 km) spatial resolution cannot capture steep micro-topographic orographic rainfall gradients, localized valley channeling (e.g. Teesta river valley), or convective cloudburst extremes in complex Himalayan terrain.",
+    "warning_applicability": "Gridded rainfall provides regional antecedent precipitation context, not site-scale localized precipitation intensity."
+  },
+  "operational_and_pipeline_contracts": {
+    "dataset_characterization": "Historical daily gridded meteorological observations (NOT real-time telemetry, NOT a live weather feed)",
+    "missing_telemetry_policy": "STRICT NO-ZERO-FILL: Missing historical meteorological observations must NEVER be fabricated or replaced with zero. Missing data must be recorded with telemetry_status='historical_gridded_observations_unavailable' and numeric values set to null (None).",
+    "event_time_leakage_prevention": "For day-precision historical landslide records lacking exact timestamp of slope failure, rainfall recorded on the event day may have fallen during or after slope failure. Antecedent moisture features (prior 1d, 3d, 7d, 14d, 30d, and CRI antecedent) strictly use intervals completed PRIOR to the event day. Co-occurring event-day rainfall is retained purely as a diagnostic field with the flag 'co_occurring_or_post_failure_possible_leakage_risk' and excluded from pre-failure operational modeling.",
+    "operational_warning_eligibility": false
+  }
+}

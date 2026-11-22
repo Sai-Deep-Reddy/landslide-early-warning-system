@@ -1,0 +1,432 @@
+{
+  "registry_version": "1.1.0",
+  "updated_at": "2026-11-19T00:00:00Z",
+  "thresholds": [
+    {
+      "threshold_id": "monga2026_neh_regional",
+      "name": "Monga & Ganguli (2026) Northeastern Himalaya Regional ED Threshold",
+      "equation_type": "ED_LINEAR",
+      "equation_parameters": {
+        "intercept_a": -8.93,
+        "slope_b": 0.54
+      },
+      "formula_repr": "E = -8.93 + 0.54 * D (24 < D < 1200 h)",
+      "native_duration_unit": "hour",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/h",
+      "minimum_duration_native": 24.0,
+      "maximum_duration_native": 1200.0,
+      "minimum_duration_hours": 24.0,
+      "maximum_duration_hours": 1200.0,
+      "min_duration_inclusive": false,
+      "max_duration_inclusive": false,
+      "validity_range_status": "strictly_bounded",
+      "input_temporal_resolution": "daily",
+      "input_spatial_resolution": "0.25_degree_gridded_merged_station",
+      "event_aggregation_method": "inter_event_dry_gap_24h_min_daily_2.5mm",
+      "daily_accumulation_boundary": "08:30_IST",
+      "source_timezone": "Asia/Kolkata",
+      "original_research_data_source": "IMD daily station records + 0.25-deg gridded reconstruction",
+      "geographic_scope": {
+        "scope_type": "regional",
+        "region_id": "neh_regional",
+        "bounding_box": [88.0, 23.7, 97.5, 27.4],
+        "description": "Northeastern Himalayas domain strictly between 23.7N and 27.4N latitude. Does not extend to Northern Sikkim alpine zone."
+      },
+      "data_lineage": {
+        "rainfall_source": "IMD daily station data merged with 0.25-degree gridded reconstruction",
+        "temporal_resolution": "daily_reconstructed_to_event",
+        "inventory_period": "2007-2018",
+        "landslide_event_count": 1109
+      },
+      "methodology": {
+        "quantile_or_exceedance": "20th-percentile noncrossing quantile regression (conditional rainfall distribution quantile, NOT a 20% landslide probability)"
+      },
+      "provenance": {
+        "citation": "Monga & Ganguli (2026), J. Hydrol. Eng. (ASCE) 31(2): 04026003",
+        "doi": "10.1061/JHYEFF.HEENG-6745"
+      },
+      "limitations": [
+        "Derived from daily station records and 0.25-deg grids; does not resolve sub-daily cloudbursts (< 6h).",
+        "Strictly bounded to 24 < D < 1200 hours. Exactly 24h is outside published domain.",
+        "Applicable only within published NEH regional study domain (23.7N to 27.4N)."
+      ],
+      "validation_status": "candidate",
+      "operational_status": "candidate"
+    },
+    {
+      "threshold_id": "monga2026_gangtok_at_site",
+      "name": "Monga & Ganguli (2026) Gangtok Station At-Site ED Threshold",
+      "equation_type": "ED_LINEAR",
+      "equation_parameters": {
+        "intercept_a": -15.53,
+        "slope_b_day": 19.23,
+        "slope_b": 0.80125
+      },
+      "formula_repr": "E = -15.53 + 0.80125 * D (24 < D < 504 h)",
+      "native_duration_unit": "hour",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/h",
+      "minimum_duration_native": 24.0,
+      "maximum_duration_native": 504.0,
+      "minimum_duration_hours": 24.0,
+      "maximum_duration_hours": 504.0,
+      "min_duration_inclusive": false,
+      "max_duration_inclusive": false,
+      "validity_range_status": "strictly_bounded",
+      "input_temporal_resolution": "daily",
+      "input_spatial_resolution": "station_point",
+      "event_aggregation_method": "inter_event_dry_gap_24h_min_daily_2.5mm",
+      "daily_accumulation_boundary": "08:30_IST",
+      "source_timezone": "Asia/Kolkata",
+      "original_research_data_source": "IMD Gangtok station daily observations",
+      "geographic_scope": {
+        "scope_type": "point_station",
+        "station_id": "GANGTOK",
+        "station_coordinates": {
+          "lat": 27.33,
+          "lon": 88.62
+        },
+        "station_buffer_km": 30.0,
+        "applicability_type": "study_event_attribution_buffer",
+        "description": "30 km radius event-attribution buffer surrounding Gangtok station (used in paper to associate NASA COOLR events)."
+      },
+      "data_lineage": {
+        "rainfall_source": "IMD Gangtok station daily records",
+        "temporal_resolution": "daily",
+        "inventory_period": "2007-2018",
+        "optimal_cri_lag_days": 21
+      },
+      "methodology": {
+        "quantile_or_exceedance": "20th-percentile noncrossing quantile regression at-site fit"
+      },
+      "provenance": {
+        "citation": "Monga & Ganguli (2026), J. Hydrol. Eng. (ASCE) 31(2): Table S6",
+        "doi": "10.1061/JHYEFF.HEENG-6745"
+      },
+      "limitations": [
+        "Station slope originally reported as 19.23 mm/day, converted to 0.80125 mm/h.",
+        "Strictly bounded: 24 < D < 504 hours. Exactly 24h is outside published domain.",
+        "The 30 km radius was the paper's event attribution buffer, not an operational early warning polygon."
+      ],
+      "validation_status": "candidate",
+      "operational_status": "candidate"
+    },
+    {
+      "threshold_id": "monga2026_kalimpong_at_site",
+      "name": "Monga & Ganguli (2026) Kalimpong Station At-Site ED Threshold",
+      "equation_type": "ED_LINEAR",
+      "equation_parameters": {
+        "intercept_a": -9.87,
+        "slope_b_day": 13.20,
+        "slope_b": 0.550
+      },
+      "formula_repr": "E = -9.87 + 0.550 * D (24 < D < 264 h)",
+      "native_duration_unit": "hour",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/h",
+      "minimum_duration_native": 24.0,
+      "maximum_duration_native": 264.0,
+      "minimum_duration_hours": 24.0,
+      "maximum_duration_hours": 264.0,
+      "min_duration_inclusive": false,
+      "max_duration_inclusive": false,
+      "validity_range_status": "strictly_bounded",
+      "input_temporal_resolution": "daily",
+      "input_spatial_resolution": "station_point",
+      "event_aggregation_method": "inter_event_dry_gap_24h_min_daily_2.5mm",
+      "daily_accumulation_boundary": "08:30_IST",
+      "source_timezone": "Asia/Kolkata",
+      "original_research_data_source": "IMD Kalimpong station daily observations",
+      "geographic_scope": {
+        "scope_type": "point_station",
+        "station_id": "KALIMPONG",
+        "station_coordinates": {
+          "lat": 27.06,
+          "lon": 88.47
+        },
+        "station_buffer_km": 30.0,
+        "applicability_type": "study_event_attribution_buffer",
+        "description": "30 km radius event-attribution buffer surrounding Kalimpong meteorological station."
+      },
+      "data_lineage": {
+        "rainfall_source": "IMD Kalimpong station daily records",
+        "temporal_resolution": "daily",
+        "inventory_period": "2007-2018",
+        "optimal_cri_lag_days": 11
+      },
+      "methodology": {
+        "quantile_or_exceedance": "20th-percentile noncrossing quantile regression at-site fit"
+      },
+      "provenance": {
+        "citation": "Monga & Ganguli (2026), J. Hydrol. Eng. (ASCE) 31(2): Table S6",
+        "doi": "10.1061/JHYEFF.HEENG-6745"
+      },
+      "limitations": [
+        "Station slope originally reported as 13.20 mm/day, converted to 0.550 mm/h.",
+        "Strictly bounded: 24 < D < 264 hours. Exactly 24h is outside published domain."
+      ],
+      "validation_status": "candidate",
+      "operational_status": "candidate"
+    },
+    {
+      "threshold_id": "harilal2019_sikkim_regional",
+      "name": "Harilal et al. (2019) Sikkim Regional Daily I-D Threshold",
+      "equation_type": "ID_POWER_LAW",
+      "equation_parameters": {
+        "alpha": 43.26,
+        "beta": 0.78
+      },
+      "formula_repr": "I = 43.26 * D^-0.78 (I in mm/day, D in days)",
+      "native_duration_unit": "day",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/day",
+      "minimum_duration_native": 1.0,
+      "maximum_duration_native": 30.0,
+      "minimum_duration_hours": 24.0,
+      "maximum_duration_hours": 720.0,
+      "min_duration_inclusive": true,
+      "max_duration_inclusive": true,
+      "validity_range_status": "bounded",
+      "input_temporal_resolution": "daily",
+      "input_spatial_resolution": "station_network",
+      "event_aggregation_method": "daily_accumulation",
+      "daily_accumulation_boundary": "08:30_IST",
+      "source_timezone": "Asia/Kolkata",
+      "original_research_data_source": "Six IMD rainfall stations in Sikkim (Gangtok, Gyalshing, Mangan, Namchi, Tadong, Damthang)",
+      "geographic_scope": {
+        "scope_type": "regional",
+        "region_id": "sikkim_state",
+        "bounding_box": [88.0, 27.0, 88.95, 28.15],
+        "description": "Regional Sikkim state across the six primary IMD monitoring stations."
+      },
+      "data_lineage": {
+        "rainfall_source": "Six IMD rainfall stations in Sikkim",
+        "temporal_resolution": "daily",
+        "inventory_period": "1990-2017",
+        "landslide_event_count": 88
+      },
+      "methodology": {
+        "quantile_or_exceedance": "Empirical lower envelope power-law regression"
+      },
+      "provenance": {
+        "citation": "Harilal et al. (2019), Landslides 16: 2395-2408",
+        "doi": "10.1007/s10346-019-01244-1"
+      },
+      "limitations": [
+        "Derived entirely from daily rainfall; must be evaluated using mm/day and days.",
+        "Valid for 1 to 30 days inclusive."
+      ],
+      "validation_status": "candidate",
+      "operational_status": "candidate"
+    },
+    {
+      "threshold_id": "harilal2019_gangtok_local",
+      "name": "Harilal et al. (2019) Gangtok Local Daily I-D Threshold",
+      "equation_type": "ID_POWER_LAW",
+      "equation_parameters": {
+        "alpha": 100.0,
+        "beta": 0.92
+      },
+      "formula_repr": "I = 100.0 * D^-0.92 (I in mm/day, D in days)",
+      "native_duration_unit": "day",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/day",
+      "minimum_duration_native": 1.0,
+      "maximum_duration_native": 30.0,
+      "minimum_duration_hours": 24.0,
+      "maximum_duration_hours": 720.0,
+      "min_duration_inclusive": true,
+      "max_duration_inclusive": true,
+      "validity_range_status": "bounded",
+      "input_temporal_resolution": "daily",
+      "input_spatial_resolution": "station_point",
+      "event_aggregation_method": "daily_accumulation",
+      "daily_accumulation_boundary": "08:30_IST",
+      "source_timezone": "Asia/Kolkata",
+      "original_research_data_source": "IMD Gangtok station daily observations",
+      "geographic_scope": {
+        "scope_type": "study_area",
+        "station_id": "GANGTOK",
+        "station_coordinates": {
+          "lat": 27.33,
+          "lon": 88.62
+        },
+        "station_buffer_km": 15.0,
+        "description": "Gangtok municipal basin and immediate ridge corridor in East Sikkim."
+      },
+      "data_lineage": {
+        "rainfall_source": "IMD Gangtok station daily observations",
+        "temporal_resolution": "daily",
+        "inventory_period": "1990-2017"
+      },
+      "methodology": {
+        "quantile_or_exceedance": "Empirical local lower envelope power law"
+      },
+      "provenance": {
+        "citation": "Harilal et al. (2019), Landslides 16: 2395-2408",
+        "doi": "10.1007/s10346-019-01244-1"
+      },
+      "limitations": [
+        "Native units are mm/day and days. Requires daily aggregation.",
+        "Local subset specific to Gangtok urban ridges."
+      ],
+      "validation_status": "candidate",
+      "operational_status": "candidate"
+    },
+    {
+      "threshold_id": "koley2019_north_sikkim_corridor",
+      "name": "Koley et al. (2019) North Sikkim Highway Road Corridor Threshold",
+      "equation_type": "ID_POWER_LAW",
+      "equation_parameters": {
+        "alpha": 4.045,
+        "beta": 0.25
+      },
+      "formula_repr": "I = 4.045 * D^-0.25 (I in mm/h, D in hours)",
+      "native_duration_unit": "hour",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/h",
+      "minimum_duration_native": 24.0,
+      "maximum_duration_native": 720.0,
+      "minimum_duration_hours": 24.0,
+      "maximum_duration_hours": 720.0,
+      "min_duration_inclusive": true,
+      "max_duration_inclusive": true,
+      "validity_range_status": "bounded",
+      "input_temporal_resolution": "hourly",
+      "input_spatial_resolution": "road_corridor_transect",
+      "event_aggregation_method": "rolling_window_to_event",
+      "daily_accumulation_boundary": "continuous_hourly",
+      "source_timezone": "Asia/Kolkata",
+      "original_research_data_source": "Highway road clearance weather observations",
+      "geographic_scope": {
+        "scope_type": "corridor",
+        "corridor_id": "north_sikkim_highway",
+        "corridor_geometry_status": "approximate_envelope_unverified_vector_alignment",
+        "bounding_box": [88.50, 27.48, 88.75, 27.95],
+        "description": "Approximate bounding envelope along 137 km North Sikkim Highway (Mangan-Chungthang-Lachen/Lachung). Not an exact surveyed centerline vector."
+      },
+      "data_lineage": {
+        "rainfall_source": "Road corridor weather stations",
+        "temporal_resolution": "hourly",
+        "inventory_period": "Historical highway clearance records",
+        "landslide_event_count": 210
+      },
+      "methodology": {
+        "quantile_or_exceedance": "Empirical power-law envelope along transport corridor"
+      },
+      "provenance": {
+        "citation": "Koley et al. (2019), J. Geogr. Environ. Earth Sci. Int. 19(3): 1-11",
+        "doi": "10.9734/JGEESI/2019/v19i330086"
+      },
+      "limitations": [
+        "Corridor-specific along road excavations; must NOT be generalized to entire Mangan district (4226 sq km).",
+        "Corridor bbox is an approximate envelope. Operational warning blocked until exact centerline vector is verified."
+      ],
+      "validation_status": "candidate",
+      "operational_status": "candidate"
+    },
+    {
+      "threshold_id": "dikshit2018_kalimpong",
+      "name": "Dikshit & Satyam (2018) Kalimpong Hourly I-D Threshold",
+      "equation_type": "ID_POWER_LAW",
+      "equation_parameters": {
+        "alpha": 3.52,
+        "beta": 0.41
+      },
+      "formula_repr": "I = 3.52 * D^-0.41 (I in mm/h, D in hours)",
+      "native_duration_unit": "hour",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/h",
+      "minimum_duration_native": 24.0,
+      "maximum_duration_native": null,
+      "minimum_duration_hours": 24.0,
+      "maximum_duration_hours": null,
+      "min_duration_inclusive": true,
+      "max_duration_inclusive": false,
+      "validity_range_status": "not_explicitly_reported",
+      "input_temporal_resolution": "daily_to_hourly",
+      "input_spatial_resolution": "station_point",
+      "event_aggregation_method": "daily_rainfall_analysis",
+      "daily_accumulation_boundary": "08:30_IST",
+      "source_timezone": "Asia/Kolkata",
+      "original_research_data_source": "Daily rainfall records in Kalimpong area (2010-2016)",
+      "geographic_scope": {
+        "scope_type": "study_area",
+        "station_id": "KALIMPONG",
+        "station_coordinates": {
+          "lat": 27.06,
+          "lon": 88.47
+        },
+        "station_buffer_km": 20.0,
+        "description": "Kalimpong town and flanking catchment slopes above Teesta river."
+      },
+      "data_lineage": {
+        "rainfall_source": "Local gauge observations in Kalimpong area",
+        "temporal_resolution": "daily",
+        "inventory_period": "2010-2016"
+      },
+      "methodology": {
+        "quantile_or_exceedance": "Empirical power-law threshold fit"
+      },
+      "provenance": {
+        "citation": "Dikshit & Satyam (2018), Innov. Infrastruct. Solut. 3: 71",
+        "doi": "10.1007/s41062-018-0132-9"
+      },
+      "limitations": [
+        "Maximum duration not explicitly reported in paper text; cannot be extrapolated.",
+        "Candidate research status only; not eligible for operational warnings."
+      ],
+      "validation_status": "candidate_research_only",
+      "operational_status": "candidate"
+    },
+    {
+      "threshold_id": "caine1980_global_fallback",
+      "name": "Nel Caine (1980) Global Lower Envelope Screening Threshold",
+      "equation_type": "ID_POWER_LAW",
+      "equation_parameters": {
+        "alpha": 14.82,
+        "beta": 0.39
+      },
+      "formula_repr": "I = 14.82 * D^-0.39 (I in mm/h, D in hours)",
+      "native_duration_unit": "hour",
+      "native_rainfall_unit": "mm",
+      "native_intensity_unit": "mm/h",
+      "minimum_duration_native": 0.166667,
+      "maximum_duration_native": 240.0,
+      "minimum_duration_hours": 0.166667,
+      "maximum_duration_hours": 240.0,
+      "min_duration_inclusive": true,
+      "max_duration_inclusive": true,
+      "validity_range_status": "bounded",
+      "input_temporal_resolution": "multi_duration",
+      "input_spatial_resolution": "global_literature_cases",
+      "event_aggregation_method": "storm_event_accumulation",
+      "daily_accumulation_boundary": "storm_duration",
+      "source_timezone": "UTC",
+      "original_research_data_source": "Global literature compilation (73 world storm events up to 1980)",
+      "geographic_scope": {
+        "scope_type": "global_fallback",
+        "description": "Global worldwide lower-bound envelope for shallow translational slides and debris flows. Uncalibrated screening baseline only."
+      },
+      "data_lineage": {
+        "rainfall_source": "Global published literature compilation (73 world storm events)",
+        "temporal_resolution": "multi-duration (10 min to 10 days)",
+        "inventory_period": "Historical global compilation up to 1980"
+      },
+      "methodology": {
+        "quantile_or_exceedance": "Absolute minimum envelope of world triggering conditions"
+      },
+      "provenance": {
+        "citation": "Caine (1980), Geogr. Ann. A 62(1/2): 23-27",
+        "doi": "10.1080/04353676.1980.11879996"
+      },
+      "limitations": [
+        "Uncalibrated global screening baseline only. NOT a local warning threshold.",
+        "Research assessments use this only as a labelled global reference when no local or regional match is resolved. Interval-based evaluation does not select it automatically."
+      ],
+      "validation_status": "provisional_screening",
+      "operational_status": "provisional_screening"
+    }
+  ]
+}

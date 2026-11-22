@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LandslideFeatureRowSchema",
+  "description": "Standardized schema for reproducible landslide ML feature table rows (positive events and scientifically controlled comparison samples).",
+  "type": "object",
+  "required": [
+    "feature_row_id",
+    "canonical_event_id",
+    "parent_event_id",
+    "sample_type",
+    "label_semantics",
+    "label",
+    "event_date",
+    "spatial_block_id",
+    "temporal_block_id",
+    "feature_schema_version",
+    "feature_pipeline_version",
+    "source_manifest_ids",
+    "feature_values",
+    "feature_missingness",
+    "feature_quality_flags",
+    "operational_eligibility"
+  ],
+  "properties": {
+    "feature_row_id": {
+      "type": "string"
+    },
+    "canonical_event_id": {
+      "type": "string"
+    },
+    "parent_event_id": {
+      "type": "string",
+      "description": "Mandatory parent event identifier binding positive events and matched comparison controls."
+    },
+    "sample_type": {
+      "type": "string",
+      "enum": [
+        "positive_event",
+        "temporal_control",
+        "spatiotemporal_control"
+      ]
+    },
+    "label_semantics": {
+      "type": "string",
+      "enum": [
+        "landslide_event",
+        "control_sample_not_verified_negative"
+      ]
+    },
+    "catalog_observation_status": {
+      "type": "string",
+      "enum": [
+        "catalogued_landslide_event",
+        "no_catalogued_event_observed"
+      ]
+    },
+    "label": {
+      "type": "integer",
+      "enum": [0, 1]
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "event_date": {
+      "type": ["string", "null"]
+    },
+    "event_date_precision": {
+      "type": "string"
+    },
+    "location_accuracy_m": {
+      "type": ["number", "null"]
+    },
+    "spatial_block_id": {
+      "type": "string"
+    },
+    "temporal_block_id": {
+      "type": "string"
+    },
+    "feature_schema_version": {
+      "type": "string"
+    },
+    "feature_pipeline_version": {
+      "type": "string"
+    },
+    "source_manifest_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "feature_values": {
+      "type": "object",
+      "properties": {
+        "elevation_m": { "type": ["number", "null"] },
+        "slope_deg": { "type": ["number", "null"] },
+        "aspect_deg": { "type": ["number", "null"] },
+        "aspect_sin": { "type": ["number", "null"] },
+        "aspect_cos": { "type": ["number", "null"] },
+        "footprint_elevation_median_m": { "type": ["number", "null"] },
+        "footprint_elevation_min_m": { "type": ["number", "null"] },
+        "footprint_elevation_max_m": { "type": ["number", "null"] },
+        "footprint_slope_median_deg": { "type": ["number", "null"] },
+        "footprint_slope_min_deg": { "type": ["number", "null"] },
+        "footprint_slope_max_deg": { "type": ["number", "null"] },
+        "footprint_slope_p25_deg": { "type": ["number", "null"] },
+        "footprint_slope_p75_deg": { "type": ["number", "null"] },
+        "footprint_valid_cells_count": { "type": ["integer", "null"] },
+        "footprint_coverage_fraction": { "type": ["number", "null"] },
+        "rain_prior_1d_mm": { "type": ["number", "null"] },
+        "rain_prior_3d_mm": { "type": ["number", "null"] },
+        "rain_prior_7d_mm": { "type": ["number", "null"] },
+        "rain_prior_14d_mm": { "type": ["number", "null"] },
+        "rain_prior_30d_mm": { "type": ["number", "null"] },
+        "cri_antecedent_mm": { "type": ["number", "null"] },
+        "rain_event_day_reported_mm": { "type": ["number", "null"] },
+        "susceptibility_class": { "type": ["string", "null"] },
+        "susceptibility_score": { "type": ["number", "null"] },
+        "susceptibility_status": { "type": "string" }
+      }
+    },
+    "feature_missingness": {
+      "type": "object"
+    },
+    "feature_quality_flags": {
+      "type": "object"
+    },
+    "operational_eligibility": {
+      "type": "boolean",
+      "enum": [false]
+    }
+  }
+}

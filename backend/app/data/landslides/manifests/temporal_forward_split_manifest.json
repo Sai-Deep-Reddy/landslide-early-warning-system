@@ -1,0 +1,1292 @@
+{
+  "manifest_version": "1.2.0",
+  "validation_design": "temporal_forward_chaining_validation",
+  "feature_pipeline_version": "1.2.0",
+  "total_parent_groups": 314,
+  "total_feature_rows": 1256,
+  "zero_temporal_leakage_guarantee": "Strict parent-event inheritance: all controls inherit the parent event's temporal block. Training data contains strictly events and controls <= 2015. Validation strictly 2016-2017. Testing strictly >= 2018. All observation windows in Train conclude strictly on or before 2015-12-31, ensuring zero future observations relative to the split boundary.",
+  "split_summary": {
+    "TRAIN": {
+      "period_description": "Historical events up to 2015",
+      "parent_groups_count": 200,
+      "total_rows_count": 800,
+      "positive_events": 200,
+      "negative_controls": 600,
+      "divisibility_by_4_verified": true
+    },
+    "VALIDATION": {
+      "period_description": "Mid-period monitoring 2016-2017",
+      "parent_groups_count": 101,
+      "total_rows_count": 404,
+      "positive_events": 101,
+      "negative_controls": 303,
+      "divisibility_by_4_verified": true
+    },
+    "TEST": {
+      "period_description": "Recent test events 2018-2024",
+      "parent_groups_count": 13,
+      "total_rows_count": 52,
+      "positive_events": 13,
+      "negative_controls": 39,
+      "divisibility_by_4_verified": true
+    }
+  },
+  "group_assignments": {
+    "EVT-COOLR-11502": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-9982": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9994": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9829": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9771": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9785": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9932": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2042": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2312": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3986": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5552": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6971": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6107": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4556": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2587": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7283": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6967": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5584": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1986": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2043": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4848": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7780": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5533": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11223": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11405": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-11443": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-10962": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11171": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1111": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4570": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6146": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2201": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7138": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2344": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6016": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7076": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9335": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-4552": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-260": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1092": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1090": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9789": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9712": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9933": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2025": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-8012": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10024": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1222": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4859": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-8930": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-6656": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2045": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6513": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10988": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11172": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10966": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-6982": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2098": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9220": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2044": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7388": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2579": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4446": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4610": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4424": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4377": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9186": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-4757": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3965": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6969": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2422": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7214": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1929": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7222": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7384": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4383": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6283": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2573": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7665": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9010": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9965": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1100": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-614": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1755": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9252": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-7728": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11175": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11158": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11157": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9074": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-3776": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6289": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11177": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10978": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11156": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11161": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-7590": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-8237": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-6286": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7655": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9464": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1613": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1088": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2282": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2567": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6285": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5005": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9620": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-3805": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-211": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3932": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9998": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9931": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-5431": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1935": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11226": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11501": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-9405": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-8222": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2163": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1093": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9619": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9219": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-7727": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9142": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-3741": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1037": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5271": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7031": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7036": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7021": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6015": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5427": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-8339": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6782": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7666": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7701": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9618": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9875": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-8996": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9834": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10004": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-5834": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1064": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2283": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7040": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7383": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6124": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6288": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9974": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9853": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9876": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10985": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-12713": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11170": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-3633": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11152": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11163": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10965": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11160": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11174": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11343": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-6112": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9138": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-7933": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2570": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6783": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7389": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7298": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7718": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11164": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10979": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10968": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11155": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11154": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11403": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-7956": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9232": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-7335": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3643": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9124": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2421": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2345": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9976": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9743": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9935": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9934": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1094": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6292": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7033": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1084": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-8366": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5337": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6106": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7035": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6990": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6143": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2566": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5421": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7837": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9122": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-620": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4385": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4860": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10973": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11408": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-9215": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9952": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2281": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5006": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7265": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6290": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2437": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-8223": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5218": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4990": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1596": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10980": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2243": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7037": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9731": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-12719": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-7706": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-8955": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7276": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6287": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5273": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9336": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-6282": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11176": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11153": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11181": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1771": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10972": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10974": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11168": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10987": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2324": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11332": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-4579": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3637": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9404": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9309": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-8995": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1061": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9984": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9940": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-9983": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-311": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3621": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4382": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10007": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-2436": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10976": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11162": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-4426": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2743": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3881": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9742": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-1168": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6110": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-11459": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-11530": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-6968": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1099": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5001": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-10969": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-10986": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-11357": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-11394": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    },
+    "EVT-COOLR-6222": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7263": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7264": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-12714": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-12718": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-7660": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1106": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-313": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3617": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7223": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7039": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2034": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4743": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6284": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9251": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-7253": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3794": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4549": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5603": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7591": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4434": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5582": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2569": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9617": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-5575": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6945": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2343": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5441": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7139": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2205": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4411": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-3632": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-4384": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-6214": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-1260": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5394": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-9948": {
+      "split": "VALIDATION",
+      "temporal_block_id": "BLOCK_TIME_VAL_2016_2017"
+    },
+    "EVT-COOLR-57": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-2578": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7370": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-7034": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-253": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-COOLR-5272": {
+      "split": "TRAIN",
+      "temporal_block_id": "BLOCK_TIME_TRAIN_PRE2016"
+    },
+    "EVT-MAN-0001": {
+      "split": "TEST",
+      "temporal_block_id": "BLOCK_TIME_TEST_POST2017"
+    }
+  }
+}
