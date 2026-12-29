@@ -65,5 +65,7 @@ $('report-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter;
 async function refresh(){const b=$('refresh');b.disabled=true;await Promise.allSettled([loadMonitoring(),loadInventory(),loadRegistry(),loadJson('coverage-data','/api/v1/data/coverage'),loadJson('readiness','/api/v1/health/ready'),loadJson('system','/api/v1/system/status')]);b.disabled=false}
 $('refresh').onclick=refresh;initMap();refresh();
 </script>
+<script src="/api.js" defer></script>
+<script src="/app.js" defer></script>
 </body>
 </html>

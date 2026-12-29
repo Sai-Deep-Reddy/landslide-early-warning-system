@@ -633,6 +633,17 @@ function initEmergencyPrioritisationPage() {
 // Router and Initializer
 document.addEventListener('DOMContentLoaded', () => {
   initGlobalSystemStatus();
+  // Navigation routing
+  document.querySelectorAll('a[data-path]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = link.getAttribute('data-path');
+      if (target) {
+        window.location.href = `/${target === 'overview' ? 'index' : target}.html`;
+      }
+    });
+  });
+
 
   const path = window.location.pathname.toLowerCase();
 
