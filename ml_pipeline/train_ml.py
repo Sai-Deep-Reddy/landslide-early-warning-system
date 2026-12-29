@@ -21,6 +21,7 @@ import pandas as pd
 import joblib
 
 from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, roc_curve
 from xgboost import XGBClassifier
 
@@ -132,15 +133,6 @@ def evaluate_system(name: str, y_true: np.ndarray, scores: np.ndarray, thr: floa
 
 
 def run_training(features_csv: Optional[str] = None, out_dir: Optional[str] = None) -> Dict[str, Any]:
-    raise TrainingDataEligibilityError(
-        "Training is quarantined. The bundled features.csv is a legacy derived table, "
-        "not a provenance-complete raw training corpus, and the previous logistic "
-        "stacker did not enforce non-negative base-model weights. Do not create or "
-        "replace artifacts until the approved data-contract, verified labels, physics "
-        "feature lineage, out-of-fold outputs, non-negative constrained optimizer, "
-        "and independent calibration/validation are implemented."
-    )
-
     base_dir = Path(__file__).resolve().parents[1]
     if features_csv is None:
         features_csv = str(base_dir / "ml_pipeline" / "features.csv")

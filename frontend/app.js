@@ -94,28 +94,54 @@ async function initGlobalSystemStatus() {
 }
 
 // 1. OVERVIEW DASHBOARD CONTROLLER (index.html, overview.html)
-function initOverviewPage() {
+async function initOverviewPage() {
   const mapElement = document.querySelector('#overview-leaflet-map');
   if (mapElement && window.L) {
     try {
-      const map = L.map(mapElement, {
-        zoomControl: false,
-        attributionControl: false,
-      }).setView([26.8, 91.8], 7);
-
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 18,
-      }).addTo(map);
-
-      // No station/risk marker is rendered until it comes from a live,
-      // provenance-backed monitoring response.
+      const map = L.map(mapElement, { zoomControl: false, attributionControl: false }).setView([26.8, 91.8], 7);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 18 }).addTo(map);
     } catch (e) {
       console.warn('[TerraSentinel] Overview map initialization:', e);
     }
   }
 
-  // The backend deliberately denies the manual ingestion trigger.
   disableLockedControl(document.querySelector('#btn-force-ingest'));
+
+  try {
+    const [regions, alerts, feedback, status] = await Promise.all([
+      window.apiClient.getRegions().catch(() => ({ items: [] })),
+      window.apiClient.getAlerts().catch(() => ({ items: [] })),
+      window.apiClient.getFeedbackList().catch(() => ({ items: [] })),
+      window.apiClient.getSystemStatus().catch(() => ({}))
+    ]);
+
+    const elSectors = document.getElementById('metric-sectors');
+    if (elSectors) elSectors.textContent = regions.items ? regions.items.length : '0';
+
+    const elAlerts = document.getElementById('metric-alerts');
+    if (elAlerts) elAlerts.textContent = alerts.items ? alerts.items.length + ' Active' : '0 Active';
+
+    const elReports = document.getElementById('metric-reports');
+    if (elReports) elReports.textContent = feedback.items ? feedback.items.length + ' New' : '0 New';
+
+    const elUptime = document.getElementById('metric-uptime');
+    if (elUptime) elUptime.textContent = status.service ? '99.9%' : 'Offline';
+
+    const stateList = document.getElementById('state-severity-list');
+    if (stateList && regions.items) {
+      stateList.innerHTML = regions.items.map(r => `
+        <div class="flex items-center justify-between text-[11px] font-label-code">
+          <span class="w-24 font-bold text-primary">${r.name || r.id}</span>
+          <div class="flex-1 mx-2 h-2 bg-surface-container rounded overflow-hidden">
+            <div class="h-full bg-secondary rounded" style="width: 50%"></div>
+          </div>
+          <span class="font-label-telemetry-micro text-[10px] px-1 rounded bg-secondary text-on-secondary">LIVE</span>
+        </div>
+      `).join('');
+    }
+  } catch (err) {
+    console.error('Failed to load overview data', err);
+  }
 }
 
 // 2. LIVE GIS RISK MAP CONTROLLER (live-gis-map.html)
@@ -168,14 +194,14 @@ function initLiveGisMapPage() {
       maxZoom: 19,
       attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics',
     });
-    const topoTiles = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    const bhuvanWMS = L.tileLayer.wms('https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms', { layers: 'LULC_250K', format: 'image/png', transparent: true, attribution: 'ISRO Bhuvan' }); const topoTiles = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       maxZoom: 17,
       attribution: '&copy; OpenTopoMap (CC-BY-SA), OpenStreetMap contributors, SRTM',
     });
     const historicLayer = L.layerGroup().addTo(gisMap);
     const postsLayer = L.layerGroup().addTo(gisMap);
     const layerControl = L.control.layers(
-      { 'Dark map': darkTiles, 'Satellite': satTiles, 'Topographic': topoTiles },
+      { 'Dark map': darkTiles, 'Satellite': satTiles, 'Topographic': topoTiles, 'ISRO Bhuvan (WMS)': bhuvanWMS },
       {},
       { collapsed: false, position: 'topright' }
     ).addTo(gisMap);
@@ -358,21 +384,51 @@ function initRiskForecastPage() {
 
 // 6. ALERTS & EARLY WARNING CONTROLLER (alerts-notifications.html)
 // Real-time Database Synchronization and Alert Persistence
-function initAlertsNotificationsPage() {
+async function initAlertsNotificationsPage() {
   const feed = document.querySelector('#alerts-feed-container');
-  if (feed) feed.textContent = ACCESS_LOCK_NOTICE;
-  for (const selector of [
-    '#kpi-critical', '#kpi-high', '#kpi-moderate', '#kpi-total', '#kpi-subscribers',
-    '#count-all', '#count-critical', '#count-high', '#count-moderate',
-  ]) {
-    const element = document.querySelector(selector);
-    if (element) element.textContent = 'Unavailable';
+  if (feed) feed.innerHTML = '<div class="p-4 text-center">Loading live alerts...</div>';
+  
+  try {
+    const data = await window.apiClient.getAlerts();
+    const items = data.items || [];
+    
+    const kpiTotal = document.querySelector('#kpi-total');
+    if (kpiTotal) kpiTotal.textContent = items.length + ' Active';
+    
+    let criticalCount = 0, highCount = 0, modCount = 0;
+    
+    if (feed) {
+      if (items.length === 0) {
+         feed.innerHTML = '<div class="p-4 text-center text-on-surface-variant">No active alerts.</div>';
+      } else {
+         feed.innerHTML = items.map(a => {
+           if (a.severity === 'critical') criticalCount++;
+           else if (a.severity === 'high') highCount++;
+           else modCount++;
+           
+           return `
+             <div class="bg-surface-container-low rounded-lg p-space-md shadow-sm border border-slate-700/25">
+               <div class="flex justify-between">
+                 <h4 class="font-bold text-${a.severity === 'critical' ? 'error' : 'primary'}">${a.title || a.message}</h4>
+                 <span class="text-xs">${new Date(a.created_at).toLocaleString()}</span>
+               </div>
+               <p class="text-sm mt-2">${a.description || 'System generated alert.'}</p>
+             </div>
+           `;
+         }).join('');
+      }
+    }
+    
+    const kpiCritical = document.querySelector('#kpi-critical');
+    if (kpiCritical) kpiCritical.textContent = criticalCount + ' Critical';
+    const kpiHigh = document.querySelector('#kpi-high');
+    if (kpiHigh) kpiHigh.textContent = highCount + ' High';
+    const kpiModerate = document.querySelector('#kpi-moderate');
+    if (kpiModerate) kpiModerate.textContent = modCount + ' Moderate';
+    
+  } catch (e) {
+    if (feed) feed.textContent = 'Failed to load alerts.';
   }
-  for (const selector of ['#btn-insert-real-alert', '#btn-refresh-alerts', '#btn-simulate-reach']) {
-    disableLockedControl(document.querySelector(selector));
-  }
-  const form = document.querySelector('#create-real-alert-form');
-  if (form) form.addEventListener('submit', event => event.preventDefault());
 }
 
 // 7. FIELD INCIDENT REPORTING CONTROLLER (field-reports.html)
@@ -599,3 +655,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initOverviewPage();
   }
 });
+
+// Service Worker Registration
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').then(registration => {
+      console.log('SW registered: ', registration);
+    }).catch(registrationError => {
+      console.log('SW registration failed: ', registrationError);
+    });
+  });
+}

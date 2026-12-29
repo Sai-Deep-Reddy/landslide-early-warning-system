@@ -23,7 +23,7 @@ from app.db.repository import FeedbackRepository, AlertRepository, ResearchAsses
 router = APIRouter(tags=["Health & System Status"])
 
 
-def _inventory_counts() -> dict:
+async def _inventory_counts() -> dict:
     """Read derived inventory counts without pretending a damaged file is empty."""
     canonical_path = settings.APP_DIR / "data" / "landslides" / "processed" / "canonical_events.json"
     try:
@@ -64,7 +64,7 @@ async def get_readiness():
     components = []
 
     # 1. Database
-    db_health = db_manager.health_check()
+    db_health = await db_manager.health_check()
     db_ok = db_health.get("connected", False)
     components.append(
         ReadinessComponent(
@@ -142,12 +142,12 @@ async def get_system_status():
         providers_summary[p["provider_name"]] = p["status"]
 
     records_loaded = {
-        "feedback_reports": FeedbackRepository.count(),
-        "alerts_recorded": AlertRepository.count(),
-        "research_assessments": len(ResearchAssessmentRepository.list_all(limit=1000)),
+        "feedback_reports": await FeedbackRepository.count(),
+        "alerts_recorded": await AlertRepository.count(),
+        "research_assessments": len(await ResearchAssessmentRepository.list_all(limit=1000)),
         "geotechnical_profiles": len(physics_engine.profiles),
     }
-    records_loaded.update(_inventory_counts())
+    records_loaded.update(await _inventory_counts())
 
     # Artifact presence is not evidence of a deployable scientific model.  The
     # current artifacts are quarantined pending a provenance-complete training

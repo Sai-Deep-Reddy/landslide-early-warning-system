@@ -57,7 +57,7 @@ async def trigger_forecast_scan():
 @router.get("/ingestion/runs", response_model=List[IngestionHistoryItem])
 async def list_ingestion_runs(limit: int = Query(20, ge=1, le=100)):
     """Retrieve history of ingestion and audit runs recorded in persistent SQLite."""
-    runs = IngestionRunRepository.list_runs(limit=limit)
+    runs = await IngestionRunRepository.list_runs(limit=limit)
     return [IngestionHistoryItem(**r) for r in runs]
 
 

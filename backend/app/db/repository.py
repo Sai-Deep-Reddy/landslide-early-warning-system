@@ -1,5 +1,5 @@
 """TerraSentinel Data Repositories
-Data access object patterns for feedback reports, alerts, research assessments, and audit logs.
+Data access object patterns for Postgres using asyncpg.
 """
 
 import json
@@ -8,10 +8,9 @@ from datetime import datetime, timezone
 from typing import List, Optional, Dict, Any
 from app.db.database import db_manager
 
-
 class FeedbackRepository:
     @staticmethod
-    def create(
+    async def create(
         reporter_name: str,
         location_name: str,
         latitude: float,
@@ -25,59 +24,45 @@ class FeedbackRepository:
     ) -> Dict[str, Any]:
         report_id = f"rpt_{uuid.uuid4().hex[:10]}"
         now = datetime.now(timezone.utc).isoformat()
-        with db_manager.session() as conn:
-            conn.execute(
+        async with db_manager.session() as conn:
+            await conn.execute(
                 """
                 INSERT INTO feedback_reports (
                     report_id, reporter_name, contact_info, location_name,
                     latitude, longitude, observation_type, event_timestamp,
                     description, rainfall_condition, evidence_url, status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'RECEIVED', ?)
+                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'RECEIVED', $12)
                 """,
-                (
-                    report_id,
-                    reporter_name,
-                    contact_info,
-                    location_name,
-                    latitude,
-                    longitude,
-                    observation_type,
-                    event_timestamp,
-                    description,
-                    rainfall_condition,
-                    evidence_url,
-                    now,
-                ),
+                report_id, reporter_name, contact_info, location_name,
+                latitude, longitude, observation_type, event_timestamp,
+                description, rainfall_condition, evidence_url, now
             )
-        return FeedbackRepository.get_by_id(report_id)
+        return await FeedbackRepository.get_by_id(report_id)
 
     @staticmethod
-    def get_by_id(report_id: str) -> Optional[Dict[str, Any]]:
-        with db_manager.session() as conn:
-            cur = conn.execute("SELECT * FROM feedback_reports WHERE report_id = ?", (report_id,))
-            row = cur.fetchone()
-            if row:
-                return dict(row)
-            return None
+    async def get_by_id(report_id: str) -> Optional[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            row = await conn.fetchrow("SELECT * FROM feedback_reports WHERE report_id = $1", report_id)
+            return dict(row) if row else None
 
     @staticmethod
-    def list_all(limit: int = 50, offset: int = 0) -> List[Dict[str, Any]]:
-        with db_manager.session() as conn:
-            cur = conn.execute(
-                "SELECT * FROM feedback_reports ORDER BY created_at DESC LIMIT ? OFFSET ?",
-                (limit, offset),
+    async def list_all(limit: int = 50, offset: int = 0) -> List[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            rows = await conn.fetch(
+                "SELECT * FROM feedback_reports ORDER BY created_at DESC LIMIT $1 OFFSET $2",
+                limit, offset
             )
-            return [dict(r) for r in cur.fetchall()]
+            return [dict(r) for r in rows]
 
     @staticmethod
-    def count() -> int:
-        with db_manager.session() as conn:
-            return conn.execute("SELECT COUNT(*) FROM feedback_reports").fetchone()[0]
+    async def count() -> int:
+        async with db_manager.session() as conn:
+            return await conn.fetchval("SELECT COUNT(*) FROM feedback_reports")
 
 
 class AlertRepository:
     @staticmethod
-    def create(
+    async def create(
         region_id: str,
         severity: str,
         trigger_source: str,
@@ -87,31 +72,23 @@ class AlertRepository:
         alert_id = f"alt_{uuid.uuid4().hex[:10]}"
         now = datetime.now(timezone.utc).isoformat()
         payload_str = json.dumps(payload or {})
-        with db_manager.session() as conn:
-            conn.execute(
+        async with db_manager.session() as conn:
+            await conn.execute(
                 """
                 INSERT INTO alerts (
                     alert_id, region_id, severity, trigger_source, status,
                     operational_warning_eligible, classification, summary, payload, created_at
-                ) VALUES (?, ?, ?, ?, 'ACTIVE', 0, 'RESEARCH_ONLY', ?, ?, ?)
+                ) VALUES ($1, $2, $3, $4, 'ACTIVE', FALSE, 'RESEARCH_ONLY', $5, $6, $7)
                 """,
-                (
-                    alert_id,
-                    region_id,
-                    severity,
-                    trigger_source,
-                    summary,
-                    payload_str,
-                    now,
-                ),
+                alert_id, region_id, severity, trigger_source,
+                summary, payload_str, now
             )
-        return AlertRepository.get_by_id(alert_id)
+        return await AlertRepository.get_by_id(alert_id)
 
     @staticmethod
-    def get_by_id(alert_id: str) -> Optional[Dict[str, Any]]:
-        with db_manager.session() as conn:
-            cur = conn.execute("SELECT * FROM alerts WHERE alert_id = ?", (alert_id,))
-            row = cur.fetchone()
+    async def get_by_id(alert_id: str) -> Optional[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            row = await conn.fetchrow("SELECT * FROM alerts WHERE alert_id = $1", alert_id)
             if row:
                 d = dict(row)
                 d["operational_warning_eligible"] = bool(d["operational_warning_eligible"])
@@ -123,7 +100,7 @@ class AlertRepository:
             return None
 
     @staticmethod
-    def list_all(
+    async def list_all(
         region_id: Optional[str] = None,
         severity: Optional[str] = None,
         limit: int = 50,
@@ -132,18 +109,21 @@ class AlertRepository:
         query = "SELECT * FROM alerts WHERE 1=1"
         params = []
         if region_id:
-            query += " AND region_id = ?"
             params.append(region_id)
+            query += f" AND region_id = ${len(params)}"
         if severity:
-            query += " AND severity = ?"
             params.append(severity)
-        query += " ORDER BY created_at DESC LIMIT ? OFFSET ?"
-        params.extend([limit, offset])
+            query += f" AND severity = ${len(params)}"
+        
+        params.append(limit)
+        query += f" ORDER BY created_at DESC LIMIT ${len(params)}"
+        params.append(offset)
+        query += f" OFFSET ${len(params)}"
 
-        with db_manager.session() as conn:
-            cur = conn.execute(query, tuple(params))
+        async with db_manager.session() as conn:
+            rows = await conn.fetch(query, *params)
             results = []
-            for r in cur.fetchall():
+            for r in rows:
                 d = dict(r)
                 d["operational_warning_eligible"] = bool(d["operational_warning_eligible"])
                 try:
@@ -154,14 +134,14 @@ class AlertRepository:
             return results
 
     @staticmethod
-    def count() -> int:
-        with db_manager.session() as conn:
-            return conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0]
+    async def count() -> int:
+        async with db_manager.session() as conn:
+            return await conn.fetchval("SELECT COUNT(*) FROM alerts")
 
 
 class ResearchAssessmentRepository:
     @staticmethod
-    def create(
+    async def create(
         location_name: str,
         latitude: float,
         longitude: float,
@@ -176,38 +156,27 @@ class ResearchAssessmentRepository:
         assessment_id = f"asm_{uuid.uuid4().hex[:10]}"
         now = datetime.now(timezone.utc).isoformat()
         meta_str = json.dumps(calculation_metadata or {})
-        with db_manager.session() as conn:
-            conn.execute(
+        async with db_manager.session() as conn:
+            await conn.execute(
                 """
                 INSERT INTO research_assessments (
                     assessment_id, location_name, latitude, longitude,
                     slope_degrees, lithology_code, rainfall_duration_hours,
                     rainfall_intensity_mm_h, factor_of_safety, failure_probability,
                     research_only_flag, calculation_metadata, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, TRUE, $11, $12)
                 """,
-                (
-                    assessment_id,
-                    location_name,
-                    latitude,
-                    longitude,
-                    slope_degrees,
-                    lithology_code,
-                    rainfall_duration_hours,
-                    rainfall_intensity_mm_h,
-                    factor_of_safety,
-                    failure_probability,
-                    meta_str,
-                    now,
-                ),
+                assessment_id, location_name, latitude, longitude,
+                slope_degrees, lithology_code, rainfall_duration_hours,
+                rainfall_intensity_mm_h, factor_of_safety, failure_probability,
+                meta_str, now
             )
-        return ResearchAssessmentRepository.get_by_id(assessment_id)
+        return await ResearchAssessmentRepository.get_by_id(assessment_id)
 
     @staticmethod
-    def get_by_id(assessment_id: str) -> Optional[Dict[str, Any]]:
-        with db_manager.session() as conn:
-            cur = conn.execute("SELECT * FROM research_assessments WHERE assessment_id = ?", (assessment_id,))
-            row = cur.fetchone()
+    async def get_by_id(assessment_id: str) -> Optional[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            row = await conn.fetchrow("SELECT * FROM research_assessments WHERE assessment_id = $1", assessment_id)
             if row:
                 d = dict(row)
                 d["research_only_flag"] = bool(d["research_only_flag"])
@@ -219,14 +188,14 @@ class ResearchAssessmentRepository:
             return None
 
     @staticmethod
-    def list_all(limit: int = 50, offset: int = 0) -> List[Dict[str, Any]]:
-        with db_manager.session() as conn:
-            cur = conn.execute(
-                "SELECT * FROM research_assessments ORDER BY created_at DESC LIMIT ? OFFSET ?",
-                (limit, offset),
+    async def list_all(limit: int = 50, offset: int = 0) -> List[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            rows = await conn.fetch(
+                "SELECT * FROM research_assessments ORDER BY created_at DESC LIMIT $1 OFFSET $2",
+                limit, offset
             )
             items = []
-            for r in cur.fetchall():
+            for r in rows:
                 d = dict(r)
                 d["research_only_flag"] = bool(d["research_only_flag"])
                 try:
@@ -239,7 +208,7 @@ class ResearchAssessmentRepository:
 
 class IngestionRunRepository:
     @staticmethod
-    def log_run(
+    async def log_run(
         provider_name: str,
         status: str,
         records_processed: int = 0,
@@ -248,23 +217,16 @@ class IngestionRunRepository:
     ) -> Dict[str, Any]:
         run_id = f"ing_{uuid.uuid4().hex[:10]}"
         now = datetime.now(timezone.utc).isoformat()
-        with db_manager.session() as conn:
-            conn.execute(
+        async with db_manager.session() as conn:
+            await conn.execute(
                 """
                 INSERT INTO ingestion_runs (
                     run_id, provider_name, status, records_processed,
                     source_resolution, notes, executed_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ) VALUES ($1, $2, $3, $4, $5, $6, $7)
                 """,
-                (
-                    run_id,
-                    provider_name,
-                    status,
-                    records_processed,
-                    source_resolution,
-                    notes,
-                    now,
-                ),
+                run_id, provider_name, status, records_processed,
+                source_resolution, notes, now
             )
         return {
             "run_id": run_id,
@@ -276,53 +238,99 @@ class IngestionRunRepository:
         }
 
     @staticmethod
-    def list_runs(limit: int = 20) -> List[Dict[str, Any]]:
-        with db_manager.session() as conn:
-            cur = conn.execute("SELECT * FROM ingestion_runs ORDER BY executed_at DESC LIMIT ?", (limit,))
-            return [dict(r) for r in cur.fetchall()]
+    async def list_runs(limit: int = 20) -> List[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            rows = await conn.fetch("SELECT * FROM ingestion_runs ORDER BY executed_at DESC LIMIT $1", limit)
+            return [dict(r) for r in rows]
 
 
 class AuditRepository:
     @staticmethod
-    def record(action: str, actor: str = "system", detail: Optional[str] = None):
+    async def record(action: str, actor: str = "system", detail: Optional[str] = None):
         now = datetime.now(timezone.utc).isoformat()
-        with db_manager.session() as conn:
-            conn.execute(
-                "INSERT INTO audit_logs (action, actor, detail, timestamp) VALUES (?, ?, ?, ?)",
-                (action, actor, detail, now),
+        async with db_manager.session() as conn:
+            await conn.execute(
+                "INSERT INTO audit_logs (action, actor, detail, timestamp) VALUES ($1, $2, $3, $4)",
+                action, actor, detail, now
             )
 
 
 class SubscriberRepository:
     @staticmethod
-    def add(name: str, phone_number: str, channel: str = "SMS") -> Dict[str, Any]:
+    async def add(name: str, phone_number: str, channel: str = "SMS") -> Dict[str, Any]:
         sub_id = f"sub_{uuid.uuid4().hex[:8]}"
         now = datetime.now(timezone.utc).isoformat()
-        with db_manager.session() as conn:
-            conn.execute(
+        async with db_manager.session() as conn:
+            await conn.execute(
                 """
                 INSERT INTO subscribers (subscriber_id, name, phone_number, channel, status, created_at)
-                VALUES (?, ?, ?, ?, 'ACTIVE', ?)
-                ON CONFLICT(phone_number) DO UPDATE SET name = excluded.name, status = 'ACTIVE'
+                VALUES ($1, $2, $3, $4, 'ACTIVE', $5)
+                ON CONFLICT(phone_number) DO UPDATE SET name = EXCLUDED.name, status = 'ACTIVE'
                 """,
-                (sub_id, name, phone_number, channel, now),
+                sub_id, name, phone_number, channel, now
             )
         return {"subscriber_id": sub_id, "name": name, "phone_number": phone_number, "channel": channel, "status": "ACTIVE"}
 
     @staticmethod
-    def list_all() -> List[Dict[str, Any]]:
-        with db_manager.session() as conn:
-            cur = conn.execute("SELECT subscriber_id, name, phone_number, channel, status, created_at FROM subscribers WHERE status = 'ACTIVE'")
-            return [dict(r) for r in cur.fetchall()]
+    async def list_all() -> List[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            rows = await conn.fetch("SELECT subscriber_id, name, phone_number, channel, status, created_at FROM subscribers WHERE status = 'ACTIVE'")
+            return [dict(r) for r in rows]
 
     @staticmethod
-    def remove(phone_number: str) -> bool:
-        with db_manager.session() as conn:
-            cur = conn.execute("DELETE FROM subscribers WHERE phone_number = ?", (phone_number,))
-            return cur.rowcount > 0
+    async def remove(phone_number: str) -> bool:
+        async with db_manager.session() as conn:
+            result = await conn.execute("DELETE FROM subscribers WHERE phone_number = $1", phone_number)
+            return result != "DELETE 0"
 
     @staticmethod
-    def count() -> int:
-        with db_manager.session() as conn:
-            return conn.execute("SELECT COUNT(*) FROM subscribers WHERE status = 'ACTIVE'").fetchone()[0]
+    async def count() -> int:
+        async with db_manager.session() as conn:
+            return await conn.fetchval("SELECT COUNT(*) FROM subscribers WHERE status = 'ACTIVE'")
+
+class RegionsRepository:
+    @staticmethod
+    async def list_all() -> List[Dict[str, Any]]:
+        async with db_manager.session() as conn:
+            rows = await conn.fetch("SELECT * FROM regions")
+            return [dict(r) for r in rows]
+
+class LandslidesRepository:
+    @staticmethod
+    async def list_all(cohort: Optional[str] = None, state: Optional[str] = None, training_eligible_only: bool = False, limit: int = 50, offset: int = 0) -> List[Dict[str, Any]]:
+        query = "SELECT * FROM landslides WHERE 1=1"
+        params = []
+        if training_eligible_only:
+            query += " AND is_training_eligible = TRUE"
+        if cohort:
+            params.append(cohort.upper())
+            query += f" AND UPPER(geographic_cohort) = ${len(params)}"
+        if state:
+            params.append(f"%{state.lower()}%")
+            query += f" AND LOWER(state) LIKE ${len(params)}"
+        
+        params.append(limit)
+        query += f" LIMIT ${len(params)}"
+        params.append(offset)
+        query += f" OFFSET ${len(params)}"
+
+        async with db_manager.session() as conn:
+            rows = await conn.fetch(query, *params)
+            return [dict(r) for r in rows]
+
+    @staticmethod
+    async def count(cohort: Optional[str] = None, state: Optional[str] = None, training_eligible_only: bool = False) -> int:
+        query = "SELECT COUNT(*) FROM landslides WHERE 1=1"
+        params = []
+        if training_eligible_only:
+            query += " AND is_training_eligible = TRUE"
+        if cohort:
+            params.append(cohort.upper())
+            query += f" AND UPPER(geographic_cohort) = ${len(params)}"
+        if state:
+            params.append(f"%{state.lower()}%")
+            query += f" AND LOWER(state) LIKE ${len(params)}"
+        
+        async with db_manager.session() as conn:
+            return await conn.fetchval(query, *params)
 

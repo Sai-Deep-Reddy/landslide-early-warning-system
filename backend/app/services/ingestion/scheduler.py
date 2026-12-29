@@ -127,10 +127,10 @@ class IngestionScheduler:
     def get_provider(self, name: str) -> Optional[BaseRainfallProvider]:
         return self.providers.get(name)
 
-    def trigger_historical_sync_audit(self) -> Dict[str, Any]:
+    async def trigger_historical_sync_audit(self) -> Dict[str, Any]:
         """Record the explicit unavailable state of the historical IMD integration."""
         provider = self.providers["IMD_HISTORICAL"]
-        run_record = IngestionRunRepository.log_run(
+        run_record = await IngestionRunRepository.log_run(
             provider_name=provider.provider_name,
             status="UNAVAILABLE",
             records_processed=0,
@@ -357,7 +357,7 @@ class IngestionScheduler:
                 if err:
                     errors.append(err)
 
-        run_record = IngestionRunRepository.log_run(
+        run_record = await IngestionRunRepository.log_run(
             provider_name=open_meteo.provider_name,
             status="SUCCESS" if not errors else ("PARTIAL" if len(station_results) > len(errors) else "FAILED"),
             records_processed=len(station_results),
@@ -368,7 +368,7 @@ class IngestionScheduler:
                 f"{len(errors)} retrieval errors."
             ),
         )
-        AuditRepository.record(
+        await AuditRepository.record(
             action="INGESTION_BATCH_SCAN",
             actor="scheduler",
             detail=(
@@ -379,7 +379,7 @@ class IngestionScheduler:
 
         from app.db.forecast_repository import ForecastSnapshotRepository
         completed_at = datetime.now(timezone.utc).isoformat()
-        ForecastSnapshotRepository.save(run_record["run_id"], completed_at, station_results)
+        await ForecastSnapshotRepository.save(run_record["run_id"], completed_at, station_results)
         return {
             "run_id": run_record["run_id"],
             "scan_started_at": scan_start,

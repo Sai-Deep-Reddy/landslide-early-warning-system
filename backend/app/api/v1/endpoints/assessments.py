@@ -22,7 +22,7 @@ async def run_research_assessment(req: ResearchAssessmentRequest):
     Uses Iverson (2000) Richards equation 1D diffusion with site lithology.
     """
     try:
-        res = workflow_orchestrator.execute_rainfall_event_pipeline(
+        res = await workflow_orchestrator.execute_rainfall_event_pipeline(
             latitude=req.latitude,
             longitude=req.longitude,
             duration_hours=req.rainfall_duration_hours,

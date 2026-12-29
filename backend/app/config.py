@@ -62,11 +62,9 @@ class Settings(BaseModel):
     ]
 
     # Database
-    DATABASE_PATH: Path = Path(
-        os.getenv(
-            "DATABASE_PATH",
-            str(BASE_DIR / "runtime" / "terrasentinel.db"),
-        )
+    DATABASE_URL: str = os.getenv(
+        "DATABASE_URL",
+        "postgresql://postgres:postgres@localhost:5432/terrasentinel"
     )
 
     # Scientific & Operational Governance (LOCKED)

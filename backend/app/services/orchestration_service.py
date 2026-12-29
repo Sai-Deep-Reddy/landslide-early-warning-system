@@ -25,7 +25,7 @@ class WorkflowOrchestrator:
         self.operational_warning_eligible = False
         self.eligibility_status = "RESEARCH_ONLY"
 
-    def execute_rainfall_event_pipeline(
+    async def execute_rainfall_event_pipeline(
         self,
         latitude: float,
         longitude: float,
@@ -152,7 +152,7 @@ class WorkflowOrchestrator:
             "operational_warning_eligible": False,
         }
 
-        AuditRepository.record(
+        await AuditRepository.record(
             action="SCREENING_ONLY_INCOMPLETE_INPUTS",
             actor="orchestrator",
             detail=f"Location: {loc_str}; no assessment persisted or alert drafted because required inputs are unavailable.",

@@ -41,8 +41,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     # 1. Initialize SQLite Database Schema
     try:
-        db_manager.initialize_schema()
-        AuditRepository.record(
+        await db_manager.initialize_schema()
+        await AuditRepository.record(
             action="SERVER_STARTUP",
             actor="system",
             detail=f"Version {settings.VERSION} launched on {settings.HOST}:{settings.PORT}",
@@ -69,7 +69,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("Shutting down TerraSentinel Backend Server...")
     await ingestion_scheduler.stop_monitoring_loop(monitor_task)
     try:
-        AuditRepository.record(action="SERVER_SHUTDOWN", actor="system", detail="Clean shutdown.")
+        await AuditRepository.record(action="SERVER_SHUTDOWN", actor="system", detail="Clean shutdown.")
     except Exception:
         pass
     logger.info("Shutdown complete.")

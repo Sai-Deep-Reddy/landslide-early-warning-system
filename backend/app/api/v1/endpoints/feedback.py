@@ -59,7 +59,7 @@ async def submit_feedback(req: FeedbackCreateRequest, request: Request):
         raise HTTPException(status_code=400, detail="Location name must have at least 2 characters.")
 
     try:
-        report = FeedbackRepository.create(
+        report = await FeedbackRepository.create(
             reporter_name=req.reporter_name.strip(),
             contact_info=req.contact_info.strip() if req.contact_info else None,
             location_name=req.location_name.strip(),
@@ -71,7 +71,7 @@ async def submit_feedback(req: FeedbackCreateRequest, request: Request):
             rainfall_condition=req.rainfall_condition,
             evidence_url=req.evidence_url,
         )
-        AuditRepository.record(
+        await AuditRepository.record(
             action="SUBMIT_FEEDBACK_REPORT",
             actor=req.reporter_name.strip(),
             detail=f"Report {report['report_id']} at {req.location_name} ({req.latitude}, {req.longitude})",
