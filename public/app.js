@@ -489,10 +489,13 @@ function createBaseMapInstance(mapEl, options = {}) {
   const zoom = options.zoom ?? NE_INDIA_DEFAULT_ZOOM;
   const basemaps = createBasemaps();
   const map = L.map(mapEl, {
-    zoomControl: true,
+    zoomControl: !options.zoomPosition,
     attributionControl: true,
     scrollWheelZoom: true,
   }).setView(center, zoom);
+  if (options.zoomPosition) {
+    L.control.zoom({ position: options.zoomPosition }).addTo(map);
+  }
 
   const defaultBase = basemaps[options.defaultBasemap] || basemaps.osm;
   defaultBase.addTo(map);
@@ -1325,7 +1328,7 @@ async function initOverviewPage() {
 
     stateList.innerHTML = byState.map((s) => `
       <div class="flex items-center justify-between gap-2 py-1 text-[11px] font-label-code cursor-pointer hover:bg-surface-container-low rounded px-1" data-focus-state="${escapeHtml(s.name)}">
-        <span class="w-28 truncate font-semibold text-primary">${escapeHtml(s.name)}</span>
+        <span class="w-36 shrink-0 whitespace-nowrap font-semibold text-primary">${escapeHtml(s.name)}</span>
         <div class="flex-1 h-2 bg-surface-container rounded overflow-hidden">
           <div class="h-full rounded" style="width:${s.pct}%;background:${s.risk ? s.risk.color : '#c4c6cd'};"></div>
         </div>
@@ -1351,6 +1354,7 @@ async function initLiveGisMapPage() {
     center: qp.hasCoords ? [qp.lat, qp.lon] : NE_INDIA_CENTER,
     zoom: qp.hasCoords ? qp.zoom : NE_INDIA_DEFAULT_ZOOM,
     defaultBasemap: 'osm',
+    zoomPosition: 'bottomright',
   });
 
   const liveRainLayer = L.layerGroup().addTo(map);
@@ -2431,25 +2435,27 @@ function initSatelliteTerrainPage() {
 
 async function initSystemStatusPage() {
   const grid = document.querySelector('#system-status-grid');
+  const extGrid = document.querySelector('#extended-health-grid');
   const runsTable = document.querySelector('#ingestion-runs-table');
   const coveragePanel = document.querySelector('#data-coverage-panel');
   const refreshBtn = document.querySelector('#btn-refresh-status');
 
   const loadAll = async () => {
-    const [statusRes, readyRes, coverageRes, runsRes, providersRes, weatherRes] = await Promise.allSettled([
+    const [statusRes, readyRes, coverageRes, runsRes, providersRes, gsiRes, weatherRes] = await Promise.allSettled([
       window.apiClient.getSystemStatus(),
       window.apiClient.getReadiness(),
       window.apiClient.getCoverage(),
       window.apiClient.getIngestionRuns(15),
       window.apiClient.getProvidersStatus(),
+      window.apiClient.getGsiGeoJson(1),
       window.apiClient.fetchOpenMeteoBatch(NE_REFERENCE_STATIONS.slice(0, 3)),
     ]);
 
-    const card = (title, ok, detail) => `
+    const card = (title, ok, detail, badgeText) => `
       <div class="p-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 shadow-sm">
         <div class="flex items-center justify-between gap-2 mb-1">
           <strong class="text-xs text-primary uppercase tracking-wider">${escapeHtml(title)}</strong>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${ok ? 'bg-secondary text-on-secondary' : 'bg-error-container text-on-error-container'}">${ok ? 'ONLINE' : 'DEGRADED'}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${ok ? 'bg-secondary text-on-secondary' : 'bg-error-container text-on-error-container'}">${escapeHtml(badgeText || (ok ? 'ONLINE' : 'DEGRADED'))}</span>
         </div>
         <div class="text-[11px] text-on-surface-variant font-mono break-words">${escapeHtml(detail)}</div>
       </div>
@@ -2458,9 +2464,29 @@ async function initSystemStatusPage() {
     if (grid) {
       grid.innerHTML = [
         card('Backend API (/system/status)', statusRes.status === 'fulfilled', statusRes.status === 'fulfilled' ? `${statusRes.value.service} v${statusRes.value.version}` : (statusRes.reason?.message || 'Unreachable')),
-        card('Readiness Probe (/health/ready)', readyRes.status === 'fulfilled', readyRes.status === 'fulfilled' ? `Status: ${readyRes.value.status}` : (readyRes.reason?.message || 'Unreachable')),
+        card('Readiness Probe (/health/ready)', readyRes.status === 'fulfilled' && readyRes.value.status === 'READY', readyRes.status === 'fulfilled' ? `Status: ${readyRes.value.status}` : (readyRes.reason?.message || 'Unreachable'), readyRes.status === 'fulfilled' ? readyRes.value.status : 'OFFLINE'),
         card('Providers Registry', providersRes.status === 'fulfilled', providersRes.status === 'fulfilled' ? `${(providersRes.value.providers || []).length} providers registered` : (providersRes.reason?.message || 'Unreachable')),
         card('Live Open-Meteo Direct', weatherRes.status === 'fulfilled', weatherRes.status === 'fulfilled' ? `Responding (${weatherRes.value.length} test nodes ok)` : (weatherRes.reason?.message || 'Unreachable')),
+      ].join('');
+    }
+
+    if (extGrid) {
+      const compsList = readyRes.status === 'fulfilled' && Array.isArray(readyRes.value.components) ? readyRes.value.components : [];
+      const findComp = (name) => compsList.find((c) => c && c.name === name);
+      const dbComp = findComp('database_postgres');
+      const physComp = findComp('physics_engine');
+      const dbStatus = dbComp?.status || statusRes.value?.records_loaded?.database_status || readyRes.value?.database?.db_url || 'UNKNOWN';
+      const dbOk = Boolean(readyRes.value?.database?.connected) || ['READY', 'CONNECTED'].includes(String(dbStatus).toUpperCase());
+      const physInfo = statusRes.status === 'fulfilled' ? statusRes.value?.records_loaded?.active_physics_engine : null;
+      const physOk = Boolean(physInfo?.name) || Boolean(physComp && physComp.status !== 'NOT_READY' && physComp.status !== 'ERROR');
+      const physDetail = physInfo ? `${physInfo.name} (${physInfo.runtime || 'active'})` : (physComp?.detail || 'Iverson engine check unavailable');
+      const gsiCount = gsiRes.status === 'fulfilled' ? (gsiRes.value?.matched ?? gsiRes.value?.provenance?.total_features_in_file ?? gsiRes.value?.features?.length ?? 0) : 0;
+      const tileOk = Boolean(window.L);
+      extGrid.innerHTML = [
+        card('PostGIS Database', dbOk, `State: ${dbStatus}${dbComp?.detail ? ` — ${dbComp.detail}` : ''}`, dbOk ? 'OK' : 'DEGRADED'),
+        card('Iverson Physics Engine', physOk, physDetail, physOk ? 'ACTIVE' : 'DEGRADED'),
+        card('GSI Landslide Inventory', gsiCount > 0, gsiCount > 0 ? `${gsiCount.toLocaleString()} records indexed (${gsiRes.value?.provenance?.source_file || 'canonical'})` : 'Unavailable', gsiCount > 0 ? 'OK' : 'DEGRADED'),
+        card('Leaflet 1.9.4 Tiles', tileOk, tileOk ? 'Leaflet loaded (OSM / Esri / Topo / Dark)' : 'Leaflet missing', tileOk ? 'OK' : 'DEGRADED'),
       ].join('');
     }
 

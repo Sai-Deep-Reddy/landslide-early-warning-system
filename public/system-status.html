@@ -310,45 +310,6 @@
     </div>
   </section>
 </div>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const extGrid = document.getElementById('extended-health-grid');
-    if (!extGrid) return;
-    const renderCard = (title, ok, detail) => {
-      const safe = String(detail).replace(/[<>&"]/g, '');
-      const cls = ok ? 'bg-secondary text-on-secondary' : 'bg-error-container text-on-error-container';
-      const label = ok ? 'OK' : 'DEGRADED';
-      return `<div class="p-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant/40 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <strong class="text-xs text-primary uppercase tracking-wider">${title}</strong>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${cls}">${label}</span>
-        </div>
-        <div class="text-[11px] text-on-surface-variant font-mono break-words">${safe}</div>
-      </div>`;
-    };
-    const loadExtended = async () => {
-      const [readyR, gsiR, statusR] = await Promise.allSettled([
-        fetch('/api/v1/health/ready').then(r => r.json()),
-        fetch('/api/v1/landslides/gsi-geojson?limit=1').then(r => r.json()),
-        fetch('/api/v1/system/status').then(r => r.json())
-      ]);
-      const comps = readyR.status === 'fulfilled' ? (readyR.value.components || {}) : {};
-      const dbState = comps.database_postgres || (statusR.status === 'fulfilled' ? statusR.value.database_status : 'UNKNOWN');
-      const physicsOk = statusR.status === 'fulfilled' ? Boolean(statusR.value.active_physics_engine || comps.physics_engine) : false;
-      const gsiCount = gsiR.status === 'fulfilled' ? (gsiR.value.total_matched || gsiR.value.features?.length || 0) : 0;
-      const tileOk = Boolean(window.L);
-      extGrid.innerHTML = [
-        renderCard('PostGIS Database', String(dbState).includes('READY') || String(dbState).includes('CONNECTED'), 'State: ' + dbState),
-        renderCard('Iverson Physics Engine', physicsOk, physicsOk ? 'Pure stdlib/NumPy erfc active' : 'Unavailable'),
-        renderCard('GSI Landslide Inventory', gsiCount > 0, gsiCount > 0 ? gsiCount + ' records indexed' : 'Unavailable'),
-        renderCard('Leaflet 1.9.4 Tiles', tileOk, tileOk ? 'Leaflet loaded (OSM/Esri/Topo/Dark)' : 'Leaflet missing')
-      ].join('');
-    };
-    loadExtended();
-    document.getElementById('btn-refresh-status')?.addEventListener('click', loadExtended);
-  });
-</script>
-
     </main>
   </div>
 </body>

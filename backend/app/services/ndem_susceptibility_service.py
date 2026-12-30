@@ -18,6 +18,8 @@ import httpx
 
 NDEM_OWS = "https://ndem.nrsc.gov.in/geoserver_v3_50d/ows"
 CATALOG_CACHE_TTL = timedelta(minutes=15)
+CATALOG_ERROR_CACHE_TTL = timedelta(minutes=5)
+CATALOG_TIMEOUT_SECONDS = 3.5
 FEATURE_LIMIT = 2000
 
 
@@ -59,6 +61,8 @@ class NdemSusceptibilityService:
         self.service_url = service_url
         self._catalog: List[Dict[str, Any]] = []
         self._catalog_retrieved_at: Optional[datetime] = None
+        self._catalog_error: Optional[str] = None
+        self._catalog_error_at: Optional[datetime] = None
         self._schema_cache: Dict[str, Dict[str, Any]] = {}
         self._lock = asyncio.Lock()
 
@@ -66,19 +70,25 @@ class NdemSusceptibilityService:
         now = datetime.now(timezone.utc)
         if self._catalog_retrieved_at and now - self._catalog_retrieved_at < CATALOG_CACHE_TTL:
             return self._catalog_response(cached=True)
+        if self._catalog_error_at and now - self._catalog_error_at < CATALOG_ERROR_CACHE_TTL:
+            return self._unavailable(self._catalog_error or "NDEM discovery recently failed (cached)")
 
         async with self._lock:
             now = datetime.now(timezone.utc)
             if self._catalog_retrieved_at and now - self._catalog_retrieved_at < CATALOG_CACHE_TTL:
                 return self._catalog_response(cached=True)
+            if self._catalog_error_at and now - self._catalog_error_at < CATALOG_ERROR_CACHE_TTL:
+                return self._unavailable(self._catalog_error or "NDEM discovery recently failed (cached)")
             params = {"service": "WFS", "version": "2.0.0", "request": "GetCapabilities"}
             try:
-                async with httpx.AsyncClient(timeout=30.0) as client:
+                async with httpx.AsyncClient(timeout=CATALOG_TIMEOUT_SECONDS) as client:
                     response = await client.get(self.service_url, params=params)
                     response.raise_for_status()
                 root = ElementTree.fromstring(response.content)
             except (httpx.HTTPError, ElementTree.ParseError) as error:
-                return self._unavailable(f"NDEM discovery failed: {type(error).__name__}: {error}")
+                self._catalog_error = f"NDEM discovery failed: {type(error).__name__}: {error}"
+                self._catalog_error_at = now
+                return self._unavailable(self._catalog_error)
 
             discovered: List[Dict[str, Any]] = []
             for feature_type in root.iter():
