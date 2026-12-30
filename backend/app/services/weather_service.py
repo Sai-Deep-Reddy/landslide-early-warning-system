@@ -50,9 +50,9 @@ class WeatherService:
                     "freshness_seconds": 0,
                     "lat": lat,
                     "lon": lon,
-                    "current_temperature_c": 19.5,
-                    "current_relative_humidity_pct": 85.0,
-                    "current_wind_speed_kmh": 8.0,
+                    "current_temperature_c": wf_data.get("current_temperature_c"),
+                    "current_relative_humidity_pct": wf_data.get("current_relative_humidity_pct"),
+                    "current_wind_speed_kmh": wf_data.get("current_wind_speed_kmh"),
                     "rain_intensity_mmh": round(wf_data.get("max_1h_24h", 0.0) * multiplier, 1),
                     "rain_6h": round(wf_data["rain_6h"] * multiplier, 1),
                     "rain_24h": round(wf_data["rain_24h"] * multiplier, 1),
@@ -167,34 +167,54 @@ class WeatherService:
         rain_48h = round(sum(precip[max(0, current_idx - 48):current_idx]) * multiplier, 1)
         rain_7d = round(sum(precip[max(0, current_idx - 168):current_idx]) * multiplier, 1)
 
-        # Multi-layer soil moisture (m³/m³)
-        val_0_1 = round(soil_0_1[current_idx], 3) if soil_0_1 and current_idx < len(soil_0_1) and soil_0_1[current_idx] is not None else 0.35
-        val_1_3 = round(soil_1_3[current_idx], 3) if soil_1_3 and current_idx < len(soil_1_3) and soil_1_3[current_idx] is not None else 0.34
-        val_3_9 = round(soil_3_9[current_idx], 3) if soil_3_9 and current_idx < len(soil_3_9) and soil_3_9[current_idx] is not None else 0.32
-        val_9_27 = round(soil_9_27[current_idx], 3) if soil_9_27 and current_idx < len(soil_9_27) and soil_9_27[current_idx] is not None else 0.28
-        val_27_81 = round(val_9_27 * 0.90, 3)
+        # Multi-layer soil moisture (m³/m³) — keep missing values as None (zero fabrication)
+        def _val(arr, idx):
+            if arr and idx < len(arr) and arr[idx] is not None:
+                return round(arr[idx], 3)
+            return None
 
-        # Weighted aggregate depths
-        cur_soil_0_10 = round((val_0_1 * 0.1 + val_1_3 * 0.2 + val_3_9 * 0.7), 3)
-        cur_soil_10_40 = round((val_9_27 * 0.6 + val_27_81 * 0.4), 3)
+        val_0_1 = _val(soil_0_1, current_idx)
+        val_1_3 = _val(soil_1_3, current_idx)
+        val_3_9 = _val(soil_3_9, current_idx)
+        val_9_27 = _val(soil_9_27, current_idx)
+        val_27_81 = round(val_9_27 * 0.90, 3) if val_9_27 is not None else None
+
+        # Weighted aggregate depths (None if required layer missing)
+        if None not in (val_0_1, val_1_3, val_3_9):
+            cur_soil_0_10 = round((val_0_1 * 0.1 + val_1_3 * 0.2 + val_3_9 * 0.7), 3)
+        else:
+            cur_soil_0_10 = None
+        if None not in (val_9_27, val_27_81):
+            cur_soil_10_40 = round((val_9_27 * 0.6 + val_27_81 * 0.4), 3)
+        else:
+            cur_soil_10_40 = None
 
         # Forecasted next 24h rain & hourly forecast sequence
         forecast_end_idx = min(len(precip), current_idx + 24)
-        forecast_24h = round(sum(precip[current_idx:forecast_end_idx]) * multiplier, 1)
+        forecast_slice = [p for p in precip[current_idx:forecast_end_idx] if p is not None]
+        forecast_24h = round(sum(forecast_slice) * multiplier, 1) if forecast_slice else None
 
         hourly_forecast = []
         for i in range(current_idx, min(len(times), current_idx + 24)):
+            p_val = precip[i] if i < len(precip) else None
             hourly_forecast.append({
                 "time": times[i] if i < len(times) else f"+{i-current_idx}h",
-                "precipitation_mm": round((precip[i] if i < len(precip) and precip[i] is not None else 0.0) * multiplier, 1),
+                "precipitation_mm": round(p_val * multiplier, 1) if p_val is not None else None,
                 "temperature_c": temps[i] if i < len(temps) and temps[i] is not None else None,
                 "relative_humidity_pct": humids[i] if i < len(humids) and humids[i] is not None else None
             })
 
-        cur_temp = current.get("temperature_2m", (temps[current_idx] if temps and current_idx < len(temps) else 18.5))
-        cur_humid = current.get("relative_humidity_2m", (humids[current_idx] if humids and current_idx < len(humids) else 82.0))
-        cur_wind = current.get("wind_speed_10m", 8.4)
-        cur_precip = round((current.get("precipitation", (precip[current_idx] if precip and current_idx < len(precip) else 0.0))) * multiplier, 1)
+        cur_temp = current.get("temperature_2m")
+        if cur_temp is None and temps and current_idx < len(temps):
+            cur_temp = temps[current_idx]
+        cur_humid = current.get("relative_humidity_2m")
+        if cur_humid is None and humids and current_idx < len(humids):
+            cur_humid = humids[current_idx]
+        cur_wind = current.get("wind_speed_10m")
+        cur_precip_raw = current.get("precipitation")
+        if cur_precip_raw is None and precip and current_idx < len(precip):
+            cur_precip_raw = precip[current_idx]
+        cur_precip = round(cur_precip_raw * multiplier, 1) if cur_precip_raw is not None else None
 
         return {
             "source": "Open-Meteo Live Forecast & ECMWF Reanalysis API",
@@ -213,9 +233,9 @@ class WeatherService:
             "rain_48h": rain_48h,
             "rain_7d": rain_7d,
             "forecast_24h": forecast_24h,
-            "soil_0_10cm": min(0.60, round(cur_soil_0_10 * (1.0 + (boost_pct / 300.0)), 3)),
-            "soil_10_40cm": min(0.55, round(cur_soil_10_40 * (1.0 + (boost_pct / 400.0)), 3)),
-            "soil_27_81cm": min(0.50, round(val_27_81 * (1.0 + (boost_pct / 500.0)), 3)),
+            "soil_0_10cm": min(0.60, round(cur_soil_0_10 * (1.0 + (boost_pct / 300.0)), 3)) if cur_soil_0_10 is not None else None,
+            "soil_10_40cm": min(0.55, round(cur_soil_10_40 * (1.0 + (boost_pct / 400.0)), 3)) if cur_soil_10_40 is not None else None,
+            "soil_27_81cm": min(0.50, round(val_27_81 * (1.0 + (boost_pct / 500.0)), 3)) if val_27_81 is not None else None,
             "soil_layers": {
                 "0_1cm": val_0_1,
                 "1_3cm": val_1_3,

@@ -39,7 +39,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("Initializing TerraSentinel Backend Server (Milestone 5)...")
     logger.info(f"Environment: {settings.ENVIRONMENT} | Debug: {settings.DEBUG}")
 
-    # 1. Initialize SQLite Database Schema
+    # 1. Initialize PostgreSQL / PostGIS connection check (never crash cold start if unreachable)
     try:
         await db_manager.initialize_schema()
         await AuditRepository.record(
@@ -49,8 +49,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         )
         logger.info("Database schema initialized and verified.")
     except Exception as e:
-        logger.error(f"Fatal error during database initialization: {e}")
-        raise
+        logger.warning(
+            f"Database unavailable during startup (continuing in degraded mode): {e}"
+        )
 
     logger.info("TerraSentinel Backend Server successfully initialized and ready.")
     
@@ -84,12 +85,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Configure CORS
+# Configure CORS (credentials disabled with wildcard Vercel preview regex for safety)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -173,9 +175,13 @@ from app.api.routes_forecast import router as research_forecast_router
 app.include_router(research_score_router)
 app.include_router(research_forecast_router)
 
-# Real-data map layers: GSI / Bharat Atlas historic events + user-supplied monitoring posts
+# Real-data map layers: GSI / Bharat Atlas historic events + monitoring reference locations
 from app.api.routes_gis_events import router as gis_events_router
 app.include_router(gis_events_router)
+
+# Live terrain lookup (DEM + Open-Meteo elevation fallback) & batched NE India Open-Meteo weather
+from app.api.routes_terrain_weather import router as terrain_weather_router
+app.include_router(terrain_weather_router)
 
 # Legacy Compatibility & Audit Remediation Router (e.g. /api/ner-zones, /api/predict, /api/evacuation-route)
 app.include_router(legacy_router)
@@ -221,7 +227,9 @@ if frontend_dir.exists():
                     "endpoints": _registered_api_endpoints(),
                 }
             )
-        index_file = frontend_dir / "research-status.html"
+        index_file = frontend_dir / "index.html"
+        if not index_file.exists():
+            index_file = frontend_dir / "research-status.html"
         if index_file.exists():
             return FileResponse(index_file)
         return {"status": "ONLINE", "service": settings.PROJECT_NAME}
@@ -238,17 +246,26 @@ if frontend_dir.exists():
     async def serve_app_js():
         return FileResponse(frontend_dir / "app.js", media_type="application/javascript")
 
+    @app.get("/manifest.json")
+    async def serve_manifest():
+        target = frontend_dir / "manifest.json"
+        if target.exists():
+            return FileResponse(target, media_type="application/manifest+json")
+        raise HTTPException(status_code=404, detail="manifest.json not found")
+
+    @app.get("/sw.js")
+    async def serve_sw():
+        target = frontend_dir / "sw.js"
+        if target.exists():
+            return FileResponse(target, media_type="application/javascript")
+        raise HTTPException(status_code=404, detail="sw.js not found")
+
     @app.get("/{page_name}.html")
     async def serve_html_page(page_name: str):
-        if page_name == "research-status":
-            return FileResponse(frontend_dir / "research-status.html", media_type="text/html")
-        raise HTTPException(
-            status_code=410,
-            detail=(
-                "Retired simulated dashboard: this page contained hardcoded operational "
-                "states. It will be restored only after a source-backed implementation exists."
-            ),
-        )
+        candidate = (frontend_dir / f"{page_name}.html").resolve()
+        if candidate.parent == frontend_dir.resolve() and candidate.is_file():
+            return FileResponse(candidate, media_type="text/html")
+        raise HTTPException(status_code=404, detail=f"Page '{page_name}.html' not found")
 
     @app.get("/screens/{img_name}")
     async def serve_screen_img(img_name: str):

@@ -14,7 +14,6 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
-from scipy import stats
 
 from .iverson import factor_of_safety, pressure_head
 
@@ -81,10 +80,43 @@ def validate_parameters(spec: dict, allow_synthetic: bool) -> tuple[list[str], l
 
 
 def _trunc_normal(rng, mean, std, lo, hi, n):
-    if std <= 0:
+    """Pure-NumPy truncated normal sampler (avoids scipy dependency).
+
+    Uses batched rejection sampling for standard ranges and exponential-proposal
+    Robert (1995) sampling when bounds lie far in a tail.
+    """
+    if std <= 0 or lo == hi:
         return np.full(n, float(mean))
     a, b = (lo - mean) / std, (hi - mean) / std
-    return stats.truncnorm.rvs(a, b, loc=mean, scale=std, size=n, random_state=rng)
+    # If bounds overlap the central mass well, vectorized rejection is fast and exact.
+    if a < 2.0 and b > -2.0:
+        out = np.empty(n, dtype=float)
+        filled = 0
+        max_batches = 200
+        for _ in range(max_batches):
+            need = n - filled
+            if need <= 0:
+                break
+            batch = rng.standard_normal(max(need * 4, 256))
+            keep = batch[(batch >= a) & (batch <= b)]
+            take = min(need, keep.size)
+            if take > 0:
+                out[filled : filled + take] = keep[:take]
+                filled += take
+        if filled == n:
+            return mean + std * out
+    # Tail fallback: Robert (1995) shifted-exponential rejection sampling on standard normal.
+    flip = b <= 0
+    la, lb = (-b, -a) if flip else (a, b)
+    alpha = 0.5 * (la + math.sqrt(la * la + 4.0))
+    samples = []
+    while len(samples) < n:
+        z = la + rng.exponential(1.0 / alpha)
+        if z <= lb:
+            rho = math.exp(-0.5 * (z - alpha) ** 2)
+            if rng.random() <= rho:
+                samples.append(-z if flip else z)
+    return mean + std * np.asarray(samples, dtype=float)
 
 
 def sample_parameters(spec: dict, n: int, seed: int) -> dict[str, np.ndarray]:

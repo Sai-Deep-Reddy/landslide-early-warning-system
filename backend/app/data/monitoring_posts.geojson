@@ -11,8 +11,8 @@
         "district": "East Sikkim",
         "latitude": 27.3389,
         "longitude": 88.6065,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -25,8 +25,8 @@
         "district": "North Sikkim",
         "latitude": 27.5054,
         "longitude": 88.5334,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -39,8 +39,8 @@
         "district": "Kalimpong",
         "latitude": 27.0667,
         "longitude": 88.4667,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -53,8 +53,8 @@
         "district": "Kamrup Metropolitan",
         "latitude": 26.1445,
         "longitude": 91.7362,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -67,8 +67,8 @@
         "district": "West Tripura",
         "latitude": 23.8315,
         "longitude": 91.2868,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -81,8 +81,8 @@
         "district": "Kohima",
         "latitude": 25.6751,
         "longitude": 94.1086,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -95,8 +95,8 @@
         "district": "Aizawl",
         "latitude": 23.7271,
         "longitude": 92.7176,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -109,8 +109,8 @@
         "district": "Papum Pare",
         "latitude": 27.0844,
         "longitude": 93.6053,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -123,8 +123,8 @@
         "district": "East Khasi Hills",
         "latitude": 25.5788,
         "longitude": 91.8933,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     },
     {
@@ -137,8 +137,8 @@
         "district": "Imphal West",
         "latitude": 24.817,
         "longitude": 93.9368,
-        "type": "HYDRO_METEOROLOGICAL_MONITORING_POST",
-        "status": "OPERATIONAL"
+        "type": "MONITORING_REFERENCE_LOCATION",
+        "status": "OPEN_METEO_LINKED"
       }
     }
   ]

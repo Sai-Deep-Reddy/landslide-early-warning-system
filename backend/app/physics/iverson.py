@@ -24,7 +24,14 @@ import math
 from typing import Sequence
 
 import numpy as np
-from scipy import special
+
+
+def _erfc(x):
+    """Pure-stdlib/NumPy complementary error function (avoids scipy dependency)."""
+    arr = np.asarray(x, dtype=float)
+    vec = np.vectorize(math.erfc, otypes=[float])
+    out = vec(arr)
+    return float(out.item()) if arr.ndim == 0 else out
 
 GAMMA_W_N_M3 = 9806.65
 
@@ -36,7 +43,7 @@ def response_function(t_star):
     m = t > 1e-12
     if np.any(m):
         tv = t[m]
-        out[m] = np.sqrt(tv / math.pi) * np.exp(-1.0 / tv) - special.erfc(1.0 / np.sqrt(tv))
+        out[m] = np.sqrt(tv / math.pi) * np.exp(-1.0 / tv) - _erfc(1.0 / np.sqrt(tv))
     return float(out) if out.ndim == 0 else out
 
 

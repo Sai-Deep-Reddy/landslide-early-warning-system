@@ -1,10 +1,16 @@
 import asyncio
-import asyncpg
+import csv
 import os
 from pathlib import Path
-import json
 
-DATABASE_URL = "postgresql://postgres.vazphktmqnlkmkovgcfv:RQe5vUQSYaso9V8L@aws-0-ap-south-1.pooler.supabase.com:6543/postgres"
+import asyncpg
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL environment variable must be set before running init_postgres.py "
+        "(e.g. postgresql://user:password@host:6543/postgres)."
+    )
 
 SCHEMA_SQL = """
 CREATE EXTENSION IF NOT EXISTS postgis;
@@ -301,43 +307,61 @@ async def main():
         """, r["id"], r["name"], r["cohort"], r["cohort_label"], r["state_or_country"], r["districts_count"], r["capital"], r["center_latitude"], r["center_longitude"], r["is_operational_target"], r["notes"], r["center_longitude"], r["center_latitude"])
     
     print("Loading landslides...")
-    CANONICAL_PATH = Path("C:/Users/saide/.gemini/antigravity/scratch/git_repo/backend/app/data/landslides/processed/canonical_events.json")
-    if CANONICAL_PATH.exists():
-        with open(CANONICAL_PATH, 'r', encoding='utf-8') as f:
-            events = json.load(f)
-            print(f"Loaded {len(events)} events. Inserting...")
+    canonical_path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "landslides"
+        / "processed"
+        / "canonical_events.csv"
+    )
+    if canonical_path.exists():
+        with open(canonical_path, "r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            events = list(reader)
+            print(f"Loaded {len(events)} events from {canonical_path.name}. Inserting...")
             count = 0
             for e in events:
                 try:
-                    await conn.execute("""
-                        INSERT INTO landslides (event_id, source_dataset, source_record_id, latitude, longitude, event_date, date_precision, spatial_uncertainty_meters, state, district, geographic_cohort, is_training_eligible, is_probable_duplicate, processing_category, training_eligibility, geom)
+                    lat = float(e.get("latitude") or 0.0)
+                    lon = float(e.get("longitude") or 0.0)
+                    is_elig = str(e.get("training_eligibility", "")).strip().lower() == "true"
+                    acc_raw = e.get("location_accuracy_m")
+                    acc_m = float(acc_raw) if acc_raw not in (None, "") else 0.0
+                    await conn.execute(
+                        """
+                        INSERT INTO landslides (
+                            event_id, source_dataset, source_record_id, latitude, longitude,
+                            event_date, date_precision, spatial_uncertainty_meters, state, district,
+                            geographic_cohort, is_training_eligible, is_probable_duplicate,
+                            processing_category, training_eligibility, geom
+                        )
                         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, ST_SetSRID(ST_MakePoint($16, $17), 4326))
                         ON CONFLICT (event_id) DO NOTHING
-                    """, 
-                    e.get("canonical_event_id", ""),
-                    e.get("source_id", ""),
-                    str(e.get("source_record_id", "")),
-                    float(e.get("latitude", 0.0)),
-                    float(e.get("longitude", 0.0)),
-                    e.get("event_date_start"),
-                    e.get("event_date_precision", "unknown"),
-                    float(e.get("location_accuracy_m") or 0.0),
-                    e.get("administrative_state") or "Unknown",
-                    e.get("district"),
-                    e.get("geographic_cohort", "COHORT_A_PRIMARY_NER"),
-                    bool(e.get("training_eligibility", False)),
-                    (e.get("deduplication_status") == "probable_duplicate"),
-                    e.get("processing_category", "unclassified"),
-                    bool(e.get("training_eligibility", False)),
-                    float(e.get("longitude", 0.0)),
-                    float(e.get("latitude", 0.0))
+                        """,
+                        e.get("canonical_event_id", ""),
+                        e.get("source_id", ""),
+                        str(e.get("source_record_id", "")),
+                        lat,
+                        lon,
+                        e.get("event_date_start") or None,
+                        e.get("event_date_precision") or "unknown",
+                        acc_m,
+                        e.get("administrative_state") or "Unknown",
+                        e.get("district") or None,
+                        e.get("geographic_cohort") or "Cohort_A_Primary_NER",
+                        is_elig,
+                        (e.get("deduplication_status") == "probable_duplicate"),
+                        e.get("processing_category") or "unclassified",
+                        is_elig,
+                        lon,
+                        lat,
                     )
                     count += 1
                 except Exception as ex:
                     print(f"Error inserting event {e.get('canonical_event_id')}: {ex}")
             print(f"Inserted {count} landslide events.")
     else:
-        print("canonical_events.json not found!")
+        print(f"{canonical_path} not found!")
 
     await conn.close()
     print("Done!")

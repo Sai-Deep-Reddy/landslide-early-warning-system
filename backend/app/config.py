@@ -56,16 +56,14 @@ class Settings(BaseModel):
         origin.strip()
         for origin in os.getenv(
             "CORS_ORIGINS",
-            "http://127.0.0.1:8000,http://localhost:8000,http://127.0.0.1:3000,http://localhost:3000,http://127.0.0.1:5500,http://localhost:5173",
+            "http://127.0.0.1:8000,http://localhost:8000,http://127.0.0.1:3000,http://localhost:3000,http://127.0.0.1:5500,http://localhost:5173,https://landslide-early-warning-system-sand.vercel.app",
         ).split(",")
         if origin.strip()
     ]
+    CORS_ORIGIN_REGEX: str = os.getenv("CORS_ORIGIN_REGEX", r"^https://[a-zA-Z0-9-]+\.vercel\.app$")
 
-    # Database
-    DATABASE_URL: str = os.getenv(
-        "DATABASE_URL",
-        "postgresql://postgres:postgres@localhost:5432/terrasentinel"
-    )
+    # Database (read from env; empty string disables pool gracefully on unconfigured serverless)
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "")
 
     # Scientific & Operational Governance (LOCKED)
     # The operational warning eligibility MUST remain False until M6 validation
@@ -79,7 +77,7 @@ class Settings(BaseModel):
     # Data Provider Flags
     ENABLE_LIVE_TELEMETRY: bool = os.getenv("ENABLE_LIVE_TELEMETRY", "false").lower() in ("true", "1", "yes")
     IMD_GRIDDED_SOURCE_PATH: Path = BASE_DIR / "ml_pipeline" / "features.csv"
-    STATIC_DIR: Path = BASE_DIR / "frontend"
+    STATIC_DIR: Path = BASE_DIR / "public"
 
 
 settings = Settings()

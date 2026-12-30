@@ -1,175 +1,233 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>    <link rel="manifest" href="/manifest.json">
-</head><body class="bg-surface font-body-sm text-body-sm text-on-surface antialiased"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        "colors": {
-          "secondary": "#006a61",
-          "on-tertiary-fixed": "#001e2c",
-          "on-secondary": "#ffffff",
-          "secondary-container": "#86f2e4",
-          "on-tertiary-container": "#0094c8",
-          "on-primary-container": "#7a8ca6",
-          "tertiary-fixed": "#c4e7ff",
-          "surface-container-low": "#f1f4f7",
-          "on-tertiary-fixed-variant": "#004c69",
-          "on-tertiary": "#ffffff",
-          "tertiary-fixed-dim": "#7bd0ff",
-          "on-background": "#181c1e",
-          "on-secondary-fixed": "#00201d",
-          "primary-fixed": "#d3e4ff",
-          "surface-container-lowest": "#ffffff",
-          "primary-fixed-dim": "#b5c8e4",
-          "on-secondary-fixed-variant": "#005049",
-          "on-surface": "#181c1e",
-          "error": "#ba1a1a",
-          "background": "#f7fafd",
-          "surface-bright": "#f7fafd",
-          "tertiary": "#000f18",
-          "on-error-container": "#93000a",
-          "secondary-fixed-dim": "#6bd8cb",
-          "surface-container-highest": "#e0e3e6",
-          "primary": "#000e20",
-          "outline": "#74777d",
-          "on-primary-fixed": "#081c32",
-          "outline-variant": "#c4c6cd",
-          "error-container": "#ffdad6",
-          "surface-variant": "#e0e3e6",
-          "inverse-primary": "#b5c8e4",
-          "tertiary-container": "#002637",
-          "surface": "#f7fafd",
-          "on-secondary-container": "#006f66",
-          "on-error": "#ffffff",
-          "surface-container-high": "#e5e8eb",
-          "on-primary-fixed-variant": "#364860",
-          "surface-tint": "#4e6078",
-          "surface-dim": "#d7dadd",
-          "inverse-surface": "#2d3133",
-          "inverse-on-surface": "#eef1f4",
-          "on-primary": "#ffffff",
-          "surface-container": "#ebeef1",
-          "secondary-fixed": "#89f5e7",
-          "primary-container": "#11243a",
-          "on-surface-variant": "#44474d"
-        },
-        "borderRadius": {
-          "DEFAULT": "0.125rem",
-          "lg": "0.25rem",
-          "xl": "0.5rem",
-          "full": "0.75rem"
-        },
-        "spacing": {
-          "space-sm": "0.5rem",
-          "gutter-dense": "0.5rem",
-          "space-xl": "1.5rem",
-          "margin": "1.5rem",
-          "space-md": "0.75rem",
-          "space-xs": "0.25rem",
-          "margin-mobile": "1rem",
-          "space-lg": "1rem",
-          "gutter": "1rem"
-        },
-        "fontFamily": {
-          "label-telemetry-micro": [
-            "JetBrains Mono"
-          ],
-          "label-code": [
-            "JetBrains Mono"
-          ],
-          "headline-sm": [
-            "Inter"
-          ],
-          "headline-xl": [
-            "Inter"
-          ],
-          "headline-xl-mobile": [
-            "Inter"
-          ],
-          "headline-lg": [
-            "Inter"
-          ],
-          "title-md": [
-            "Inter"
-          ],
-          "body-lg": [
-            "Inter"
-          ],
-          "body-sm": [
-            "Inter"
-          ]
-        },
-        "fontSize": {
-          "label-telemetry-micro": [
-            "10px",
-            {
-              "lineHeight": "12px",
-              "fontWeight": "600"
-            }
-          ],
-          "label-code": [
-            "12px",
-            {
-              "lineHeight": "16px",
-              "fontWeight": "500"
-            }
-          ],
-          "headline-sm": [
-            "18px",
-            {
-              "lineHeight": "24px",
-              "fontWeight": "600"
-            }
-          ],
-          "headline-xl": [
-            "36px",
-            {
-              "lineHeight": "44px",
-              "fontWeight": "700"
-            }
-          ],
-          "headline-xl-mobile": [
-            "28px",
-            {
-              "lineHeight": "36px",
-              "fontWeight": "700"
-            }
-          ],
-          "headline-lg": [
-            "24px",
-            {
-              "lineHeight": "32px",
-              "fontWeight": "600"
-            }
-          ],
-          "title-md": [
-            "15px",
-            {
-              "lineHeight": "20px",
-              "fontWeight": "600"
-            }
-          ],
-          "body-lg": [
-            "14px",
-            {
-              "lineHeight": "20px",
-              "fontWeight": "400"
-            }
-          ],
-          "body-sm": [
-            "12px",
-            {
-              "lineHeight": "16px",
-              "fontWeight": "400"
-            }
-          ]
-        }
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>TerraSentinel | Early Warnings &amp; CAP Alerts</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/assets/emblem.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "secondary": "#006a61",
+        "on-tertiary-fixed": "#001e2c",
+        "on-secondary": "#ffffff",
+        "secondary-container": "#86f2e4",
+        "on-tertiary-container": "#0094c8",
+        "on-primary-container": "#7a8ca6",
+        "tertiary-fixed": "#c4e7ff",
+        "surface-container-low": "#f1f4f7",
+        "on-tertiary-fixed-variant": "#004c69",
+        "on-tertiary": "#ffffff",
+        "tertiary-fixed-dim": "#7bd0ff",
+        "on-background": "#181c1e",
+        "on-secondary-fixed": "#00201d",
+        "primary-fixed": "#d3e4ff",
+        "surface-container-lowest": "#ffffff",
+        "primary-fixed-dim": "#b5c8e4",
+        "on-secondary-fixed-variant": "#005049",
+        "on-surface": "#181c1e",
+        "error": "#ba1a1a",
+        "warning-container": "#fef3c7",
+        "on-warning-container": "#92400e",
+        "background": "#f7fafd",
+        "surface-bright": "#f7fafd",
+        "tertiary": "#000f18",
+        "on-error-container": "#93000a",
+        "secondary-fixed-dim": "#6bd8cb",
+        "surface-container-highest": "#e0e3e6",
+        "primary": "#000e20",
+        "outline": "#74777d",
+        "on-primary-fixed": "#081c32",
+        "outline-variant": "#c4c6cd",
+        "error-container": "#ffdad6",
+        "surface-variant": "#e0e3e6",
+        "inverse-primary": "#b5c8e4",
+        "tertiary-container": "#002637",
+        "surface": "#f7fafd",
+        "on-secondary-container": "#006f66",
+        "on-error": "#ffffff",
+        "surface-container-high": "#e5e8eb",
+        "on-primary-fixed-variant": "#364860",
+        "surface-tint": "#4e6078",
+        "surface-dim": "#d7dadd",
+        "inverse-surface": "#2d3133",
+        "inverse-on-surface": "#eef1f4",
+        "on-primary": "#ffffff",
+        "surface-container": "#ebeef1",
+        "secondary-fixed": "#89f5e7",
+        "primary-container": "#11243a",
+        "on-surface-variant": "#44474d"
+      },
+      borderRadius: {
+        DEFAULT: "0.125rem",
+        lg: "0.25rem",
+        xl: "0.5rem",
+        full: "0.75rem"
+      },
+      spacing: {
+        "space-sm": "0.5rem",
+        "gutter-dense": "0.5rem",
+        "space-xl": "1.5rem",
+        margin: "1.5rem",
+        "space-md": "0.75rem",
+        "space-xs": "0.25rem",
+        "margin-mobile": "1rem",
+        "space-lg": "1rem",
+        gutter: "1rem"
+      },
+      fontFamily: {
+        "label-telemetry-micro": ["JetBrains Mono", "monospace"],
+        "label-code": ["JetBrains Mono", "monospace"],
+        "headline-sm": ["Inter", "sans-serif"],
+        "headline-xl": ["Inter", "sans-serif"],
+        "headline-xl-mobile": ["Inter", "sans-serif"],
+        "headline-lg": ["Inter", "sans-serif"],
+        "title-md": ["Inter", "sans-serif"],
+        "body-lg": ["Inter", "sans-serif"],
+        "body-sm": ["Inter", "sans-serif"]
+      },
+      fontSize: {
+        "label-telemetry-micro": ["10px", { lineHeight: "12px", fontWeight: "600" }],
+        "label-code": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+        "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+        "headline-xl": ["36px", { lineHeight: "44px", fontWeight: "700" }],
+        "headline-xl-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+        "headline-lg": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+        "title-md": ["15px", { lineHeight: "20px", fontWeight: "600" }],
+        "body-lg": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }]
       }
     }
-  }</script><div class="fixed top-0 left-0 right-0 z-50 flex flex-col"><aside class="h-6 bg-tertiary text-on-tertiary px-margin flex items-center justify-between font-label-telemetry-micro text-label-telemetry-micro uppercase tracking-wider"><div class="flex items-center gap-space-md truncate"><span class="flex items-center gap-space-xs text-tertiary-fixed"><span class="material-symbols-outlined text-[13px]">policy</span>Ministry of Development of North Eastern Region (MDoNER) | SIH26001 · Landslide Early Warning System</span><span class="text-outline">|</span><span class="text-surface-container-high">PHYSICS ENGINE: RESEARCH ONLY</span><span class="text-outline">|</span><span class="text-surface-container-high">ML MODEL: NOT TRAINED</span><span class="text-outline">|</span><span class="text-error-container">OPERATIONAL WARNING: FALSE (DEMO MODE)</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-tertiary-container px-space-xs py-[2px] rounded text-secondary-fixed border border-secondary/30"><span class="h-1.5 w-1.5 rounded-full bg-secondary-fixed animate-pulse"></span><span>SYNC: ALL CACHED (ONLINE)</span></div></div></aside><header class="h-14 bg-surface-container-lowest border-b border-outline-variant/60 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md min-w-[280px]"><img alt="TerraSentinel Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAHs94Kq6YufMNqhJkjjqbFKCp6nWywCYXE6EuF7jncymKzmOVHO4n9mcAtwT4Gr-p8DqOKrprnbhtBaqd108IKigawG27jqEbbRsf_3ct6l6y5r4FpxrF-gRaSdb5gx-6lULJiSPJxCE_ny_isRzDT6hvbOIyppHPTnAp4oaRHqmU2_7t7OVuTXmqQrltHJDnRP5rZ9DoHJoh7S2J7HlkFCd6PT3WorJBe9T0APriC"/><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">TerraSentinel</span><span class="bg-primary-container text-on-primary-fixed font-label-telemetry-micro text-label-telemetry-micro px-space-xs py-[1px] rounded border border-outline-variant/30">NE COMMAND</span></div><span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase tracking-wider">Northeast Geospatial Center</span></div></div><div class="flex-1 max-w-3xl flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">public</span><span class="font-body-sm text-body-sm font-semibold text-on-surface">NE India (8 States)</span></div><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">map</span><span class="font-body-sm text-body-sm text-on-surface truncate max-w-[140px]">All 8 States (Arunachal, Assam...)</span><span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">layers</span><span class="font-body-sm text-body-sm text-on-surface">Districts: Multi-Select</span><span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div><div class="flex-1 flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">search</span><input class="w-full bg-transparent border-0 p-0 font-body-sm text-body-sm text-on-surface focus:outline-none placeholder:text-outline" placeholder="Search lat, long, corridor (NH-29, NH-10), village, or sensor node..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container border border-secondary/40 px-space-sm py-space-xs rounded"><span class="material-symbols-outlined text-[16px] text-secondary">sensors</span><span class="font-label-telemetry-micro text-label-telemetry-micro text-secondary font-semibold">STREAMS: 6/8 CONNECTED</span></div><div class="flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/70 px-space-sm py-space-xs rounded text-on-surface-variant cursor-pointer hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">translate</span><span class="font-label-code text-label-code text-on-surface">ENG</span><span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div><button class="relative p-space-xs rounded border border-outline-variant/70 hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-0 right-0 bg-error text-on-error font-label-telemetry-micro text-label-telemetry-micro px-1 py-[1px] rounded-full">3</span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col text-right"></div><div class="relative"></div></div></div></header></div><aside class="fixed left-0 top-20 bottom-0 w-72 bg-primary-container text-on-primary-container z-40 flex flex-col justify-between border-r border-outline-variant/30 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex-1 flex flex-col overflow-y-auto px-space-sm py-space-md"><div class="px-space-sm mb-space-sm font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-primary-container tracking-wider flex items-center justify-between border-b border-outline-variant/20 pb-space-xs"><span>Telemetry &amp; Missions</span><span class="material-symbols-outlined text-[14px]">satellite_alt</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-lowest text-primary font-semibold border-secondary shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="overview" href="#"><span class="font-body-sm text-body-sm">Overview Dashboard</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="live-gis-map" href="#"><span class="font-body-sm text-body-sm">Live GIS Risk Map</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="environmental-monitoring" href="#"><span class="font-body-sm text-body-sm">Environmental Sensors</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="road-infrastructure" href="#"><span class="font-body-sm text-body-sm">Corridors &amp; Highways</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="risk-forecast" href="#"><span class="font-body-sm text-body-sm">Weather-Linked Forecast</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="alerts-notifications" href="#"><span class="font-body-sm text-body-sm">Early Warnings</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="field-reports" href="#"><span class="font-body-sm text-body-sm">Field Incident Reports</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="emergency-prioritisation" href="#"><span class="font-body-sm text-body-sm">Emergency Prioritisation</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="satellite-terrain" href="#"><span class="font-body-sm text-body-sm">Satellite &amp; DEM</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded border border-outline-variant/20 bg-tertiary-container/30 text-on-primary-container hover:bg-tertiary-container hover:border-outline-variant/60 hover:text-on-tertiary transition-colors" data-path="system-status" href="#"><span class="font-body-sm text-body-sm">Data Streams &amp; Health</span></a></nav></div><div class="p-space-sm bg-tertiary-container/60 border-t border-outline-variant/20 flex flex-col gap-space-sm"><div class="bg-primary-container p-space-sm rounded border border-outline-variant/30"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-primary-container">Active Operational View</span><span class="material-symbols-outlined text-[14px] text-secondary">toggle_on</span></div><div class="flex items-center justify-between text-on-primary font-body-sm text-body-sm font-semibold"><span>Command Centre</span><span class="material-symbols-outlined text-[16px]">unfold_more</span></div></div><div class="flex items-center gap-space-xs font-label-telemetry-micro text-label-telemetry-micro text-on-primary-container px-space-xs"><span class="h-1.5 w-1.5 rounded-full bg-secondary-fixed"></span><span>Queue: 0 pending | Sync 4m ago</span></div><button class="flex items-center justify-between w-full px-space-sm py-space-xs rounded bg-tertiary-container border border-outline-variant/40 text-on-tertiary font-label-code text-label-code hover:bg-primary hover:border-secondary transition-colors"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">dock_to_left</span>Dock Console</span><span class="material-symbols-outlined text-[14px]">chevron_left</span></button></div></aside><div class="pl-72"><main class="relative pt-20 w-full min-h-screen bg-surface px-margin pb-margin"><div class="flex flex-col w-full gap-space-md">
+  }
+};</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/api.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body class="bg-surface font-body-sm text-body-sm text-on-surface antialiased">
+  <div class="fixed top-0 left-0 right-0 z-50 flex flex-col">
+    <aside id="system-status-banner" class="h-6 bg-tertiary text-on-tertiary px-margin flex items-center justify-between gap-space-md font-label-telemetry-micro text-label-telemetry-micro uppercase tracking-wider">
+      <div class="flex items-center gap-space-md truncate">
+        <span class="flex items-center gap-space-xs text-tertiary-fixed">
+          <span class="material-symbols-outlined text-[13px]">policy</span>
+          Ministry of Development of North Eastern Region (MDoNER) | SIH26001 · Landslide Early Warning System
+        </span>
+      </div>
+      <div class="flex items-center gap-space-sm shrink-0">
+        <div class="flex items-center gap-space-xs bg-tertiary-container px-space-xs py-[2px] rounded text-secondary-fixed">
+          <span class="live-indicator h-1.5 w-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+          <span id="connection-label">CONNECTING TO LIVE TELEMETRY...</span>
+        </div>
+      </div>
+    </aside>
+    <header class="h-14 bg-surface-container-lowest border-b border-outline-variant/50 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-margin flex items-center justify-between gap-space-md">
+      <a href="/index.html" class="flex items-center gap-space-sm min-w-[230px] shrink-0">
+        <img alt="TerraSentinel Emblem" class="h-8 w-8 object-contain" src="/assets/emblem.svg">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-space-xs">
+            <span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">TerraSentinel</span>
+            <span class="bg-primary-container text-secondary-fixed font-label-telemetry-micro text-label-telemetry-micro px-space-xs py-[1px] rounded">NE COMMAND</span>
+          </div>
+          <span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase tracking-wider">Northeast Geospatial Center</span>
+        </div>
+      </a>
+      <div class="flex-1 max-w-3xl flex items-center gap-space-xs min-w-0">
+        <select id="global-state-select" aria-label="Filter by state" class="bg-surface-container-low border border-outline-variant/60 px-space-xs py-1 rounded font-body-sm text-body-sm text-on-surface focus:outline-none max-w-[165px]">
+          <option value="">All 8 NE States</option>
+        </select>
+        <select id="global-district-select" aria-label="Filter by district or landmark" class="hidden md:block bg-surface-container-low border border-outline-variant/60 px-space-xs py-1 rounded font-body-sm text-body-sm text-on-surface focus:outline-none max-w-[165px]">
+          <option value="">All Districts / Nodes</option>
+        </select>
+        <div class="flex-1 flex items-center gap-space-xs bg-surface-container-low border border-outline-variant/60 px-space-sm py-1 rounded text-on-surface-variant min-w-[140px]">
+          <span class="material-symbols-outlined text-[16px]">search</span>
+          <input id="global-search-input" class="w-full bg-transparent border-0 p-0 font-body-sm text-body-sm text-on-surface focus:outline-none placeholder:text-outline" placeholder="Search lat, lon, corridor (NH-10, NH-29), city, or node..." type="text">
+        </div>
+      </div>
+      <div class="flex items-center gap-space-sm shrink-0 relative">
+        <div class="hidden xl:flex items-center gap-space-xs bg-surface-container border border-secondary/30 px-space-sm py-1 rounded">
+          <span class="material-symbols-outlined text-[15px] text-secondary">sensors</span>
+          <span id="streams-counter" class="font-label-telemetry-micro text-label-telemetry-micro text-secondary font-semibold">STREAMS: CHECKING...</span>
+        </div>
+        <select id="lang-select" aria-label="Interface language" class="bg-surface-container-low border border-outline-variant/60 px-space-xs py-1 rounded font-label-code text-label-code text-on-surface focus:outline-none cursor-pointer">
+          <option value="ENG">ENG</option>
+          <option value="HIN">HIN</option>
+          <option value="ASM">ASM</option>
+          <option value="BEN">BEN</option>
+        </select>
+        <div class="relative">
+          <button id="btn-notifications" type="button" aria-label="Toggle live alerts popover" class="relative p-space-xs rounded border border-outline-variant/60 hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span id="notifications-badge" class="absolute -top-1 -right-1 bg-error text-on-error font-label-telemetry-micro text-label-telemetry-micro px-1 py-[1px] rounded-full">0</span>
+          </button>
+          <div id="notifications-popover" class="hidden absolute right-0 top-11 w-80 max-h-96 overflow-y-auto bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl p-3 z-50">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant/40">
+              <strong class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-primary">Live Telemetry &amp; Threshold Alerts</strong>
+              <a href="/alerts-notifications.html" class="text-[11px] text-secondary font-semibold hover:underline">View all</a>
+            </div>
+            <p class="text-xs text-on-surface-variant">Checking live Open-Meteo and backend status...</p>
+          </div>
+        </div>
+        <div class="hidden lg:flex items-center gap-space-xs pl-space-xs border-l border-outline-variant/40">
+          <div class="flex flex-col text-right leading-tight">
+            <span class="font-body-sm text-body-sm font-semibold text-primary">Dr. R. Sharma</span>
+            <span class="font-label-telemetry-micro text-[9px] text-on-surface-variant uppercase">ASDMA / MDoNER</span>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-primary-container text-secondary-fixed font-label-code text-[11px] font-bold flex items-center justify-center">RS</div>
+        </div>
+      </div>
+    </header>
+  </div>
+  <aside id="sidebar-nav" class="fixed left-0 top-20 bottom-0 w-72 bg-primary-container text-on-primary-container z-40 flex flex-col justify-between border-r border-outline-variant/20 shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-all">
+    <div class="flex-1 flex flex-col overflow-y-auto px-space-sm py-space-md">
+      <div class="ts-dock-hide px-space-sm mb-space-sm font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-primary-container tracking-wider flex items-center justify-between">
+        <span>Telemetry &amp; Missions</span>
+        <span class="material-symbols-outlined text-[14px]">satellite_alt</span>
+      </div>
+      <nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-lowest text-primary font-semibold shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="overview" href="/index.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-sm text-body-sm">Overview Dashboard</span></div></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="live-gis-map" href="/live-gis-map.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">travel_explore</span><span class="font-body-sm text-body-sm">Live GIS Risk Map</span></div><span class="ts-dock-hide bg-secondary text-on-secondary rounded font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5">ACTIVE</span></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="environmental-monitoring" href="/environmental-monitoring.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">thermostat</span><span class="font-body-sm text-body-sm">Environmental Sensors</span></div></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="road-infrastructure" href="/road-infrastructure.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">add_road</span><span class="font-body-sm text-body-sm">Corridors &amp; Highways</span></div></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="risk-forecast" href="/risk-forecast.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">cloud_sync</span><span class="font-body-sm text-body-sm">Weather-Linked Forecast</span></div></a>
+          <a aria-current="page" class="flex items-center justify-between px-space-sm py-space-sm rounded transition-colors bg-surface-container-lowest text-primary font-semibold shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-path="alerts-notifications" href="/alerts-notifications.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">warning</span><span class="font-body-sm text-body-sm">Early Warnings</span></div><span class="ts-dock-hide bg-error text-on-error rounded-full font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5">LIVE</span></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="field-reports" href="/field-reports.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">fact_check</span><span class="font-body-sm text-body-sm">Field Incident Reports</span></div></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="emergency-prioritisation" href="/emergency-prioritisation.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">e911_emergency</span><span class="font-body-sm text-body-sm">Emergency Prioritisation</span></div><span class="ts-dock-hide bg-error text-on-error rounded font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5">P1</span></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="satellite-terrain" href="/satellite-terrain.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">landscape</span><span class="font-body-sm text-body-sm">Satellite &amp; DEM</span></div></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="system-status" href="/system-status.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">dns</span><span class="font-body-sm text-body-sm">Data Streams &amp; Health</span></div></a>
+          <a class="flex items-center justify-between px-space-sm py-space-sm rounded text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="research-status" href="/research-status.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">science</span><span class="font-body-sm text-body-sm">Research Workspace</span></div></a>
+      </nav>
+    </div>
+    <div class="p-space-sm bg-tertiary-container/60 flex flex-col gap-space-sm">
+      <div class="ts-dock-hide bg-primary-container p-space-sm rounded">
+        <div class="flex items-center justify-between mb-space-xs">
+          <span class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-primary-container">Operational View</span>
+          <span class="material-symbols-outlined text-[14px] text-secondary-fixed">toggle_on</span>
+        </div>
+        <div class="flex items-center justify-between text-on-primary font-body-sm text-body-sm font-semibold">
+          <span>Command Centre</span>
+          <a href="/system-status.html" class="text-[10px] text-secondary-fixed hover:underline">HEALTH</a>
+        </div>
+      </div>
+      <button id="btn-dock-console" type="button" class="flex items-center justify-between w-full px-space-sm py-space-xs rounded bg-tertiary-container text-on-tertiary font-label-code text-label-code hover:bg-primary transition-colors">
+        <span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">dock_to_left</span><span class="ts-dock-hide">Dock Console</span></span>
+        <span class="material-symbols-outlined text-[14px]">chevron_left</span>
+      </button>
+    </div>
+  </aside>
+  <div class="pl-72">
+    <main class="relative pt-20 w-full min-h-screen bg-surface px-margin pb-margin">
+<div class="flex flex-col w-full gap-space-md">
 <!-- Operational Warning Verification Banner -->
 <div class="w-full bg-error-container text-on-error-container rounded-lg p-space-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm shadow-sm border border-error/30">
 <div class="flex items-center gap-space-sm min-w-0">
@@ -199,7 +257,7 @@
 </div>
 <div class="flex items-center gap-1 bg-error text-on-error px-space-xs py-1 rounded font-bold">
 <span class="h-2 w-2 rounded-full bg-on-error animate-ping"></span>
-<span>LIVE AUTHORIZED: RESTRICTED</span>
+<span>DM SIGN-OFF REQUIRED</span>
 </div>
 </div>
 </div>
@@ -224,9 +282,9 @@
 <span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
 <span>NDMA CAP ID: <strong>CAP-IN-NE-9041</strong></span>
 </div>
-<button class="flex items-center gap-space-xs bg-primary text-on-primary px-space-sm py-1.5 rounded hover:bg-primary-container transition-colors">
-<span class="material-symbols-outlined text-[16px]">sync</span>
-<span>Refresh Gateways</span>
+<button type="button" data-export="csv" class="flex items-center gap-space-xs bg-primary text-on-primary px-space-sm py-1.5 rounded hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Alerts CSV</span>
 </button>
 </div>
 </div>
@@ -239,7 +297,7 @@
 <span class="bg-error text-on-error font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5 rounded font-bold">RED TIER-1</span>
 </div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl font-bold text-error leading-none">3</span>
+<span id="kpi-critical" class="font-headline-xl text-headline-xl font-bold text-error leading-none">—</span>
 <span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase">Corridors Closed</span>
 </div>
 <span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs truncate">NH-10, NH-29 &amp; Dzongu Rd</span>
@@ -252,7 +310,7 @@
 <span class="bg-on-tertiary-container text-on-tertiary font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5 rounded font-bold">ORANGE TIER-2</span>
 </div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl font-bold text-on-tertiary-container leading-none">5</span>
+<span id="kpi-high" class="font-headline-xl text-headline-xl font-bold text-on-tertiary-container leading-none">—</span>
 <span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase">Watch Bulletins</span>
 </div>
 <span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs truncate">Pore pressure escalation</span>
@@ -265,7 +323,7 @@
 <span class="bg-surface-container-highest text-on-surface font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5 rounded font-bold">YELLOW TIER-3</span>
 </div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl font-bold text-on-surface leading-none">12</span>
+<span id="kpi-moderate" class="font-headline-xl text-headline-xl font-bold text-on-surface leading-none">—</span>
 <span class="font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant uppercase">Weather Alerts</span>
 </div>
 <span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs truncate">IMD Heavy Rain Alert link</span>
@@ -274,12 +332,12 @@
 <!-- Acknowledgment KPI -->
 <div class="bg-surface-container-lowest border border-outline-variant/60 p-space-sm rounded-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
 <div class="flex items-center justify-between mb-space-xs">
-<span class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-surface-variant font-semibold">District HQ Ack</span>
+<span class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-surface-variant font-semibold">Total Active Feed</span>
 <span class="bg-secondary-container text-on-secondary-container font-label-telemetry-micro text-label-telemetry-micro px-1.5 py-0.5 rounded font-bold">ACK RATE</span>
 </div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-xl text-headline-xl font-bold text-secondary leading-none">94.2%</span>
-<span class="font-label-telemetry-micro text-label-telemetry-micro text-secondary font-semibold uppercase">34 / 36 DMs</span>
+<span id="kpi-total" class="font-headline-xl text-headline-xl font-bold text-secondary leading-none">—</span>
+<span class="font-label-telemetry-micro text-label-telemetry-micro text-secondary font-semibold uppercase">Screening + DB</span>
 </div>
 <span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs truncate">Median ack time: 4m 12s</span>
 <div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary"></div>
@@ -315,26 +373,31 @@
 </div>
 <!-- Filter Pill Tabs -->
 <div class="flex flex-wrap items-center gap-1 pt-space-xs border-t border-outline-variant/30">
-<button class="bg-primary text-on-primary px-space-sm py-1 rounded font-label-code text-label-code font-semibold shadow-xs">
-            All Alerts (20)
-          </button>
-<button class="bg-surface-container text-error hover:bg-error-container hover:text-on-error-container px-space-sm py-1 rounded font-label-code text-label-code transition-colors">
-            Critical Tier-1 (3)
-          </button>
-<button class="bg-surface-container text-on-surface hover:bg-surface-container-high px-space-sm py-1 rounded font-label-code text-label-code transition-colors">
-            High Tier-2 (5)
-          </button>
-<button class="bg-surface-container text-on-surface hover:bg-surface-container-high px-space-sm py-1 rounded font-label-code text-label-code transition-colors">
-            Moderate Tier-3 (12)
-          </button>
-<button class="bg-surface-container text-secondary hover:bg-secondary-container hover:text-on-secondary-container px-space-sm py-1 rounded font-label-code text-label-code transition-colors">
-            Acknowledged (18)
-          </button>
-<button class="bg-surface-container text-on-surface-variant hover:bg-surface-container-high px-space-sm py-1 rounded font-label-code text-label-code transition-colors">
-            Resolved (9)
-          </button>
+  <button type="button" data-alert-filter="ALL" class="bg-primary text-on-primary font-bold px-space-sm py-1 rounded font-label-code text-label-code transition-colors">All Alerts</button>
+  <button type="button" data-alert-filter="CRITICAL" class="bg-surface-container text-error hover:bg-error-container hover:text-on-error-container px-space-sm py-1 rounded font-label-code text-label-code transition-colors">Critical</button>
+  <button type="button" data-alert-filter="HIGH" class="bg-surface-container text-on-surface hover:bg-surface-container-high px-space-sm py-1 rounded font-label-code text-label-code transition-colors">High</button>
+  <button type="button" data-alert-filter="MODERATE" class="bg-surface-container text-on-surface hover:bg-surface-container-high px-space-sm py-1 rounded font-label-code text-label-code transition-colors">Moderate</button>
+  <button type="button" data-alert-filter="ADVISORY" class="bg-surface-container text-secondary hover:bg-secondary-container hover:text-on-secondary-container px-space-sm py-1 rounded font-label-code text-label-code transition-colors">Advisory</button>
 </div>
 </div>
+
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-space-sm shadow-sm flex flex-col gap-space-xs">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-[18px] text-error">radar</span>
+      <h3 class="font-title-md text-title-md text-primary font-bold">Spatial Alert Screening Map</h3>
+    </div>
+    <div class="flex items-center gap-1">
+      <button type="button" data-basemap="osm" class="px-2 py-0.5 rounded bg-surface-container-low font-label-telemetry-micro text-[10px] border border-outline-variant/50">OSM</button>
+      <button type="button" data-basemap="satellite" class="px-2 py-0.5 rounded bg-surface-container-low font-label-telemetry-micro text-[10px] border border-outline-variant/50">SAT</button>
+      <button type="button" data-export="csv" class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-telemetry-micro text-[10px]">CSV</button>
+    </div>
+  </div>
+  <div id="alerts-leaflet-map" class="w-full h-[320px] z-0 rounded border border-outline-variant/40"></div>
+</div>
+<div id="alerts-feed-container" class="flex flex-col gap-space-xs"></div>
+
+<!-- Reference Corridor Scenarios -->
 <!-- Alert Card 1 (CRITICAL RED) -->
 <div class="bg-surface-container-lowest border-2 border-error rounded-lg shadow-md p-space-md flex flex-col gap-space-sm relative">
 <!-- Top status bar inside card -->
@@ -361,7 +424,7 @@
 <span class="material-symbols-outlined text-[16px] text-error">pin_drop</span>
 <span>NH-10 Teesta Gorge (Km 42 Likhuveer)</span>
 </div>
-<span class="font-label-code text-label-code text-on-surface-variant">Lat 27.1294° N, Long 88.4891° E · Sikkim-WB Border</span>
+<span class="font-label-code text-label-code text-on-surface-variant">Lat 27.081°N, 88.432°E · Sikkim-WB Border</span>
 </div>
 <div>
 <span class="font-label-telemetry-micro text-label-telemetry-micro uppercase text-on-surface-variant">Designated Target Agencies</span>
@@ -704,7 +767,8 @@
 </div>
 </div>
 </div>
-</div></main></div>
-<script src="/api.js" defer></script>
-<script src="/app.js" defer></script>
-</body></html>
+</div>
+    </main>
+  </div>
+</body>
+</html>

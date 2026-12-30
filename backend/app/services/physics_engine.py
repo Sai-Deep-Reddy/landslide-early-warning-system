@@ -58,7 +58,14 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Union
 
 import numpy as np
-from scipy import special
+
+
+def _erfc(x):
+    """Pure-stdlib/NumPy complementary error function (avoids scipy dependency)."""
+    arr = np.asarray(x, dtype=float)
+    vec = np.vectorize(math.erfc, otypes=[float])
+    out = vec(arr)
+    return float(out.item()) if arr.ndim == 0 else out
 
 # Physical constants (SI units)
 GRAVITY_M_S2 = 9.80665                 # Standard gravitational acceleration (m/s^2)
@@ -272,7 +279,7 @@ def evaluate_response_function(t_star: Union[float, np.ndarray]) -> Union[float,
         inv_t = 1.0 / val_t
 
         term1 = (sqrt_t / math.sqrt(math.pi)) * np.exp(-inv_t)
-        term2 = special.erfc(inv_sqrt_t)
+        term2 = _erfc(inv_sqrt_t)
         result[valid_mask] = term1 - term2
 
     if is_array:

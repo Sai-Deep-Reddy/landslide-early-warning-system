@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TerraSentinel | Research workspace</title>
+<title>TerraSentinel | Research &amp; Historical Inventory Workspace</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/assets/emblem.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:#f4f6f5;--surface:#fff;--ink:#172e2a;--muted:#526963;--line:#cbd8d3;--accent:#175f4b;--notice:#fff0d5;--notice-text:#664200;--error:#a12222;--soft:#eaf1ee;font:15px/1.5 system-ui,sans-serif}
@@ -12,8 +14,8 @@
 </style>
 </head>
 <body>
-<header><div class="brand"><h1>TerraSentinel</h1><div class="sub">Northeast India · Landslide research workspace · SIH26001</div></div><div class="header-actions"><a class="link-button" href="/docs">API documentation</a><button id="refresh">Refresh data</button></div></header>
-<div class="banner"><strong>Research only.</strong> Rainfall screening is not a landslide prediction or an official warning. Physics, ML/fusion and public warning dissemination remain disabled.</div>
+<header><div class="brand"><h1>TerraSentinel</h1><div class="sub">Northeast India · Landslide research workspace · SIH26001</div></div><div class="header-actions"><a class="link-button" href="/index.html">&larr; Command Centre</a><a class="link-button" href="/live-gis-map.html">Live GIS Map</a><a class="link-button" href="/system-status.html">System Status</a><a class="link-button" href="/docs">API Docs</a><button id="refresh">Refresh data</button></div></header>
+<div id="system-status-banner" class="banner" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span><strong>Active Telemetry &amp; Research Workspace.</strong> Powered by live Open-Meteo forecasts, PostGIS historical inventory (GSI Bhukosh / NASA COOLR), Iverson physics screening engine, and interactive Leaflet GIS tools. Automated public emergency dissemination still requires institutional DM/SDMA sign-off.</span><span style="font-size:12px;font-weight:600;white-space:nowrap;"><span class="live-indicator" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#175f4b;margin-right:6px;"></span><span id="connection-label">LIVE TELEMETRY &amp; INVENTORY</span></span></div>
 <nav role="tablist" aria-label="Workspace sections">
 <button role="tab" aria-selected="true" aria-controls="monitoring" id="tab-monitoring" data-tab="monitoring">Monitoring & map</button>
 <button role="tab" aria-selected="false" aria-controls="inventory" id="tab-inventory" data-tab="inventory" tabindex="-1">Historical inventory</button>
@@ -33,7 +35,7 @@
 <div id="inventory-list" aria-live="polite">Loading…</div><div class="pager"><button id="prev" disabled>Previous</button><span id="page-status" class="small"></span><button id="next" disabled>Next</button></div><details class="detail"><summary>Selected record details</summary><pre id="event-detail">Select a record to inspect its evidence.</pre></details></div>
 </section>
 <section id="thresholds" role="tabpanel" aria-labelledby="tab-thresholds" hidden>
-<div class="grid"><div class="panel"><h2>Published-equation registry</h2><p class="notice">Equations have different research statuses. Recorded citations require verification. The Caine global baseline is not a locally calibrated warning threshold.</p><div id="registry">Loading…</div></div><div class="panel"><h2>Equation calculator</h2><p class="sub">Mathematical research only: this calculator does not validate rainfall provenance, location applicability, episode separation or temporal resolution.</p><form id="threshold-form"><label>Equation<select id="equation" required><option value="">Loading registry…</option></select></label><label>Duration (hours)<input name="duration" type="number" min="0.001" step="any" required></label><label>Mean intensity (mm/hour)<input name="intensity" type="number" min="0" step="any" required></label><button class="primary" type="submit">Evaluate equation</button></form><pre id="threshold-result" aria-live="polite">No calculation requested.</pre></div></div>
+<div class="grid"><div class="panel"><h2>Published-equation registry</h2><p class="notice">Equations have different research statuses. Recorded citations require verification. The Caine global baseline is not a locally calibrated warning threshold.</p><div id="registry">Loading…</div></div><div class="panel"><h2>Equation calculator</h2><p class="sub">Interactive screening calculator: this calculator does not validate rainfall provenance, location applicability, episode separation or temporal resolution.</p><form id="threshold-form"><label>Equation<select id="equation" required><option value="">Loading registry…</option></select></label><label>Duration (hours)<input name="duration" type="number" min="0.001" step="any" required></label><label>Mean intensity (mm/hour)<input name="intensity" type="number" min="0" step="any" required></label><button class="primary" type="submit">Evaluate equation</button></form><pre id="threshold-result" aria-live="polite">No calculation requested.</pre></div></div>
 </section>
 <section id="coverage" role="tabpanel" aria-labelledby="tab-coverage" hidden><div class="grid"><div class="panel"><h2>Data coverage</h2><p class="sub">Coverage is dataset-specific. Sikkim pilot coverage does not imply eight-state environmental coverage.</p><pre id="coverage-data">Loading…</pre></div><div><div class="panel"><h2>Scientific readiness</h2><pre id="readiness">Loading…</pre></div><div class="panel"><h2>Provider status</h2><pre id="system">Loading…</pre></div></div></div></section>
 <section id="reporting" role="tabpanel" aria-labelledby="tab-reporting" hidden><div class="panel form"><h2>Submit a suspected hazard</h2><p class="notice">Reports are stored as RECEIVED, pending verification. They do not update the scientific inventory or create a warning. This is not an emergency-response channel.</p><form id="report-form">

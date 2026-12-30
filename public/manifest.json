@@ -1,0 +1,20 @@
+{
+  "name": "TerraSentinel | NE India Landslide Early Warning System",
+  "short_name": "TerraSentinel",
+  "description": "Geospatial landslide monitoring, live meteorological telemetry, and hazard prioritisation platform for the eight states of Northeast India (SIH26001).",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000e20",
+  "theme_color": "#006a61",
+  "categories": ["utilities", "government", "weather"],
+  "icons": [
+    {
+      "src": "/assets/emblem.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
