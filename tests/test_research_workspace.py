@@ -1,4 +1,5 @@
 """Research contract integration tests replacing retired operational assumptions."""
+import asyncio
 import sys
 from pathlib import Path
 import pytest
@@ -59,16 +60,32 @@ def test_monitoring_contract_does_not_claim_all_clear():
 
 
 def test_forecast_storage_is_separate_and_idempotent():
+    from app.db.database import db_manager
+
     fixture = {"station_id": "TEST_FIXTURE", "rain_24h_mm": 12.0}
-    ForecastSnapshotRepository.save("TEST_RUN", "2020-01-01T00:00:00+00:00", [fixture])
-    ForecastSnapshotRepository.save("TEST_RUN", "2020-01-01T00:00:00+00:00", [fixture])
-    result = [r for r in ForecastSnapshotRepository.latest() if r["station_id"] == "TEST_FIXTURE"]
+
+    async def exercise():
+        try:
+            await ForecastSnapshotRepository.save("TEST_RUN", "2020-01-01T00:00:00+00:00", [fixture])
+            await ForecastSnapshotRepository.save("TEST_RUN", "2020-01-01T00:00:00+00:00", [fixture])
+            rows = await ForecastSnapshotRepository.latest()
+            return [r for r in rows if r["station_id"] == "TEST_FIXTURE"]
+        finally:
+            async with db_manager.session() as conn:
+                await conn.execute(
+                    "DELETE FROM forecast_snapshots WHERE run_id = $1 AND station_id = $2",
+                    "TEST_RUN", "TEST_FIXTURE",
+                )
+
+    result = asyncio.run(exercise())
     assert len(result) == 1
     assert result[0]["forecast"]["is_observed_rainfall"] is False
     assert result[0]["forecast"]["operational_warning_eligible"] is False
 
 
 def test_feedback_without_description_is_persisted_unverified():
+    from app.db.database import db_manager
+
     response = client.post("/api/v1/feedback", json={
         "reporter_name": "Test fixture", "location_name": "Test fixture location",
         "latitude": 27.3, "longitude": 88.6, "observation_type": "slope_crack",
@@ -78,7 +95,15 @@ def test_feedback_without_description_is_persisted_unverified():
     item = response.json()
     assert item["status"] == "RECEIVED"
     assert item["evidence_url"] is None
-    stored = FeedbackRepository.get_by_id(item["report_id"])
+
+    async def fetch_and_cleanup():
+        try:
+            return await FeedbackRepository.get_by_id(item["report_id"])
+        finally:
+            async with db_manager.session() as conn:
+                await conn.execute("DELETE FROM feedback_reports WHERE report_id = $1", item["report_id"])
+
+    stored = asyncio.run(fetch_and_cleanup())
     assert stored["description"] is None
     assert stored["status"] != "VERIFIED"
 

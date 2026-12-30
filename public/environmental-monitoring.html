@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style>
+  <style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.live-indicator{display:inline-block;width:7px;height:7px;border-radius:9999px;background:#94a3b8;flex-shrink:0;}.live-indicator.connected{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,0.85);}.live-indicator.error{background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,0.75);}</style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script id="tailwind-config">tailwind.config = {
   darkMode: "class",
@@ -126,7 +126,7 @@
       </div>
       <div class="flex items-center gap-space-sm shrink-0">
         <div class="flex items-center gap-space-xs bg-tertiary-container px-space-xs py-[2px] rounded text-secondary-fixed">
-          <span class="live-indicator h-1.5 w-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+          <span class="live-indicator" aria-hidden="true"></span>
           <span id="connection-label">CONNECTING TO LIVE TELEMETRY...</span>
         </div>
       </div>
@@ -180,10 +180,10 @@
         </div>
         <div class="hidden lg:flex items-center gap-space-xs pl-space-xs border-l border-outline-variant/40">
           <div class="flex flex-col text-right leading-tight">
-            <span class="font-body-sm text-body-sm font-semibold text-primary">Dr. R. Sharma</span>
-            <span class="font-label-telemetry-micro text-[9px] text-on-surface-variant uppercase">ASDMA / MDoNER</span>
+            <span class="font-body-sm text-body-sm font-semibold text-primary">Command Operator</span>
+            <span class="font-label-telemetry-micro text-[9px] text-on-surface-variant uppercase">NE Command View</span>
           </div>
-          <div class="w-8 h-8 rounded-full bg-primary-container text-secondary-fixed font-label-code text-[11px] font-bold flex items-center justify-center">RS</div>
+          <div class="w-8 h-8 rounded-full bg-primary-container text-secondary-fixed font-label-code text-[11px] font-bold flex items-center justify-center">OP</div>
         </div>
       </div>
     </header>
@@ -231,7 +231,7 @@
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-xs">
 <div class="flex flex-col">
 <div class="flex items-center gap-space-xs font-label-telemetry-micro text-label-telemetry-micro text-secondary uppercase tracking-widest">
-<span class="inline-block w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span class="inline-block w-2 h-2 rounded-full bg-outline-variant" aria-hidden="true"></span>
 <span>MDoNER TELEMETRY MESH · DATA VALIDATION LAYER ACTIVE</span>
 <span class="text-outline">/</span>
 <span class="text-on-surface-variant font-label-code text-label-code">GRID_ID: TS-NE-MESH-L3</span>
@@ -406,12 +406,12 @@
 <div>
 <div class="flex items-center gap-space-xs">
 <span class="material-symbols-outlined text-secondary text-[20px]">show_chart</span>
-<h3 class="font-headline-sm text-headline-sm text-primary">Rainfall Intensity-Duration (I-D) Threshold Curve</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary">Illustrative I-D Schematic — Caine (1980) Reference</h3>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Empirical failure model based on Caine (1980) &amp; Geological Survey of India (GSI) regional calibrations.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Schematic curve (not live gauge plots); live Open-Meteo telemetry appears in the map and station cards above.</p>
 </div>
 <div class="flex items-center gap-space-xs bg-surface-container-low px-space-xs py-1 rounded font-label-telemetry-micro text-label-telemetry-micro text-on-surface-variant">
-<span>MODEL:</span>
+<span>REF. EQ:</span>
 <span class="font-label-code text-label-code text-primary font-bold">I = 14.82 · D^(-0.39)</span>
 </div>
 </div>
@@ -450,34 +450,34 @@
 </div>
 <div class="relative z-10 flex justify-between text-on-surface-variant font-label-telemetry-micro text-label-telemetry-micro">
 <span>INTENSITY (mm/hr)</span>
-<span class="text-error font-bold tracking-wider">▲ CRITICAL TRIGGER LINE (CAINE EMPIRICAL)</span>
+<span class="text-error font-bold tracking-wider">▲ SCHEMATIC REFERENCE LINE (CAINE 1980)</span>
 </div>
 <div class="relative w-full h-full z-10">
 <div class="absolute left-[24%] top-[18%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
 <div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded shadow-sm">
-<span class="w-2.5 h-2.5 rounded-full bg-error animate-ping"></span>
-<span class="font-label-code text-label-code font-bold text-error">Cherrapunji (24mm/h, 6h)</span>
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="font-label-code text-label-code font-bold text-error">Cherrapunji Ref. (24mm/h, 6h)</span>
 </div>
 <div class="w-0.5 h-8 bg-error mx-auto"></div>
 </div>
 <div class="absolute left-[45%] top-[28%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
 <div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded shadow-sm">
 <span class="w-2 h-2 rounded-full bg-error"></span>
-<span class="font-label-code text-label-code font-semibold text-primary">Haflong (14mm/h, 12h)</span>
+<span class="font-label-code text-label-code font-semibold text-primary">Haflong Ref. (14mm/h, 12h)</span>
 </div>
 <div class="w-0.5 h-6 bg-error mx-auto"></div>
 </div>
 <div class="absolute left-[62%] top-[38%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
 <div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded shadow-sm">
 <span class="w-2 h-2 rounded-full bg-error"></span>
-<span class="font-label-code text-label-code font-semibold text-primary">Gangtok (9.2mm/h, 18h)</span>
+<span class="font-label-code text-label-code font-semibold text-primary">Gangtok Ref. (9.2mm/h, 18h)</span>
 </div>
 <div class="w-0.5 h-4 bg-error mx-auto"></div>
 </div>
 <div class="absolute left-[78%] top-[66%] -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
 <div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded shadow-sm">
 <span class="w-2 h-2 rounded-full bg-secondary"></span>
-<span class="font-label-code text-label-code font-semibold text-secondary">Kohima (4.1mm/h, 24h)</span>
+<span class="font-label-code text-label-code font-semibold text-secondary">Kohima Ref. (4.1mm/h, 24h)</span>
 </div>
 <div class="w-0.5 h-4 bg-secondary mx-auto"></div>
 </div>
@@ -493,8 +493,8 @@
 </div>
 </div>
 <div class="mt-space-sm pt-space-xs bg-surface-container-low px-space-sm py-2 rounded flex items-center justify-between text-label-telemetry-micro font-label-telemetry-micro text-on-surface-variant">
-<span>CALIBRATION BASIS: GSI NE RIDGE-04 DATASET</span>
-<span class="text-primary font-bold">CURRENT REGIME: ACTIVE MONSOON OVERRUN (+34% OVER STATISTICAL MEAN)</span>
+<span>ILLUSTRATIVE SCHEMATIC · GLOBAL CAINE (1980) BASELINE</span>
+<span class="text-primary font-bold">NOT LIVE GAUGE TELEMETRY</span>
 </div>
 </div>
 <div class="lg:col-span-5 bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">

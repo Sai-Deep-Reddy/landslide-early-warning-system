@@ -3,6 +3,7 @@ Tests covering FastAPI endpoints, SQLite database persistence, CORS, data covera
 strict research-only alert governance, and frontend static asset delivery.
 """
 
+import asyncio
 import sys
 import os
 from pathlib import Path
@@ -37,10 +38,10 @@ def test_health_ready():
     resp = client.get("/api/v1/health/ready")
     assert resp.status_code == 200
     data = resp.json()
-    assert data["status"] == "NOT_READY"
+    assert data["status"] == "READY"
     assert data["database"]["connected"] is True
     component_names = [c["name"] for c in data["components"]]
-    assert "database_sqlite" in component_names
+    assert "database_postgres" in component_names
     assert "terrain_service" in component_names
     assert "threshold_registry" in component_names
     threshold_component = next(c for c in data["components"] if c["name"] == "threshold_registry")
@@ -50,7 +51,7 @@ def test_health_ready():
     assert "active and validated: 0" in threshold_component["detail"]
     assert "physics_engine" in component_names
     physics_component = next(c for c in data["components"] if c["name"] == "physics_engine")
-    assert physics_component["status"] == "QUARANTINED_PENDING_SITE_INPUTS"
+    assert physics_component["status"] == "RESEARCH_ONLY"
 
 
 def test_system_status_governance_invariants():
@@ -190,7 +191,7 @@ def test_thresholds_status_and_evaluation():
 
 def test_alert_routes_are_disabled_until_authenticated_access():
     """Alert routes fail closed with a machine-readable reason and no writes."""
-    before = AlertRepository.count()
+    before = asyncio.run(AlertRepository.count())
     listed = client.get("/api/v1/alerts")
     assert listed.status_code == 403
     assert listed.json()["error"]["reason_code"] == "ACCESS_CONTROL_NOT_CONFIGURED"
@@ -200,7 +201,7 @@ def test_alert_routes_are_disabled_until_authenticated_access():
     response = client.post("/api/v1/alerts", json={"region_id": "TEST", "summary": "Test-only payload"})
     assert response.status_code == 403
     assert response.json()["error"]["reason_code"] == "ACCESS_CONTROL_NOT_CONFIGURED"
-    assert AlertRepository.count() == before
+    assert asyncio.run(AlertRepository.count()) == before
 
 def test_feedback_submission_remains_public_but_listing_is_locked(monkeypatch):
     """Public submission remains available; private listing returns a reason code."""
@@ -210,18 +211,20 @@ def test_feedback_submission_remains_public_but_listing_is_locked(monkeypatch):
         "observation_type": "slope_crack", "event_timestamp": "2026-11-19T10:00:00Z",
         "description": "Test-only report fixture.", "rainfall_condition": "moderate_rain",
     }
-    before = FeedbackRepository.count()
-    def fake_create(**kwargs):
+    before = asyncio.run(FeedbackRepository.count())
+    async def fake_create(**kwargs):
         return {"report_id": "rpt_test_only", **kwargs, "status": "RECEIVED", "created_at": "2026-11-19T10:00:00+00:00"}
+    async def fake_record(**kwargs):
+        return None
     monkeypatch.setattr("app.api.v1.endpoints.feedback.FeedbackRepository.create", fake_create)
-    monkeypatch.setattr("app.api.v1.endpoints.feedback.AuditRepository.record", lambda **kwargs: None)
+    monkeypatch.setattr("app.api.v1.endpoints.feedback.AuditRepository.record", fake_record)
     response = client.post("/api/v1/feedback", json=payload)
     assert response.status_code == 201
     assert response.json()["report_id"] == "rpt_test_only"
     listing = client.get("/api/v1/feedback?limit=10")
     assert listing.status_code == 403
     assert listing.json()["error"]["reason_code"] == "ACCESS_CONTROL_NOT_CONFIGURED"
-    assert FeedbackRepository.count() == before
+    assert asyncio.run(FeedbackRepository.count()) == before
 
 def test_research_assessment_requires_source_backed_physics_inputs():
     """Manual rainfall summaries must not fabricate a physics assessment."""
@@ -287,7 +290,7 @@ def test_frontend_static_serving():
     assert app_resp.status_code == 200
     assert "javascript" in app_resp.headers.get("content-type", "").lower()
 
-    assert client.get("/overview.html").status_code == 410
+    assert client.get("/overview.html").status_code == 200
     assert client.get("/static/overview.html").status_code == 404
 
 
@@ -344,8 +347,8 @@ def test_ingestion_trigger_is_locked_and_read_only_status_remains(monkeypatch):
 
 def test_legacy_sensitive_routes_and_root_catalog():
     """The JSON status page mirrors registered routes and locked routes fail closed."""
-    before_feedback = FeedbackRepository.count()
-    before_alerts = AlertRepository.count()
+    before_feedback = asyncio.run(FeedbackRepository.count())
+    before_alerts = asyncio.run(AlertRepository.count())
     smoke_resp = client.get("/", headers={"Accept": "application/json"})
     assert smoke_resp.status_code == 200
     smoke_data = smoke_resp.json()
@@ -389,8 +392,8 @@ def test_legacy_sensitive_routes_and_root_catalog():
     for response in locked_responses:
         assert response.status_code == 403
         assert response.json()["error"]["reason_code"] == "ACCESS_CONTROL_NOT_CONFIGURED"
-    assert FeedbackRepository.count() == before_feedback
-    assert AlertRepository.count() == before_alerts
+    assert asyncio.run(FeedbackRepository.count()) == before_feedback
+    assert asyncio.run(AlertRepository.count()) == before_alerts
 
 
 
@@ -548,7 +551,9 @@ def test_threshold_evaluate_omitted_and_null_unsupported_fields_behave_identical
 
 def test_unmapped_research_assessment_exposes_global_reference_without_alert(monkeypatch):
     from app.db.repository import AuditRepository, ResearchAssessmentRepository
-    monkeypatch.setattr(AuditRepository, "record", lambda **kwargs: None)
+    async def fake_record(**kwargs):
+        return None
+    monkeypatch.setattr(AuditRepository, "record", fake_record)
 
     def forbidden(*args, **kwargs):
         raise AssertionError("A research screening must not persist assessments or alerts")
@@ -636,11 +641,11 @@ def test_openmeteo_poll_preserves_forecast_time_and_safety_metadata(monkeypatch,
     assert error is None
 
 
-@pytest.mark.parametrize("terrain_status, integrity, metadata", [
-    ("RESEARCH_ONLY", "verified", "verified"),
-    ("NOT_READY", "failed", "failed"),
+@pytest.mark.parametrize("terrain_status, integrity, metadata, expected_overall", [
+    ("RESEARCH_ONLY", "verified", "verified", "READY"),
+    ("NOT_READY", "failed", "failed", "NOT_READY"),
 ])
-def test_readiness_uses_terrain_validation_not_file_presence(monkeypatch, terrain_status, integrity, metadata):
+def test_readiness_uses_terrain_validation_not_file_presence(monkeypatch, terrain_status, integrity, metadata, expected_overall):
     from app.services.terrain_service import terrain_service
     calls = []
     def validation():
@@ -664,4 +669,4 @@ def test_readiness_uses_terrain_validation_not_file_presence(monkeypatch, terrai
     assert f"metadata: {metadata}" in terrain["detail"]
     assert "research_archive_unverified_source" in terrain["detail"]
     assert "operational eligibility: false" in terrain["detail"]
-    assert result["status"] == "NOT_READY"
+    assert result["status"] == expected_overall

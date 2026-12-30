@@ -1,5 +1,5 @@
 # TerraSentinel Docker Container Specification
-# Lightweight Python 3.14-slim container for Windows/Linux deployment (matches the tested runtime)
+# Python 3.14-slim container serving the FastAPI backend and static public/ PWA
 
 FROM python:3.14-slim
 
@@ -11,35 +11,30 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Install Python dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Install Python dependencies (runtime + uvicorn)
+COPY requirements.txt requirements-local.txt ./
+RUN pip install --no-cache-dir -r requirements-local.txt
 
-# Copy backend, artifacts, frontend and ML code
+# Copy backend, API entrypoint, static PWA (public/), artifacts, and model cards
+COPY api/ ./api/
 COPY backend/ ./backend/
+COPY public/ ./public/
 COPY artifacts/ ./artifacts/
-COPY frontend/ ./frontend/
-COPY ml_pipeline/ ./ml_pipeline/
+COPY models/ ./models/
 
-# Persistence directory
-RUN mkdir -p /app/runtime
-ENV DATABASE_PATH=/app/runtime/terrasentinel.db
+# Environment settings (supply DATABASE_URL via env / docker-compose)
+ENV DATABASE_URL=""
 ENV ENABLE_FORECAST_POLLING=false
 ENV MONITORING_INTERVAL_SECONDS=900
-
-# Environment settings
 ENV HOST=0.0.0.0
 ENV PORT=8000
 ENV ENVIRONMENT=production
 ENV DEBUG=false
 ENV PYTHONPATH=/app/backend
 
-# Expose port
 EXPOSE 8000
 
-# Health check
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:8000/api/v1/health/live || exit 1
 
-# Start command
 CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

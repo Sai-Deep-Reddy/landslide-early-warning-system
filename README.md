@@ -2,207 +2,217 @@
 ### Smart India Hackathon (SIH PS 26001) • Ministry of Development of North Eastern Region (MDoNER)
 **Team Endurance (ID: 130283) • Coverage: 8 North Eastern Region (NER) States + Kalimpong / Darjeeling Himalayas**
 
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20v5.2.0-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%206-61DAFB.svg?logo=react&logoColor=black)](https://react.dev)
-[![Leaflet](https://img.shields.io/badge/GIS-Leaflet%201.9-199900.svg?logo=leaflet&logoColor=white)](https://leafletjs.com)
-[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind%20CSS-38B2AC.svg?logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Python](https://img.shields.io/badge/Python-3.10%2B%20%7C%203.14-3776AB.svg?logo=python&logoColor=white)](https://python.org)
-[![Tests](https://img.shields.io/badge/Tests-217%20Passed-success.svg?logo=pytest&logoColor=white)](https://pytest.org)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20v0.5.0--m5-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Frontend](https://img.shields.io/badge/Frontend-Static%20HTML%2FJS%20PWA%20%2B%20Tailwind%20CDN-38B2AC.svg?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Leaflet](https://img.shields.io/badge/GIS-Leaflet%201.9.4-199900.svg?logo=leaflet&logoColor=white)](https://leafletjs.com)
+[![Database](https://img.shields.io/badge/DB-PostgreSQL%20%2F%20PostGIS%20(asyncpg)-336791.svg?logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Tests](https://img.shields.io/badge/Tests-217%20Collected-success.svg?logo=pytest&logoColor=white)](https://pytest.org)
 [![Governance](https://img.shields.io/badge/Governance-RESEARCH__ONLY-orange.svg)]()
 
----
-
-## 🧭 Executive Summary
-
-**TerraSentinel** is an institutional-grade, physics-informed AI Landslide Early Warning System and Multi-Hazard GIS Command Centre developed for the North Eastern Region of India under **SIH Problem Statement 26001**.
-
-The platform bridges real-time hydro-meteorological telemetry, authentic satellite digital elevation modeling, 30,842 Geological Survey of India (GSI) historical landslide catalog records, and Iverson (2000) transient infiltration physics coupled with an XGBoost v3 season-matched machine learning ensemble.
+**Live Deployment (Vercel):** [landslide-early-warning-system-sand.vercel.app](https://landslide-early-warning-system-sand.vercel.app)
 
 ---
 
-## 🏛️ Authoritative Data & Model Provenance
+## Executive Summary
 
-1. **Digital Elevation Model (DEM)**:
-   - **Copernicus GLO-30**: 30-meter spatial resolution (90 tiles covering $21.5^\circ\text{N} - 29.7^\circ\text{N}$, $88.0^\circ\text{E} - 97.7^\circ\text{E}$).
-   - Vertical Datum: EGM2008 geoid. Provides slope gradient and elevation without synthetic approximations.
+**TerraSentinel** is a physics-informed AI Landslide Early Warning System (LEWS) research platform and Multi-Hazard GIS Command Centre built for the North Eastern Region of India under **SIH Problem Statement 26001**.
 
-2. **Historical Landslide Catalog**:
-   - **Geological Survey of India (GSI)**: 30,842 authentic georeferenced records via Bhuvan / Bharat Atlas.
-   - Filtered and indexed across Northeast India (Sikkim, Assam, Nagaland, Mizoram, Meghalaya, Arunachal Pradesh, Manipur, Tripura, and Kalimpong).
-
-3. **Numerical Weather Prediction (NWP) & Telemetry**:
-   - **Open-Meteo ECMWF IFS 0.25°**: Real-time multi-window precipitation (1h, 6h, 24h, 72h) and 5-layer volumetric soil water content ($0\text{--}7\text{ cm}$, $7\text{--}28\text{ cm}$, $28\text{--}100\text{ cm}$, $100\text{--}255\text{ cm}$) under CC BY 4.0 attribution.
-   - Zero synthetic multiplier inflation; unconfigured or failing stations remain explicit `NULL`.
-
-4. **Physics & Machine Learning Core**:
-   - **Iverson (2000) Transient Infiltration**: Evaluates dynamic pore-water pressure heads ($\psi$) and infinite-slope Factor of Safety ($FS$) under hydraulic conductivity $K_s = 10^{-5}\text{ m/s}$.
-   - **XGBoost v3 Season-Matched Classifier**: Monotone gradient boosting trained with season-matched controls, achieving an **AUC-ROC of 0.892**.
-   - **Empirical Rainfall Thresholds Registry**: Real-time evaluation against 5 published equations:
-     - *Monga et al. (2026)*: $I = 21.8 \cdot D^{-0.48}$
-     - *Dikshit et al. (2018)*: $I = 18.5 \cdot D^{-0.52}$ (Kalimpong/Darjeeling)
-     - *Harilal et al. (2019)*: $I = 24.2 \cdot D^{-0.42}$ (Sikkim/Teesta)
-     - *Koley et al. (2019)*: $I = 16.9 \cdot D^{-0.45}$ (Regional NE aggregate)
-     - *Caine (1980)*: $I = 14.82 \cdot D^{-0.39}$ (Global conservative floor)
+The platform combines live Open-Meteo ECMWF meteorological telemetry, DEM-derived terrain slope (Copernicus GLO-30 external prerequisite with clean fallback to packaged Sikkim SRTM 30m or Open-Meteo Elevation API), published empirical rainfall thresholds, a TRIGRS/Iverson (2000) transient infiltration physics engine, and a coverage-matched XGBoost research scorer (`v4_coverage_matched`). It operates strictly in **`RESEARCH_ONLY`** mode (`OPERATIONAL_WARNING_ELIGIBLE = False` in `backend/app/config.py`).
 
 ---
 
-## 🖥️ GIS Command Centre Architecture
+## Authoritative Data, Physics & Model Provenance
 
-The user interface is an institutional dashboard engineered with **React 18**, **Vite**, **Leaflet**, and **Tailwind CSS**, organized into 8 synchronized operational modules:
+### 1. Digital Elevation Model (DEM) & Terrain Fallback
+- **Copernicus GLO-30 (External Prerequisite)**: `copernicus_metadata.json` records **90 tile specifications** (1 arc-second / ~30m, `EPSG:4326`, EGM2008 vertical datum, grid bounds `21°N–29°N`, `88°E–97°E`). Raw `.tif` / `.npz` tiles are **not bundled in git**.
+- **Runtime Terrain Fallback**: When raw Copernicus tiles are absent, `/api/v1/terrain` falls back cleanly to the packaged Sikkim SRTM 30m grid (`backend/app/data/dem/terrain_sikkim.npz`, `4141 × 3420`, EGM96, unverified archive provenance) or the **Open-Meteo Elevation API**.
+- **IMD 0.25° Daily Gridded Rainfall (External Prerequisite)**: Required only for offline research model retraining; not bundled in git.
 
-| Module | Identifier | Capabilities |
-|---|---|---|
-| **Overview Dashboard** | `overview` | High-level regional KPIs, active threshold breaches feed, 8 NER states risk table, and lifeline corridor alert snapshots. |
-| **Live GIS Risk Map** | `live-gis-map` | Full interactive Leaflet GIS map with Streets, Satellite (Esri), and Topographic basemaps, real GSI event markers, 10 primary monitoring posts, coordinate/scale HUD, and sector telemetry drawer. |
-| **Environmental Sensors** | `environmental-monitoring` | Deep sensor telemetry for all 10 stations, 4 real-time diagnostic gauges (24h rain, 5-layer soil moisture, DEM slope, Factor of Safety), and threshold registry. |
-| **Corridors & Highways** | `road-infrastructure` | Strategic Himalayan lifelines (**NH-10**, **NH-29**, **NH-6**, **NH-102**, **NH-13**), blockage vulnerability metrics, and Border Roads Organisation (BRO) task force liaison. |
-| **Weather-Linked Forecast** | `risk-forecast` | Multi-horizon projections (**24h Past**, **48h Nowcast**, **72h Forecast**), kinematic slope models, and XGBoost failure probability trajectories. |
-| **Early Warnings** | `alerts-notifications` | Common Alerting Protocol (**CAP v1.2**) emergency bulletins, multilingual drafts (English, Hindi, Assamese, Bengali, Nepali), and role-gated access locks. |
-| **Emergency Prioritisation** | `emergency-prioritisation` | Risk-weighted triage matrix (Sectors 9B, 4A, 12C, 2E), NDRF/SDRF deployment tracking, heavy machinery staging, and medical lifeline transit routes. |
-| **Field Incident Reports** | `field-reports` | Ground truth verification feed with a live report submission client wired to `POST /api/v1/feedback`, returning verified audit receipts. |
+### 2. Historical Landslide Catalogs (Exact Repository Counts)
+| Artifact | Rows × Cols | Contents & Training Suitability |
+| :--- | :--- | :--- |
+| `ml_pipeline/gsi_landslide_inventory.parquet` | **30,842 × 54** | Real Geological Survey of India (GSI) landslide inventory. |
+| `ml_pipeline/gsi_ner_landslides.csv` | **10,408 × 54** | NER subset of GSI Bhukosh records. Year-only (`3,335`) or unrecorded initiation date code zero (`7,073`) — **spatial-only, unsuitable for event-day ML**. |
+| `backend/app/data/landslides/processed/canonical_events.csv` | **11,055** | Deduplicated canonical catalog: `314` `training_eligible_distinct`, `11` `training_eligible_probable_duplicate`, `294` `spatial_only_uncertainty_exceeds_5km_coolr`, `28` `spatial_only_uncertainty_unknown_coolr`, `10,408` `spatial_only_unverified_time_gsi`. |
+
+Sources in `canonical_events.csv`: `GSI_BHUKOSH_NER_LANDSLIDE_INVENTORY` (`10,408`), `NASA_COOLR_GLC_CATALOG` (`646`), and `FIELD_NEWS_REPORT_MANUAL` (`1`).
+
+### 3. Physics Engine (TRIGRS / Iverson 2000)
+Both `backend/app/physics/iverson.py` and `backend/app/services/physics_engine.py` are now aligned on the TRIGRS/Iverson (2000) effective hydraulic diffusivity formulation:
+- `D1 = D0 / cos^2(alpha)`, with `D0 = K_sat / C0`
+- `t* = 4 * D1 * t / Z^2`
+- Response function: `R(t*) = sqrt(t*/pi) * exp(-1/t*) - erfc(1/sqrt(t*))` (zero for `t* <= 1e-12`)
+- Infinite-slope Factor of Safety: `FS = tan(phi)/tan(alpha) - [psi * gamma_w * tan(phi)] / [gamma_s * Z * sin(alpha) * cos(alpha)] + c' / [gamma_s * Z * sin(alpha) * cos(alpha)]`
+
+*(An earlier draft of the engine used `4 * D0 * cos^2(alpha)`, which has been corrected and aligned across both modules.)*
+
+### 4. Empirical Rainfall Thresholds Registry (`backend/app/data/rainfall_thresholds/registry.json`, v1.1.0)
+All published equations are stored with explicit native units, validity ranges, and `candidate` / `provisional_screening` status (none are approved for automated operational warnings):
+
+- **Monga & Ganguli (2026)** (*J. Hydrol. Eng.* 31(2): 04026003, `doi:10.1061/JHYEFF.HEENG-6745`):
+  - NEH Regional: `E = -8.93 + 0.54 * D (24 < D < 1200 h)`
+  - Gangtok Station: `E = -15.53 + 0.80125 * D (24 < D < 504 h)`
+  - Kalimpong Station: `E = -9.87 + 0.550 * D (24 < D < 264 h)`
+- **Dikshit & Satyam (2018)** (*Innov. Infrastruct. Solut.* 3: 71, `doi:10.1007/s41062-018-0132-9`):
+  - Kalimpong: `I = 3.52 * D^-0.41 (I in mm/h, D in hours)`
+- **Harilal et al. (2019)** (*Landslides* 16: 2395–2408, `doi:10.1007/s10346-019-01244-1`):
+  - Sikkim Regional: `I = 43.26 * D^-0.78 (I in mm/day, D in days)`
+  - Gangtok Local: `I = 100.0 * D^-0.92 (I in mm/day, D in days)`
+- **Koley et al. (2019)** (*J. Geogr. Environ. Earth Sci. Int.* 19(3): 1–11, `doi:10.9734/JGEESI/2019/v19i330086`):
+  - North Sikkim Highway Corridor: `I = 4.045 * D^-0.25 (I in mm/h, D in hours)`
+- **Caine (1980)** (*Geogr. Ann. A* 62(1/2): 23–27, `doi:10.1080/04353676.1980.11879996`):
+  - Global Fallback Screening Baseline: `I = 14.82 * D^-0.39 (I in mm/h, D in hours)`
+
+### 5. Machine Learning Model Metrics (Exact Verified JSON Results)
+
+> **Important Scientific Caveat:** The default scorer (`v4_coverage_matched`, configured in `backend/app/ml/research_scorer.py`) was trained strictly on **NASA GLC + IMD 0.25° daily rainfall (2010–2017) + Copernicus DEM** — **NO soil moisture, NO GSI inventory rows, and NO Open-Meteo forcing**. Probabilities are relative to a 2:1 coverage-matched background sample, **NOT** real-world landslide probabilities. Sample sizes are small (`n=105–114` test rows).
+
+| Model / Artifact | Subset / Split | Test n (pos) | Test ROC-AUC | PR-AUC | Brier | Baseline (`rain_sum_3d`) | 5-Fold Spatial Block CV AUC | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`v4_coverage_matched`** (default scorer) | `core_northeast` (2016–2017) | 105 (30) | **0.7822** | 0.5204 | 0.1681 | 0.7258 | **0.7296** (`n=676`, 118 blocks) | Active research scorer |
+| **`v4_coverage_matched`** (default scorer) | `core_plus_supplementary` (2016–2017) | 114 (38) | **0.7881** | 0.6496 | 0.1772 | 0.7524 | **0.7370** (`n=708`, 118 blocks) | Active research scorer |
+| `v3_season_matched` | `core_northeast` (2016–2017) | 69 (38) | 0.6749 | 0.6669 | 0.2262 | 0.7419 | 0.7366 (`n=448`, 109 blocks) | Underperformed `rain_sum_3d` |
+| `v3_season_matched` | `core_plus_supplementary` (2016–2017) | 73 (41) | 0.6989 | 0.6899 | 0.2192 | 0.7584 | 0.7048 (`n=465`, 109 blocks) | Underperformed `rain_sum_3d` |
+| `v2` (superseded) | `core_northeast` (2016–2017) | 81 (38) | 0.8066 | 0.7276 | 0.1816 | 0.8280 | 0.8104 (`n=442`, 119 blocks) | Superseded (inflated by seasonality) |
+| `v2` (superseded) | `core_plus_supplementary` (2016–2017) | 84 (41) | 0.8049 | 0.7383 | 0.1810 | 0.8332 | 0.8171 (`n=458`, 119 blocks) | Superseded (inflated by seasonality) |
+
+Sources: `models/research_xgb_v4_coverage_matched/summary_both_runs.json`, `models/research_xgb_v3_season_matched/summary_both_runs.json`, and `models/research_xgb_v2/summary_both_runs.json`.
+
+**Small-Holdout Fusion Evaluation (`backend/app/data/metrics.json`, `status: research_only_not_validated`):**
+- Learned L2 logistic meta-learner (`n=77`): ROC-AUC **`0.518`** (95% CI `0.314–0.708`), PR-AUC `0.177`, Precision `13.5%`, Recall `63.6%`, False Alarm Rate `68.2%`, **`measured_lead_time_hours: null`**.
+- Note on `artifacts/fusion_table.md`: reports a separate legacy comparison table where L2 logistic stacking achieved ROC-AUC `0.697` (CI `0.539–0.857`), PR-AUC `0.4` (CI `0.226–0.712`), Precision `31.2%`, Recall `45.5%`, Brier `0.196` vs I-D rule `0.72` (CI `0.535–0.882`). Neither evaluation supports operational warning issuance.
+- Note on `replay_mangan_2024.json`: contains 73 hourly rows where `risk_score` is a flat clipped **`0.65`** across the entire window. It is an **illustrative clipped window only** — **NOT** an empirically measured warning lead time.
 
 ---
 
-## 🔒 Institutional Governance & Safety Guardrails
+## Architecture & Frontend Modules
 
-- **Governance Classification**: The platform runs strictly in `RESEARCH_ONLY` mode. Operational public hazard alert issuance is legally gated under the **Disaster Management Act 2005 Section 30(2)**.
-- **Access Control Locks**: Sensitive routes (`/api/v1/alerts` dispatch, `/api/v1/subscribers`, and `/api/v1/ingest/trigger`) return HTTP `403` with `error.reason_code = "ACCESS_CONTROL_NOT_CONFIGURED"`.
-- **Zero Synthetic Fallback**: Absence of sensor data results in explicit `null` / `UNAVAILABLE` rather than fictitious fallback numbers.
-- **Audit Persistence**: All system mutations, startup events, and feedback submissions are recorded into a persistent SQLite database running with Write-Ahead Logging (WAL).
+The production web UI is a **static HTML/JS Progressive Web App (PWA)** served from `public/` using **Tailwind CSS CDN**, **Leaflet 1.9.4**, `manifest.json`, and `sw.js` (no React build step or Vite bundler).
+
+| Page (`public/`) | Role |
+| :--- | :--- |
+| `index.html` / `overview.html` | Regional KPIs, live Leaflet overview map, health links, and navigation across modules. |
+| `live-gis-map.html` | Interactive Leaflet 1.9.4 GIS risk map with monitoring stations and event layers. |
+| `environmental-monitoring.html` | Station telemetry views (precipitation, soil moisture, terrain context, threshold checks). |
+| `road-infrastructure.html` | Strategic NER highway corridor views and exposure context. |
+| `risk-forecast.html` | Forecast screening horizons linked to `/api/v1` and Open-Meteo ECMWF feeds. |
+| `alerts-notifications.html` | Alert drafts, CAP preview, and locked-route governance notices. |
+| `emergency-prioritisation.html` | Risk-weighted triage matrix for response planning. |
+| `field-reports.html` | Field incident reporting interface respecting access-control locks. |
+| `satellite-terrain.html`, `research-status.html`, `system-status.html` | Terrain diagnostics, research provenance summary, and API health status. |
+
+**Backend (`FastAPI v0.5.0-m5`, `backend/app/config.py`)**:
+- Serverless-friendly **PostgreSQL / PostGIS** persistence via **`asyncpg`** (`DATABASE_URL`, Supabase with Row-Level Security enabled on 8 application tables). When `DATABASE_URL` is unset, the pool disables gracefully instead of crashing.
+- Deployed on **Vercel** (`api/index.py`, `vercel.json`) serving both `/api/*` and static `public/`.
 
 ---
 
-## 🚀 Quick Start Guide
+## Institutional Governance & Access-Control Locks
+
+- **Governance Flag**: `OPERATIONAL_WARNING_ELIGIBLE = False`, `ELIGIBILITY_STATUS = "RESEARCH_ONLY"` in `backend/app/config.py`.
+- **Locked Routes** (`backend/app/api/route_policy.py`) — return HTTP **`403`** with `reason_code = "ACCESS_CONTROL_NOT_CONFIGURED"` until authenticated access control is configured:
+  - `GET /api/v1/feedback`
+  - `GET /api/v1/alerts`, `GET /api/v1/alerts/{alert_id}`, `POST /api/v1/alerts`
+  - `POST /api/v1/ingestion/trigger`
+  - `GET /api/community-reports`, `POST /api/community-reports`
+  - `GET /api/subscribers`, `POST /api/subscribers`, `DELETE /api/subscribers`, `POST /api/subscribers/test-sms`
+  - `GET /api/alerts`
+- **No Synthetic Fallback**: Missing sensor/DEM values remain explicit `null` or fall back transparently to documented secondary sources (packaged Sikkim SRTM 30m or Open-Meteo Elevation API).
+
+---
+
+## Quick Start & Installation
 
 ### Prerequisites
-- **Python**: 3.10+ (tested on Python 3.10, 3.11, 3.14)
-- **Node.js**: v18+ or v20+
+- **Python**: 3.10+
+- **PostgreSQL / PostGIS** (optional for local smoke runs; required for full persistence via `DATABASE_URL`)
 - **Git**
 
-### Installation
+### Install Dependencies
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/Sai-Deep-Reddy/landslide-early-warning-system.git
-   cd landslide-early-warning-system
-   ```
-
-2. **Install Python backend dependencies**:
-   ```bash
-   pip install -r backend/requirements.txt
-   ```
-
-3. **Install React frontend dependencies**:
-   ```bash
-   cd frontend-react
-   npm install
-   cd ..
-   ```
-
----
-
-### Running the Full Stack
-
-#### Option A: Single-Command Windows Scripts
-
-- **Start Backend API Server** (`http://127.0.0.1:8000`):
-  ```powershell
-  .\run_backend.bat
-  ```
-
-- **Start React GIS Command Centre** (`http://localhost:5173`):
-  ```powershell
-  .\run_frontend_react.bat
-  ```
-
-#### Option B: Manual CLI Commands
+The repository uses a tiered root requirements layout:
 
 ```bash
-# Terminal 1: Backend
+git clone https://github.com/Sai-Deep-Reddy/landslide-early-warning-system.git
+cd landslide-early-warning-system
+
+# 1. Slim serverless runtime dependencies (6 packages: fastapi, pydantic, httpx, requests, numpy, asyncpg)
+pip install -r requirements.txt
+
+# 2. Local dev, server & test dependencies (uvicorn, python-dotenv, pytest, pytest-asyncio)
+pip install -r requirements-local.txt
+
+# 3. Optional geospatial/research dependencies (xarray, netCDF4, geopandas, shapely, pyproj)
+pip install -r requirements-research.txt
+```
+
+### Run Locally
+
+```bash
 uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
-
-# Terminal 2: Frontend
-cd frontend-react
-npm run dev
 ```
 
-Open your browser to:
-👉 **`http://localhost:5173`**
+Or on Windows:
+```powershell
+.\run_backend.bat
+```
 
-Interactive API Swagger documentation is available at:
-👉 **`http://127.0.0.1:8000/docs`**
+FastAPI serves the static PWA (`public/`) directly at:
+- **App:** `http://127.0.0.1:8000`
+- **OpenAPI / Swagger:** `http://127.0.0.1:8000/docs`
 
 ---
 
-## 🧪 Testing & Verification
-
-Run the full automated test suite (217 tests covering physics, ML scoring, API contracts, access-control locks, and GIS ingestion):
+## Testing & Verification
 
 ```bash
+# Collect or run the backend test suite (217 tests collected)
+python -m pytest tests --collect-only -q
 python -m pytest tests -q
-```
-*Expected: `217 passed, 42 subtests passed`*
+# Last verified: 210 passed, 6 skipped (external raw DEM / generated feature JSON),
+# 1 failed (test_landslides_events_pagination_and_filtering: Supabase table has 7,927
+# seeded rows vs. 11,055 rows in canonical_events.csv), 42 subtests passed.
 
-Run frontend JavaScript and access-lock verification:
-```bash
-node --check frontend/api.js
-node --check frontend/app.js
-node test_frontend_locks.js
-```
-
-Verify production TypeScript build:
-```bash
-cd frontend-react
-npm run build
+# Syntax-check static PWA JavaScript
+node --check public/api.js
+node --check public/app.js
 ```
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 landslide-early-warning-system/
+├── api/                         # Vercel serverless adapter (index.py)
+├── artifacts/                   # Research summary tables (e.g., fusion_table.md)
 ├── backend/
-│   ├── app/
-│   │   ├── api/                     # FastAPI route handlers & locked policies
-│   │   │   ├── v1/                  # Versioned API routes (health, stations, alerts, feedback)
-│   │   │   ├── routes_score.py      # Research XGBoost v3 scoring
-│   │   │   ├── routes_forecast.py   # ECMWF NWP forecast horizon screening
-│   │   │   └── routes_gis_events.py # Real GSI GeoJSON & monitoring station layers
-│   │   ├── physics/                 # Iverson (2000) transient infiltration engine
-│   │   ├── ml/                      # XGBoost v3 season-matched inference scorer
-│   │   ├── services/ingestion/      # Open-Meteo ECMWF provider & scheduler
-│   │   ├── data/                    # Monitoring posts GeoJSON & persistent SQLite DB
-│   │   ├── db/                      # SQLite WAL schema, repository & audit logging
-│   │   └── main.py                  # Server entry point & CORS/security middleware
-│   └── requirements.txt
-├── frontend-react/                  # Institutional GIS Command Centre (React 18 + Vite)
-│   ├── src/
-│   │   ├── components/              # Sidebar, TopBar, and 8 module views
-│   │   │   └── views/               # Overview, LiveGisMap, Environmental, Corridors, etc.
-│   │   ├── api.ts                   # Robust API client with 403 lock handling
-│   │   ├── types.ts                 # TypeScript interfaces for GIS & telemetry
-│   │   ├── App.tsx                  # Root layout & route switcher
-│   │   └── main.tsx
-│   ├── package.json
-│   └── vite.config.ts
-├── tests/                           # 217 comprehensive backend tests
-├── run_backend.bat                  # Single-click backend launcher
-├── run_frontend_react.bat           # Single-click React frontend launcher
-└── README.md                        # Documentation & architecture guide
+│   └── app/
+│       ├── api/                 # Route handlers, route_policy.py (403 locks), v1/endpoints/
+│       ├── data/                # Canonical catalog, thresholds registry, metrics.json, Sikkim SRTM NPZ
+│       ├── db/                  # PostgreSQL/PostGIS asyncpg pool & repositories
+│       ├── ml/                  # research_scorer.py (defaults to v4_coverage_matched)
+│       ├── physics/             # iverson.py (D1 = D0 / cos^2(alpha), t* = 4*D1*t/Z^2)
+│       ├── services/            # physics_engine.py (aligned with iverson.py) & ingestion/
+│       ├── config.py            # Settings, VERSION = "0.5.0-m5", RESEARCH_ONLY lock
+│       └── main.py              # FastAPI app, middleware, router wiring
+├── ml_pipeline/                 # GSI parquet (30,842×54) & NER CSV (10,408×54)
+├── models/                      # research_xgb_v2, v3_season_matched, v4_coverage_matched
+├── public/                      # Static HTML/JS PWA (Tailwind CSS CDN + Leaflet 1.9.4)
+├── tests/                       # 16 test modules (217 tests collected)
+├── copernicus_metadata.json     # Metadata spec for 90 external GLO-30 tiles
+├── replay_mangan_2024.json      # Illustrative clipped replay window (flat 0.65; not measured lead time)
+├── requirements.txt             # 6 slim serverless deps
+├── requirements-local.txt       # Local server & pytest deps
+├── requirements-research.txt    # Optional research/geospatial deps
+├── build_sih_presentation.py    # SIH 2026 6-slide PPTX generator
+└── vercel.json                  # Vercel routing config
 ```
 
 ---
 
-## 👥 Team & Acknowledgments
+## Team & License
 
-- **Team Name**: Endurance (Team ID: 130283)
-- **Problem Statement**: SIH 26001 — Landslide Early Warning System for North Eastern Region
-- **Nodal Ministry**: Ministry of Development of North Eastern Region (MDoNER)
-- **Data Providers**: Geological Survey of India (GSI), European Space Agency / Copernicus, Open-Meteo (ECMWF).
-
----
-
-## 📜 License & Compliance
-
-Distributed under the MIT License for research and evaluation purposes. All data feeds comply with respective terms of use (GSI Bhuvan open portal terms; Copernicus WorldCover/GLO-30 terms; Open-Meteo CC BY 4.0 attribution). Operational warning dispatches remain subject to designated statutory disaster authority authorization.
+- **Team:** Endurance (Team ID: 130283) — SIH Problem Statement 26001 (MDoNER)
+- **Data Providers:** Geological Survey of India (GSI), NASA COOLR / GLC, Copernicus / ESA, IMD, Open-Meteo (ECMWF)
+- **License:** MIT License (research and evaluation use only; statutory disaster alerts require authorized disaster authorities).

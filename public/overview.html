@@ -220,10 +220,10 @@ tailwind.config = {
         </div>
         <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-outline-variant/50">
           <div class="flex flex-col text-right leading-tight">
-            <span class="text-xs font-semibold text-primary">Dr. R. Sharma</span>
-            <span class="font-label-telemetry-micro text-[9px] text-on-surface-variant uppercase">ASDMA / MDoNER</span>
+            <span class="text-xs font-semibold text-primary">Command Operator</span>
+            <span class="font-label-telemetry-micro text-[9px] text-on-surface-variant uppercase">NE Command View</span>
           </div>
-          <div class="w-8 h-8 rounded-full bg-primary-container text-primary-fixed flex items-center justify-center text-xs font-bold border border-secondary/40" aria-hidden="true">RS</div>
+          <div class="w-8 h-8 rounded-full bg-primary-container text-primary-fixed flex items-center justify-center text-xs font-bold border border-secondary/40" aria-hidden="true">OP</div>
         </div>
       </div>
     </header>
@@ -273,8 +273,8 @@ tailwind.config = {
           <div class="flex flex-col gap-space-xs">
             <div class="flex items-center gap-space-sm flex-wrap">
               <span class="inline-flex items-center gap-1.5 px-space-sm py-[2px] rounded bg-tertiary text-secondary-fixed font-label-telemetry-micro text-label-telemetry-micro tracking-wider uppercase">
-                <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
-                LIVE TELEMETRY · SIH26001 MDoNER PLATFORM
+                <span class="w-1.5 h-1.5 rounded-full bg-outline-variant" aria-hidden="true"></span>
+                TELEMETRY VIEW · SIH26001 MDoNER PLATFORM
               </span>
               <span class="text-on-surface-variant font-label-telemetry-micro text-label-telemetry-micro uppercase tracking-wider">
                 OPEN-METEO · POSTGIS · IVERSON PHYSICS · IST (UTC+05:30)
@@ -312,7 +312,7 @@ tailwind.config = {
             </div>
             <div class="flex items-center justify-between text-[10px] font-label-code pt-1 border-t border-surface-container text-secondary font-semibold">
               <span>PostGIS Registry</span>
-              <span class="text-on-surface-variant font-normal">Active</span>
+              <span class="text-on-surface-variant font-normal">Configured</span>
             </div>
           </div>
 
@@ -337,7 +337,7 @@ tailwind.config = {
             </div>
             <div class="my-space-xs">
               <div id="metric-reports" class="font-headline-sm text-headline-sm text-primary font-bold">--</div>
-              <div class="font-label-telemetry-micro text-[10px] text-on-surface-variant mt-0.5">Verified &amp; Queued</div>
+              <div class="font-label-telemetry-micro text-[10px] text-on-surface-variant mt-0.5">Submitted &amp; Queued</div>
             </div>
             <div class="flex items-center justify-between text-[10px] font-label-code pt-1 border-t border-surface-container text-on-surface-variant">
               <a href="/field-reports.html" class="text-secondary font-semibold hover:underline">Submit Report &rarr;</a>
@@ -526,27 +526,28 @@ tailwind.config = {
             <!-- Telemetry Provider Matrix -->
             <div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm border border-outline-variant/60">
               <div class="flex items-center justify-between mb-space-xs">
-                <span class="font-title-md text-title-md font-bold text-primary">Active Data Sources</span>
+                <span class="font-title-md text-title-md font-bold text-primary">Configured Data Sources</span>
                 <a href="/system-status.html" class="text-secondary font-label-telemetry-micro text-[10px] font-bold hover:underline">HEALTH &rarr;</a>
               </div>
               <div class="grid grid-cols-2 gap-2 mt-1 text-[11px] font-label-code">
-                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low">
+                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low" title="Check System Status for live probe">
                   <span class="text-on-surface">Open-Meteo</span>
-                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline-variant" aria-hidden="true"></span>
                 </div>
-                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low">
+                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low" title="Check System Status for live probe">
                   <span class="text-on-surface">PostGIS DB</span>
-                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline-variant" aria-hidden="true"></span>
                 </div>
-                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low">
+                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low" title="Check System Status for live probe">
                   <span class="text-on-surface">Iverson Engine</span>
-                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline-variant" aria-hidden="true"></span>
                 </div>
-                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low">
+                <div class="flex items-center justify-between px-2 py-1.5 rounded bg-surface-container-low" title="Check System Status for live probe">
                   <span class="text-on-surface">GSI Inventory</span>
-                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  <span class="w-2 h-2 rounded-full bg-outline-variant" aria-hidden="true"></span>
                 </div>
               </div>
+              <p class="text-[10px] text-on-surface-variant mt-1.5">Live connectivity is probed on <a href="/system-status.html" class="text-secondary hover:underline">System Status</a>.</p>
             </div>
           </div>
         </section>

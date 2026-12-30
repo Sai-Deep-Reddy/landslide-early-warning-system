@@ -5,7 +5,10 @@ import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 import pytest
-PAGE = Path(__file__).resolve().parents[1] / "frontend" / "research-status.html"
+PUBLIC_DIR = Path(__file__).resolve().parents[1] / "public"
+PAGE = PUBLIC_DIR / "research-status.html"
+INDEX_PAGE = PUBLIC_DIR / "index.html"
+JS_MODULES = (PUBLIC_DIR / "api.js", PUBLIC_DIR / "app.js")
 
 class PageParser(HTMLParser):
     def __init__(self):
@@ -33,6 +36,14 @@ def test_dashboard_structure_and_no_fake_values():
     for id_ in re.findall(r"\$\('([^']+)'\)", html):
         assert id_ in parser.ids, id_
 
+    index_html = INDEX_PAGE.read_text(encoding="utf-8")
+    index_parser = PageParser()
+    index_parser.feed(index_html)
+    assert len(index_parser.ids) == len(set(index_parser.ids))
+    assert "innerHTML" not in index_html
+    assert "images.unsplash.com" not in index_html
+    assert "Math.random" not in index_html
+
 
 def test_dashboard_javascript_syntax(tmp_path):
     node = shutil.which("node")
@@ -45,3 +56,7 @@ def test_dashboard_javascript_syntax(tmp_path):
     file.write_text("\n".join(scripts), encoding="utf-8")
     result = subprocess.run([node, "--check", str(file)], capture_output=True, text=True, timeout=30)
     assert result.returncode == 0, result.stderr
+    for js_file in JS_MODULES:
+        assert js_file.is_file(), js_file
+        mod_result = subprocess.run([node, "--check", str(js_file)], capture_output=True, text=True, timeout=30)
+        assert mod_result.returncode == 0, mod_result.stderr

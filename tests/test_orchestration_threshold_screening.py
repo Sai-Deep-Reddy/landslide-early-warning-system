@@ -1,5 +1,6 @@
 """Research-only assessment threshold selection and unit safety regressions."""
 
+import asyncio
 from dataclasses import replace
 import sys
 from pathlib import Path
@@ -14,7 +15,9 @@ from app.db.repository import AlertRepository, AuditRepository, ResearchAssessme
 
 @pytest.fixture(autouse=True)
 def no_persisted_outputs(monkeypatch):
-    monkeypatch.setattr(AuditRepository, "record", lambda **kwargs: None)
+    async def fake_record(**kwargs):
+        return None
+    monkeypatch.setattr(AuditRepository, "record", fake_record)
     def forbidden(*args, **kwargs):
         raise AssertionError("A research screening must not persist assessments or alerts")
     monkeypatch.setattr(AlertRepository, "create", forbidden)
@@ -22,9 +25,9 @@ def no_persisted_outputs(monkeypatch):
 
 
 def screen(duration=48.0, intensity=5.0):
-    return workflow_orchestrator.execute_rainfall_event_pipeline(
+    return asyncio.run(workflow_orchestrator.execute_rainfall_event_pipeline(
         latitude=28.5, longitude=95.0, duration_hours=duration, intensity_mm_h=intensity
-    )
+    ))
 
 
 def assert_quarantined(result):

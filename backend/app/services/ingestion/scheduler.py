@@ -225,8 +225,19 @@ class IngestionScheduler:
         if threshold_def is not None and rain_24h is not None:
             equation_id = threshold_def.threshold_id
             formula_repr = getattr(threshold_def, "formula_repr", "")
-            eval_d = 24.1 if (threshold_def.minimum_duration_hours >= 24.0 and not threshold_def.min_duration_inclusive) else 24.0
-            if threshold_def.is_duration_in_domain(eval_d):
+            # Guard against evaluating daily-fitted linear ED thresholds near their
+            # negative-intercept boundary (e.g. D=24.1h gives E=4.08mm for NEH regional).
+            is_linear_ed = getattr(threshold_def, "equation_type", "") == "ED_LINEAR"
+            eval_d = 24.0
+            if is_linear_ed and threshold_def.minimum_duration_hours >= 24.0:
+                screening_status = "NOT_EVALUABLE_NEAR_DOMAIN_EDGE"
+                badge_color = "#64748b"
+                caine_crit_i = 14.82 * (24.0 ** (-0.39))
+                if (rain_24h / 24.0) >= caine_crit_i:
+                    screening_breached = True
+                    screening_status = "GLOBAL_SCREENING_EXCEEDANCE"
+                    badge_color = "#f59e0b"
+            elif threshold_def.is_duration_in_domain(eval_d):
                 nat_val, crit_rainfall = threshold_def.evaluate_threshold_value(eval_d)
                 thresh_intensity = intensity_to_mm_per_hour(nat_val, threshold_def.native_intensity_unit)
                 mean_intensity = rain_24h / 24.0

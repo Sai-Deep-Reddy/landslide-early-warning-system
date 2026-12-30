@@ -18,7 +18,7 @@ Scientific Clarifications & Milestone 3 Final Audit Corrections:
          soil conditions (K_Z ~ K_sat, C ~ C_0).
        - Unverified or unsaturated initial states return status: 'not_evaluable'
          (model_applicability: 'initial_state_outside_model_domain').
-       - Effective hydraulic diffusivity: D_hat = 4 * D0 * cos^2(alpha), where D0 = K_sat / C0.
+       - Effective hydraulic diffusivity: D1 = D0 / cos^2(alpha), t* = 4 * D1 * t / Z^2 (TRIGRS / Iverson 2000), where D0 = K_sat / C0.
        - Parameter validator enforces |D0 - K_sat / C0| < epsilon at runtime.
     4. Geometric Applicability (Flat Ground):
        - Distinguishes numerical singularity protection (alpha -> 0) from physical kinematic applicability.
@@ -486,8 +486,12 @@ class GeotechnicalPhysicsEngine:
         cos_alpha = math.cos(slope_rad)
         cos2_alpha = cos_alpha ** 2
 
-        # Effective hydraulic diffusivity D_hat = 4 * D0 * cos^2(alpha)
-        d_hat = 4.0 * d0_m2_s * cos2_alpha
+        # Effective hydraulic diffusivity D1 = D0 / cos^2(alpha); t* = 4 * D1 * t / Z^2
+        # Matches backend/app/physics/iverson.py and the TRIGRS formulation of Iverson (2000).
+        if cos2_alpha <= 1e-6:
+            raise ValueError(f"Invalid slope angle for hydraulic diffusivity: cos^2(alpha) = {cos2_alpha:.6f}")
+        d1 = d0_m2_s / cos2_alpha
+        d_hat = 4.0 * d1
 
         # Steady state parameter beta = cos^2(alpha) - (I_Z / K_Z)_steady
         beta = cos2_alpha - float(steady_recharge_ratio)

@@ -1,163 +1,136 @@
-# 🏔️ GeoSentinel-AI (LEWS Sentinel): Project Chronicle & Technical Dossier
+# TerraSentinel (LEWS): Project Chronicle & Honest Technical Dossier
 ### Smart India Hackathon (SIH 2026) | Problem Statement ID: SIH_26001
 **Team Name:** Endurance (Team ID: 130283)  
 **Theme:** Disaster Management / Climate Resilience  
 **Category:** Software / Geo-AI Decision Support  
+**Version:** `v0.5.0-m5` (`OPERATIONAL_WARNING_ELIGIBLE = False`, `RESEARCH_ONLY`)  
 **Public Code Repository:** [github.com/Sai-Deep-Reddy/landslide-early-warning-system](https://github.com/Sai-Deep-Reddy/landslide-early-warning-system)  
 **Live Production Dashboard:** [landslide-early-warning-system-sand.vercel.app](https://landslide-early-warning-system-sand.vercel.app)  
 
 ---
 
-## 📌 1. The Official Problem Statement (SIH_26001)
+## 1. The Official Problem Statement (SIH_26001)
 
-### 1.1 Background & Regional Context
 > *"The North Eastern Region (NER) frequently faces landslides, flash floods, road blockages, and slope failures due to heavy rainfall, fragile terrain, and unplanned hill cutting. These incidents often disrupt connectivity, damage infrastructure, delay emergency response, and isolate remote villages for days. Currently, monitoring of vulnerable zones is mostly reactive and dependent on manual reporting. There is limited use of real-time predictive systems for identifying high-risk zones and issuing early warnings to authorities and local communities. With increasing climate vulnerability in the region, there is an urgent need for an AI-enabled real-time monitoring and predictive system that can evaluate risk factors, forecast potential failures, and dispatch actionable alerts."*
 
-### 1.2 The Core Operational Challenges
-1. **Fragile Himalayan Geology**: The Young Fold Mountains feature active tectonics, high weathering rates, sheared phyllites/schists, and steep slope gradients exceeding 35°–50°.
-2. **Extreme Hydrological Forcing**: Monsoonal cloudbursts regularly deliver over 100–250 mm of precipitation within 24 hours, rapidly generating positive pore-water pressure and destroying shear strength.
-3. **Strategic Highway Paralysis**: Arterial lifelines such as **NH-10** (connecting Siliguri to Gangtok) and border defense corridors suffer regular closures lasting 7–14 days, with annual direct restoration costs exceeding ₹500+ Crores.
-4. **The Monitoring Void**: Over 95% of slope monitoring in the NER is post-disaster, manual, and uncoordinated. Physical geotechnical sensors (piezometers, inclinometers) are prohibitively expensive (~₹25–50 Lakhs per slope) and cover fewer than 0.1% of vulnerable hillslopes.
-5. **The Technological Gap**: Existing regional meteorological alerts (e.g., district-level weather bulletins) lack spatial granularity; they cannot predict **which specific slope or road chainage** will fail under a given rainfall intensity.
+Key regional realities: fragile Himalayan geology, intense monsoonal precipitation, lifeline highway closures (e.g., NH-10), sparse physical geotechnical sensor networks, and the need for slope- and corridor-scale decision support rather than coarse district weather bulletins.
 
 ---
 
-## 📖 2. The Entire Project Story & Engineering Journey
+## 2. The Engineering & Scientific Journey
 
-### Chapter 1: The Initial Vision & Naive ML Baseline
-The team started with an ambition to replace slow, manual slope reporting with a machine-learning-based Landslide Early Warning System (LEWS) focused on the Eastern Himalayas (Sikkim pilot corridor). 
+### Chapter 1: The Initial Prototype & Quarantined `1.00` Leaked Baseline
+Early in the hackathon, the team paired historical landslide records with terrain and weather features and trained initial Random Forest / XGBoost models. That first pipeline reported **100% Precision, 100% Recall, and `1.00` ROC-AUC**.
 
-The initial pipeline paired Geological Survey of India (GSI) historical landslide events with rainfall data and slope gradients. A Random Forest and XGBoost model were trained. Initially, the model reported extraordinary metrics: **100% Precision, 100% Recall, and 1.00 ROC-AUC**.
+### Chapter 2: Forensic Audit — Catching and Quarantining Data Leakage
+Instead of shipping an unrealistic `1.00` score, the team audited the training matrix and uncovered **three compounding sources of leakage**:
+1. **Soil Moisture Saturation Leakage**: Positive events in that early prototype had been assigned a constant saturated soil value (`soil_0_10cm = 0.540`), while synthetic negatives capped out lower (`max = 0.440`). The model simply learned a threshold shortcut on soil moisture rather than slope kinematics.
+2. **Biased Negative Control Distribution**: Synthetic non-landslide samples did not match seasonal or spatial coverage of real failure records.
+3. **Unvalidated Hard Slope Cutoff**: An early rule claiming slopes below 22° cannot fail was rejected because debris flows, toe undercutting, and weathered planar slides can initiate at lower angles.
 
-### Chapter 2: The Forensic Audit — Uncovering Data Leakage
-Rather than taking 100% accuracy at face value, a deep forensic scientific audit was conducted across the training matrix. The results revealed **three compounding sources of data leakage**:
-1. **Soil Moisture Saturation Leakage**: Every single historical positive event (N=155) had been assigned a constant saturated soil moisture value (`soil_0_10cm = 0.540`), whereas negative controls were generated with normal values (`max = 0.440`). The ML model was merely checking `if soil > 0.44` to achieve a 100% score without learning genuine slope kinematics.
-2. **Synthetic Negative Control Distribution**: Negative non-landslide points were sampled with a temporal and geographic distribution that failed to reflect realistic non-failure rainy conditions.
-3. **The 22° Hard Cutoff Controversy**: An early proposal suggested hard-coding a rule that slopes below 22° could never initiate landslides. This was challenged and rejected: geological literature documents that complex debris flows, toe undercutting, and planar failures in weathered shale can initiate on lower angles or run out into gentle valleys. Absolute geological claims without empirical calibration were removed.
+**Outcome:** The leaked baseline and synthetic event generators were **quarantined** and excluded from training (see `docs/phase-0/09-training-corpus-quarantine.md`).
 
-### Chapter 3: The Birth of Dual-Pillar Calibrated Decision Fusion
-Recognizing that pure "black-box" ML is dangerous for life-critical disaster management, the architecture was re-engineered into an explainable **Dual-Pillar Fusion System**:
-- **Pillar 1: Calibrated ML Ensemble (55% Weight)**: XGBoost / Random Forest trained on multi-temporal precipitation windows (6h, 24h, 48h, 7-day antecedent), SRTM 30m slope, elevation, and GSI susceptibility zones.
-- **Pillar 2: Deterministic Physics Hazard Index (45% Weight)**: GSI rainfall Intensity-Duration (I-D) power-law thresholds combined with infinite-slope factor of safety heuristics and 5-layer ECMWF soil moisture infiltration.
+### Chapter 3: Clean Canonical Data Audit
+The repository now separates real inventories from event-day training-eligible records:
+- **`ml_pipeline/gsi_landslide_inventory.parquet`**: **`30,842 × 54`** real GSI inventory rows.
+- **`ml_pipeline/gsi_ner_landslides.csv`**: **`10,408 × 54`** NER records — **`7,073`** have unrecorded initiation date code zero and **`3,335`** have year-only precision, making them **spatial-only and unsuitable for event-day ML**.
+- **`backend/app/data/landslides/processed/canonical_events.csv`**: **`11,055`** rows broken down as:
+  - `314` `training_eligible_distinct`
+  - `11` `training_eligible_probable_duplicate`
+  - `294` `spatial_only_uncertainty_exceeds_5km_coolr`
+  - `28` `spatial_only_uncertainty_unknown_coolr`
+  - `10,408` `spatial_only_unverified_time_gsi`
 
-$$\text{Compound Risk} = 0.55 \times \text{ML Probability} + 0.45 \times \text{Physics Hazard Index}$$
+### Chapter 4: Iterative ML Modeling (Replacing Leaked & Inflated Runs)
+Rather than relying on unverified headlines, every iteration was logged as JSON with temporal splits (`2010–2014` train, `2015` val, `2016–2017` test) and 5-fold spatial block CV:
+- **`v2` (superseded — inflated by seasonality)**: Test ROC-AUC **`0.8066`** (`core_northeast`, `n=81`, `38` pos; vs `rain_sum_30d` `0.8354`) and **`0.8049`** (`core_plus_supplementary`, `n=84`, `41` pos; vs `rain_sum_30d` `0.8434`).
+- **`v3_season_matched`**: Test ROC-AUC **`0.6749`** (`core_northeast`, `n=69`, `38` pos; vs `rain_sum_3d` `0.7419`; spatial block CV `0.7366`) and **`0.6989`** (`core_plus_supplementary`, `n=73`, `41` pos; vs `rain_sum_3d` `0.7584`; spatial block CV `0.7048`) — **worse than simple 3-day cumulative rainfall**.
+- **`v4_coverage_matched` (current default scorer in `backend/app/ml/research_scorer.py`)**:
+  - `core_northeast`: Test ROC-AUC **`0.7822`** (`n=105`, `30` pos, PR-AUC `0.5204`, vs `rain_sum_3d` `0.7258`; 5-fold spatial block CV **`0.7296`**, `n=676`, `118` blocks).
+  - `core_plus_supplementary`: Test ROC-AUC **`0.7881`** (`n=114`, `38` pos, PR-AUC `0.6496`, vs `rain_sum_3d` `0.7524`; 5-fold spatial block CV **`0.7370`**, `n=708`, `118` blocks).
+  - **Training inputs:** **NASA GLC + IMD 0.25° daily rainfall (2010–2017) + Copernicus DEM** — **NO soil moisture, NO GSI records, NO Open-Meteo forcing**.
+  - **Important caveat:** Small test sample (`n=105–114`). Probabilities are relative to a 2:1 coverage-matched background sample, **not** real-world failure probabilities.
 
-**Scientifically Validated Operational Risk Bands:**
-- **$\text{Risk} < 0.45$** : **LOW** (Nominal conditions, standard monitoring)
-- **$0.45 \le \text{Risk} < 0.65$** : **MODERATE** (Advisory, alert highway maintenance teams)
-- **$0.65 \le \text{Risk} < 0.85$** : **HIGH** (Pre-emptive traffic diversions, NDRF/SDRF staging)
-- **$\text{Risk} \ge 0.85$** : **CRITICAL** (Immediate evacuation, highway closure directives)
+### Chapter 5: Small-Holdout Fusion & Replay Honesty
+- **`backend/app/data/metrics.json`** (`status: research_only_not_validated`, `n=77`): L2 logistic stacking meta-learner scored ROC-AUC **`0.518`** (95% CI `0.314–0.708`), PR-AUC `0.177`, Precision `13.5%`, Recall `63.6%`, FAR `68.2%`, with **`measured_lead_time_hours: null`**.
+- **`artifacts/fusion_table.md`** (separate legacy table): L2 logistic stacking ROC-AUC `0.697` (CI `0.539–0.857`), PR-AUC `0.4` (CI `0.226–0.712`), Precision `31.2%`, Recall `45.5%`, Brier `0.196` vs I-D rule `0.72` (CI `0.535–0.882`).
+- **`replay_mangan_2024.json`**: Contains 73 hourly records where `risk_score` is a **flat clipped `0.65`** across the entire window. It is an **illustrative clipped replay window**, **NOT** an empirically measured warning lead time.
 
-### Chapter 4: The 6-Layer UI Decomposition Mandate
-To ensure total transparency for district magistrates and disaster managers, the frontend was required to decompose the calculation into 6 distinct, auditable layers:
-1. **Static Susceptibility**: GSI National Landslide Susceptibility Mapping (NLSM) zone (Very Low, Low, Moderate, High) and spatial boundary coverage.
-2. **Dynamic Meteorological & Terrain Telemetry**: Live 6h/24h/48h/7-day rain, 5-depth soil moisture (ECMWF), and 30m SRTM slope.
-3. **Machine Learning Model Confidence**: Probability estimate with top contributing features.
-4. **Physics Hazard Rating**: I-D threshold exceedance ratio and pore-water pressure state.
-5. **Compound Risk Fusion**: The exact mathematical blend and risk classification.
-6. **Actionable Decision Support**: Tailored directives for Border Roads Organisation (BRO), State Disaster Management Authorities (SDMA), and district officials.
-
-### Chapter 5: The "Blank Screen" Emergency & Deep Debugging
-During a milestone run, the FastAPI server started cleanly, but the web UI was completely unresponsive:
-- Map canvas was solid blank.
-- Station dropdown was empty.
-- Telemetry indicators showed placeholder hyphens (`-- mm`, `--°`).
-- The bottom legend showed stale thresholds from an older prototype.
-
-**Root Causes Discovered & Fixed:**
-- **JavaScript `SyntaxError`**: In `app.js`, variable `trace` was declared with `const` twice in the same scope (`updateInspectorDisplay`), causing Google V8 / browser engines to halt execution before `initMap()` could run.
-- **Synchronous Telemetry Bottleneck**: `/api/stations` was fetching Open-Meteo weather sequentially for all 10 pilot stations in a blocking loop, taking ~30 seconds and triggering browser timeout aborts. Refactored into a multithreaded `ThreadPoolExecutor(max_workers=10)` reducing latency to <1.5s.
-- **HTTPS & Viewport Sizing**: Updated tile layers to secure HTTPS and added `map.invalidateSize()` triggers to fix layout clipping.
-
-### Chapter 6: Productionization, GitHub & Vercel Cloud Deployment
-- **Git & Repository Initialization**: Cleaned environment, wrote comprehensive `.gitignore` and `.vercelignore` to protect secrets and avoid uploading huge raw DEM elevation tiles.
-- **GitHub Public Launch**: Published repository to [Sai-Deep-Reddy/landslide-early-warning-system](https://github.com/Sai-Deep-Reddy/landslide-early-warning-system) using GitHub CLI (`gh`).
-- **Serverless Cloud Architecture**: Built a Vercel Serverless adapter (`api/index.py`), configured URL rewrites in `vercel.json`, and optimized frontend delivery via Vercel Edge CDN (`public/`).
-- **Live Deployment Success**: The system is fully operational globally at `https://landslide-early-warning-system-sand.vercel.app` with live API endpoints, interactive Leaflet maps, What-If simulation sliders, and historical replay modes.
+### Chapter 6: Physics Alignment, Architecture Hardening & Vercel Productionization
+- **Physics Diffusivity Fix**: Corrected TRIGRS/Iverson (2000) effective hydraulic diffusivity to **`D1 = D0 / cos^2(alpha)`**, **`t* = 4 * D1 * t / Z^2`** across both `backend/app/physics/iverson.py` and `backend/app/services/physics_engine.py`.
+- **Static PWA Frontend (`public/`)**: Replaced heavy frontend assumptions with a lean static HTML/JS PWA using **Tailwind CSS CDN**, **Leaflet 1.9.4**, `manifest.json`, and `sw.js`, served directly from Vercel Edge CDN.
+- **Database Migration**: Persistence migrated to **PostgreSQL / PostGIS via `asyncpg`** (`DATABASE_URL`, Supabase with RLS enabled on 8 application tables). When `DATABASE_URL` is absent, the connection pool degrades gracefully.
+- **Access-Control Locks (`backend/app/api/route_policy.py`)**: Unauthenticated mutation/sensitive routes (`/api/v1/feedback` GET, `/api/v1/alerts`, `/api/v1/ingestion/trigger`, `/api/community-reports`, `/api/subscribers`, `/api/alerts`) return HTTP `403` with `reason_code: "ACCESS_CONTROL_NOT_CONFIGURED"`.
+- **Slim Serverless Packaging**: Split dependencies into root `requirements.txt` (6 slim runtime packages), `requirements-local.txt` (`uvicorn`, `python-dotenv`, `pytest`, `pytest-asyncio`), and `requirements-research.txt` (`xarray`, `netCDF4`, `geopandas`, `shapely`, `pyproj`).
+- **Live Deployment**: FastAPI **`v0.5.0-m5`** deployed via `api/index.py` and `vercel.json` at [landslide-early-warning-system-sand.vercel.app](https://landslide-early-warning-system-sand.vercel.app).
 
 ---
 
-## 🛠️ 3. What Has Been Done Till Now (Detailed Technical Inventory)
+## 3. Current Technical Inventory
 
-| Subsystem | Status | Technical Details |
-|---|---|---|
-| **Digital Elevation Model (DEM)** | ✅ Completed & Wired | Ingests USGS/NASA SRTM 1-Arcsecond (30m) elevation tiles with fast precomputed Horn slope via `NpzTerrain`. Coordinates outside regional coverage return explicit "outside coverage". |
-| **Meteorological Pipeline** | ✅ Completed & Wired | Live and historical weather ingestion via `weather_fix.live_features()` strictly before event cutoff to guarantee zero post-event leakage. |
-| **Soil Hydrology** | ✅ Completed & Wired | Unified 0–28 cm depth-weighted soil moisture eliminating artificial month-constant proxies across both archive and live telemetry. |
-| **GSI Susceptibility Mapping** | ⚠️ Fix built, not yet wired into live backend | Prototype corridor polygons loaded with point-in-polygon spatial indexing; pending ingestion of official 1:50,000 GSI NLSM shapefile directly from user's GSI Bhukosh account (TODO documented). |
-| **Machine Learning Pipeline** | ✅ Completed & Wired | XGBoost classifier trained with monotone physics constraints (`xgb_monotone.joblib`) on cited real event dataset with case-crossover controls. |
-| **Deterministic Physics Engine** | ✅ Completed & Wired | Regional Intensity-Duration (I-D) power-law thresholds ($I = 43.26 \cdot D^{-0.78}$, Harilal et al. 2019) combined with a TRIGRS-inspired infinite-slope Factor of Safety engine with Monte Carlo uncertainty ($P(\text{FoS} < 1)$) rather than claiming the USGS Fortran TRIGRS binary is used. |
-| **Continuous Decision Fusion** | ✅ Completed & Wired | Learned meta-learner (L2 logistic stacking) over `[ML_prob, physics_P_fail, ID_ratio]`, providing single-source explainability and eliminating UI/computation drift. |
-| **6-Layer UI Inspector** | ✅ Completed & Wired | Decomposed inspection side-panel providing live telemetry, ML attribution, physics index, and single-source explainability formula. |
-| **Historical Landslide Catalogue** | ✅ Completed & Wired | Real, source-cited rainfall landslide events from NASA COOLR / Global Landslide Catalog + verified Sikkim events with authentic source URLs (synthetic generator renamed to `make_synthetic_demo_data.py` and excluded from training). |
-| **Interactive GIS Command Map** | ✅ Completed & Wired | Leaflet.js with dark canvas, satellite imagery, GSI susceptibility layer toggle, color-coded hazard nodes, and click-anywhere point inspection with out-of-coverage notifications. |
-| **What-If Scenario Simulator** | ✅ Completed & Wired | Live rainfall stress-testing slider (+10% to +100%) that simulates flash cloudburst impacts across all monitored highway corridors with monotone physical consistency. |
-| **Historical Replay Mode** | ✅ Completed & Wired | Hour-by-hour ERA5 reanalysis timeline for Mangan June 2024 with 72.0h warning lead time empirically achieved and verifiable source citation. |
-| **Emergency Alert Protocol (CAP)** | ✅ Completed & Wired | OASIS CAP v1.2 XML endpoint (`/api/alerts/cap`) returning `Draft` status with human-in-the-loop officer `approve()` action (`/api/alerts/cap/approve`). |
-| **Citizen & Field Incident Reporting** | ✅ Completed | Modal dialogue for ground officers and citizens to submit GPS coordinates, damage category, crack observations, and photo evidence. |
-| **Automated Test Suites** | ✅ Completed | All test suites passing 100%: `fixkit/test_fixkit.py` (11/11 offline tests), `sanity_probe.py`, `test_dem.py`, `test_api.py`. |
-| **Cloud Deployment** | ✅ Completed | Live on Vercel Edge Serverless + Public GitHub repository. |
-| **SIH Presentation Builder** | ✅ Completed | Custom automated Python-PPTX script (`build_sih_presentation.py`) mapping project achievements into the official SIH 2026 6-slide template with Team Endurance (ID: 130283). |
+| Subsystem | Status | Verified Details |
+| :--- | :--- | :--- |
+| **Backend API** | Live (`v0.5.0-m5`) | FastAPI deployed on Vercel (`api/index.py`); `OPERATIONAL_WARNING_ELIGIBLE = False` (`RESEARCH_ONLY`). |
+| **Frontend UI** | Live (Static PWA) | Static HTML/JS in `public/` with Tailwind CSS CDN + Leaflet 1.9.4 + `manifest.json` + `sw.js`. |
+| **Database** | Configured | PostgreSQL / PostGIS via `asyncpg` (`DATABASE_URL`, Supabase with RLS on 8 app tables). |
+| **Terrain / DEM** | Fallback-ready | Raw Copernicus GLO-30 tiles (90 specs in `copernicus_metadata.json`) & IMD 0.25° grids are external prerequisites; `/api/v1/terrain` falls back cleanly to packaged `terrain_sikkim.npz` (SRTM 30m) or Open-Meteo Elevation API. |
+| **Landslide Catalog** | Audited | `canonical_events.csv` (`11,055` rows; `314` distinct + `11` probable duplicate training-eligible; `10,408` spatial-only GSI). |
+| **Physics Engine** | Aligned | Both `backend/app/physics/iverson.py` and `backend/app/services/physics_engine.py` use `D1 = D0 / cos^2(alpha)` and `t* = 4 * D1 * t / Z^2`. |
+| **Rainfall Thresholds** | Registry v1.1.0 | 5 published sources (8 equations) in `backend/app/data/rainfall_thresholds/registry.json` (`candidate` / `provisional_screening` only): Monga & Ganguli (2026), Dikshit & Satyam (2018), Harilal et al. (2019), Koley et al. (2019), Caine (1980). |
+| **ML Research Scorer** | Default `v4` | `v4_coverage_matched`: `0.7822` core / `0.7881` core+supp (spatial block CV `0.7296` / `0.7370`). Small sample; NASA GLC + IMD + Copernicus DEM only. |
+| **Access Locks** | Enforced | `backend/app/api/route_policy.py` locks sensitive routes with HTTP `403` (`ACCESS_CONTROL_NOT_CONFIGURED`). |
+| **Automated Tests** | 217 collected | `python -m pytest tests --collect-only -q` collects 217 tests across 16 test files. |
 
 ---
 
-## 🎯 4. What's Left To Do (Roadmap & Next Steps)
+## 4. Published Threshold Equations (`registry.json` v1.1.0)
 
-### Phase A: Hackathon Readiness & Presentation (Immediate)
-1. **Connect Automatic Git-to-Vercel Deployments**:
-   - Currently, changes can be deployed via CLI. To enable auto-deploy on every `git push`, visit `https://vercel.com/endurance8/landslide-early-warning-system/settings/git` and link `Sai-Deep-Reddy/landslide-early-warning-system`.
-2. **Review & Rehearse SIH Presentation (PPTX)**:
-   - Verify `SIH2026_PS26001_LEWS_Presentation.pptx` generated from the template. Ensure all 6 slides (Title, Solution, Technical Architecture, Feasibility, Impact, Roadmap) highlight the live URL and demo video.
-3. **Prepare Live Demo Walkthrough**:
-   - Practice the 3-minute pitch:
-     - *Minute 1*: Problem statement & regional highway vulnerability.
-     - *Minute 2*: Live GIS Dashboard, 6-Layer Decision Fusion, and What-If Cloudburst Slider.
-     - *Minute 3*: Historical Replay demonstrating 3.8-hour advance warning lead time.
-
-### Phase B: Scientific & Algorithmic Refinement
-1. **Chronological 2024 Holdout Validation**:
-   - Re-evaluate the $0.65$ High Hazard threshold strictly against 2024 temporal holdout events without synthetic feature overlap. Document final Confusion Matrix, False Positive Rate (FPR), and False Negative Rate (FNR).
-2. **OCR Ingestion of Scanned GSI Reports**:
-   - The user-uploaded document `Landslide_Sikkim.pdf` consists of 18 pages of scanned raster images without text. Run an OCR pipeline (Tesseract/PaddleOCR) to extract additional tabular landslide coordinates for West and South Sikkim.
-3. **Catchment-Scale Runout Modeling**:
-   - Incorporate simple empirical runout distance estimation (Fahrböschung angle / Scheidegger cone) to identify downstream river damming and road burial zones.
-
-### Phase C: Hardware & Production Integration (Post-Hackathon Roadmap)
-1. **Low-Cost LoRaWAN IoT Telemetry**:
-   - Interface low-cost field microcontrollers (ESP32 + capacitive soil moisture + tilt/accelerometer) to stream live slope telemetry via LoRaWAN gateways at high-risk highway chainages.
-2. **Multi-Channel Alert Dispatch**:
-   - Connect Twilio / SMS Gateway and Web Push notifications to trigger automated CAP (Common Alerting Protocol) warnings to District Emergency Operation Centers (DEOC), BRO command posts, and local panchayats.
-3. **Offline Mobile PWA**:
-   - Enable local IndexedDB caching so field patrol units in zero-connectivity mountain corridors can log observations and sync when cellular signal returns.
+- **Monga & Ganguli (2026)**:
+  - NEH: `E = -8.93 + 0.54 * D (24 < D < 1200 h)`
+  - Gangtok: `E = -15.53 + 0.80125 * D (24 < D < 504 h)`
+  - Kalimpong: `E = -9.87 + 0.550 * D (24 < D < 264 h)`
+- **Dikshit & Satyam (2018)**: `I = 3.52 * D^-0.41 (I in mm/h, D in hours)`
+- **Harilal et al. (2019)**:
+  - Sikkim: `I = 43.26 * D^-0.78 (I in mm/day, D in days)`
+  - Gangtok: `I = 100.0 * D^-0.92 (I in mm/day, D in days)`
+- **Koley et al. (2019)**: `I = 4.045 * D^-0.25 (I in mm/h, D in hours)`
+- **Caine (1980)**: `I = 14.82 * D^-0.39 (I in mm/h, D in hours)`
 
 ---
 
-## 📊 Summary Architecture Diagram
+## 5. Roadmap (What Remains Before Operational Eligibility)
+
+1. **Authenticated RBAC & Audit**: Implement statutory role-based authentication so locked routes in `route_policy.py` can be safely enabled for authorized district/SDMA officers.
+2. **Larger Event-Day Inventory**: Expand high-confidence, day-precise landslide catalogs (e.g., digitized/verified GSI records with exact initiation dates and <5 km spatial accuracy) to move beyond small `n=105–114` test sets.
+3. **Sub-Daily Forcing & Soil Moisture Calibration**: Integrate validated station gauges / radar / reanalyses consistently at both train and inference time without distribution shift.
+4. **Empirical Lead-Time Validation**: Measure true out-of-sample warning lead times, precision, recall, and false-alarm rates against held-out events with unclipped dynamic scores before enabling `OPERATIONAL_WARNING_ELIGIBLE`.
+5. **Official GSI NLSM 1:50k Integration & Runout Modeling**: Replace proxy susceptibility boundaries with licensed GSI Bhukosh shapefiles and add catchment-scale runout screening.
+6. **Hardware & Field Dispatch**: Future LoRaWAN slope sensors (soil moisture/tilt), authorized CAP v1.2 SMS/push dispatch, and offline IndexedDB field-report sync.
+
+---
+
+## 6. Architecture Overview
 
 ```
-                 [ SATELLITE & SENSORS ]
-  USGS 30m SRTM DEM    Open-Meteo & IMD Radar    ECMWF 5-Layer Soil
-         │                       │                       │
-         └───────────────┬───────┴───────────────────────┘
-                         ▼
-             [ FASTAPI ENGINE & PIPELINE ]
-                         │
-        ┌────────────────┴────────────────┐
-        ▼                                 ▼
- [ PILLAR 1: ML ENSEMBLE ]     [ PILLAR 2: PHYSICS ENGINE ]
-  XGBoost / Random Forest       GSI I-D Power-Law Thresholds
-  Trained on Historical GSI     Infinite Slope Limit Equilibrium
-  Multi-window precipitation    Pore-water pressure dissipation
-  Weight: 55%                   Weight: 45%
-        └────────────────┬────────────────┘
-                         ▼
-        [ CONTINUOUS WEIGHTED DECISION FUSION ]
-       Compound Risk = (0.55 × ML) + (0.45 × Physics)
-  [ Low < 0.45 ] [ Moderate 0.45-0.65 ] [ High ≥ 0.65 ] [ Critical ≥ 0.85 ]
-                         │
-                         ▼
-     [ INTERACTIVE GIS COMMAND CENTER & EDGE CDN ]
-  • 6-Layer UI Inspector          • What-If Rainfall Stress-Tester
-  • GSI Susceptibility Overlay    • 48-Hour Historical Replay
-  • Public Live Cloud App         • Automated SIH Pitch Stack
+      [ DATA SOURCES & EXTERNAL PREREQUISITES ]
+  Copernicus GLO-30 (90 specs; fallback: Sikkim SRTM 30m / Open-Meteo)
+  Open-Meteo ECMWF Live Telemetry  |  IMD 0.25° Daily (offline training)
+  NASA GLC + GSI Catalogs (canonical_events.csv: 11,055 rows)
+                             │
+                             ▼
+            [ FASTAPI v0.5.0-m5 (Vercel) ]
+  ┌──────────────────────────┼──────────────────────────┐
+  ▼                          ▼                          ▼
+[ ML SCORER (v4) ]   [ PHYSICS ENGINE ]     [ THRESHOLD REGISTRY ]
+NASA GLC + IMD +     TRIGRS/Iverson (2000)  5 sources / 8 equations
+Copernicus DEM       D1 = D0 / cos^2(alpha) Monga, Dikshit, Harilal,
+AUC 0.7822 / 0.7881  t* = 4 * D1 * t / Z^2  Koley, Caine
+  └──────────────────────────┼──────────────────────────┘
+                             ▼
+      [ PostgreSQL / PostGIS (asyncpg, Supabase RLS) ]
+      [ route_policy.py HTTP 403 Locks | RESEARCH_ONLY ]
+                             │
+                             ▼
+      [ STATIC HTML/JS PWA (public/, Vercel Edge) ]
+      Tailwind CSS CDN  |  Leaflet 1.9.4  |  manifest.json + sw.js
 ```
