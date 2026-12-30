@@ -35,8 +35,8 @@ The repository now separates real inventories from event-day training-eligible r
 - **`ml_pipeline/gsi_landslide_inventory.parquet`**: **`30,842 × 54`** real GSI inventory rows.
 - **`ml_pipeline/gsi_ner_landslides.csv`**: **`10,408 × 54`** NER records — **`7,073`** have unrecorded initiation date code zero and **`3,335`** have year-only precision, making them **spatial-only and unsuitable for event-day ML**.
 - **`backend/app/data/landslides/processed/canonical_events.csv`**: **`11,055`** rows broken down as:
-  - `314` `training_eligible_distinct`
-  - `11` `training_eligible_probable_duplicate`
+  - `314` `training_eligible_distinct` (matching `high_confidence_training_events.csv` and `validation_split_manifest.json`)
+  - `11` `training_eligible_probable_duplicate` (`325` total flagged `training_eligibility=true` in `canonical_events.csv` / live `/api/v1/system/status` `high_conf=325`)
   - `294` `spatial_only_uncertainty_exceeds_5km_coolr`
   - `28` `spatial_only_uncertainty_unknown_coolr`
   - `10,408` `spatial_only_unverified_time_gsi`

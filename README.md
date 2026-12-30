@@ -6,7 +6,7 @@
 [![Frontend](https://img.shields.io/badge/Frontend-Static%20HTML%2FJS%20PWA%20%2B%20Tailwind%20CDN-38B2AC.svg?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Leaflet](https://img.shields.io/badge/GIS-Leaflet%201.9.4-199900.svg?logo=leaflet&logoColor=white)](https://leafletjs.com)
 [![Database](https://img.shields.io/badge/DB-PostgreSQL%20%2F%20PostGIS%20(asyncpg)-336791.svg?logo=postgresql&logoColor=white)](https://www.postgresql.org)
-[![Tests](https://img.shields.io/badge/Tests-217%20Collected-success.svg?logo=pytest&logoColor=white)](https://pytest.org)
+[![Tests](https://img.shields.io/badge/Tests-211%20Passed%20%7C%206%20Skipped-success.svg?logo=pytest&logoColor=white)](https://pytest.org)
 [![Governance](https://img.shields.io/badge/Governance-RESEARCH__ONLY-orange.svg)]()
 
 **Live Deployment (Vercel):** [landslide-early-warning-system-sand.vercel.app](https://landslide-early-warning-system-sand.vercel.app)
@@ -33,7 +33,7 @@ The platform combines live Open-Meteo ECMWF meteorological telemetry, DEM-derive
 | :--- | :--- | :--- |
 | `ml_pipeline/gsi_landslide_inventory.parquet` | **30,842 × 54** | Real Geological Survey of India (GSI) landslide inventory. |
 | `ml_pipeline/gsi_ner_landslides.csv` | **10,408 × 54** | NER subset of GSI Bhukosh records. Year-only (`3,335`) or unrecorded initiation date code zero (`7,073`) — **spatial-only, unsuitable for event-day ML**. |
-| `backend/app/data/landslides/processed/canonical_events.csv` | **11,055** | Deduplicated canonical catalog: `314` `training_eligible_distinct`, `11` `training_eligible_probable_duplicate`, `294` `spatial_only_uncertainty_exceeds_5km_coolr`, `28` `spatial_only_uncertainty_unknown_coolr`, `10,408` `spatial_only_unverified_time_gsi`. |
+| `backend/app/data/landslides/processed/canonical_events.csv` | **11,055** | Deduplicated canonical catalog: `325` rows flagged `training_eligibility=true` (`314` `training_eligible_distinct`, matching `high_confidence_training_events.csv` / `validation_split_manifest.json`, + `11` `training_eligible_probable_duplicate`; live `/api/v1/system/status` reports `high_conf=325`), `294` `spatial_only_uncertainty_exceeds_5km_coolr`, `28` `spatial_only_uncertainty_unknown_coolr`, `10,408` `spatial_only_unverified_time_gsi`. |
 
 Sources in `canonical_events.csv`: `GSI_BHUKOSH_NER_LANDSLIDE_INVENTORY` (`10,408`), `NASA_COOLR_GLC_CATALOG` (`646`), and `FIELD_NEWS_REPORT_MANUAL` (`1`).
 
@@ -169,9 +169,8 @@ FastAPI serves the static PWA (`public/`) directly at:
 # Collect or run the backend test suite (217 tests collected)
 python -m pytest tests --collect-only -q
 python -m pytest tests -q
-# Last verified: 210 passed, 6 skipped (external raw DEM / generated feature JSON),
-# 1 failed (test_landslides_events_pagination_and_filtering: Supabase table has 7,927
-# seeded rows vs. 11,055 rows in canonical_events.csv), 42 subtests passed.
+# Last verified: 211 passed, 6 skipped (external raw DEM / generated feature JSON),
+# 0 failed, 42 subtests passed (against live Supabase PostGIS: 11,055 landslide rows).
 
 # Syntax-check static PWA JavaScript
 node --check public/api.js

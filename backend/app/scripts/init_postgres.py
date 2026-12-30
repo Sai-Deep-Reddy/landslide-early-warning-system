@@ -294,7 +294,7 @@ REGIONS_METADATA = [
 
 async def main():
     print("Connecting to DB...")
-    conn = await asyncpg.connect(DATABASE_URL)
+    conn = await asyncpg.connect(DATABASE_URL, ssl="require", statement_cache_size=0)
     print("Executing schema...")
     await conn.execute(SCHEMA_SQL)
     
@@ -318,8 +318,8 @@ async def main():
         with open(canonical_path, "r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
             events = list(reader)
-            print(f"Loaded {len(events)} events from {canonical_path.name}. Inserting...")
-            count = 0
+            print(f"Loaded {len(events)} events from {canonical_path.name}. Inserting in batches...")
+            records = []
             for e in events:
                 try:
                     lat = float(e.get("latitude") or 0.0)
@@ -327,17 +327,7 @@ async def main():
                     is_elig = str(e.get("training_eligibility", "")).strip().lower() == "true"
                     acc_raw = e.get("location_accuracy_m")
                     acc_m = float(acc_raw) if acc_raw not in (None, "") else 0.0
-                    await conn.execute(
-                        """
-                        INSERT INTO landslides (
-                            event_id, source_dataset, source_record_id, latitude, longitude,
-                            event_date, date_precision, spatial_uncertainty_meters, state, district,
-                            geographic_cohort, is_training_eligible, is_probable_duplicate,
-                            processing_category, training_eligibility, geom
-                        )
-                        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, ST_SetSRID(ST_MakePoint($16, $17), 4326))
-                        ON CONFLICT (event_id) DO NOTHING
-                        """,
+                    records.append((
                         e.get("canonical_event_id", ""),
                         e.get("source_id", ""),
                         str(e.get("source_record_id", "")),
@@ -355,11 +345,24 @@ async def main():
                         is_elig,
                         lon,
                         lat,
-                    )
-                    count += 1
+                    ))
                 except Exception as ex:
-                    print(f"Error inserting event {e.get('canonical_event_id')}: {ex}")
-            print(f"Inserted {count} landslide events.")
+                    print(f"Error parsing event {e.get('canonical_event_id')}: {ex}")
+            insert_sql = """
+                INSERT INTO landslides (
+                    event_id, source_dataset, source_record_id, latitude, longitude,
+                    event_date, date_precision, spatial_uncertainty_meters, state, district,
+                    geographic_cohort, is_training_eligible, is_probable_duplicate,
+                    processing_category, training_eligibility, geom
+                )
+                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, ST_SetSRID(ST_MakePoint($16, $17), 4326))
+                ON CONFLICT (event_id) DO NOTHING
+            """
+            batch_size = 500
+            for i in range(0, len(records), batch_size):
+                await conn.executemany(insert_sql, records[i:i + batch_size])
+            total_in_db = await conn.fetchval("SELECT count(*)::int FROM landslides")
+            print(f"Processed {len(records)} events; total rows in landslides = {total_in_db}.")
     else:
         print(f"{canonical_path} not found!")
 
